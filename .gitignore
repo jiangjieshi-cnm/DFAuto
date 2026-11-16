@@ -37,3 +37,5 @@ data/quick_plan.md
 Thumbs.db
 .idea/
 .vscode/
+
+docs/testing/exe_after_debug/
