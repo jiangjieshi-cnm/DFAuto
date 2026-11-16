@@ -1,0 +1,739 @@
+{
+ "version": 1,
+ "generated_at": "2026-11-15T16:35:15",
+ "facility_names": {
+  "tech": "技术中心",
+  "workbench": "工作台",
+  "pharmacy": "制药台",
+  "armory": "防具台"
+ },
+ "action_text": {
+  "生产": "craft",
+  "制造": "craft",
+  "开始制造": "craft",
+  "开始生产": "craft",
+  "立即制造": "craft",
+  "一键补齐": "replenish",
+  "补齐": "replenish",
+  "收货": "claim",
+  "收获": "claim",
+  "收取": "claim",
+  "领取": "claim",
+  "取回": "claim",
+  "收贷": "claim",
+  "收受": "claim",
+  "中止": "abort",
+  "终止": "abort",
+  "升级制造": "upgrade"
+ },
+ "scenes": {
+  "lobby": {
+   "probe": [
+    "行前备战",
+    "开始行动"
+   ],
+   "points": {
+    "specops_entry": {
+     "x": 0.4375,
+     "y": 0.0507,
+     "calibrated": true,
+     "source": "anchors.py:17",
+     "note": ""
+    },
+    "department_entry": {
+     "x": 0.62,
+     "y": 0.05,
+     "calibrated": false,
+     "source": "anchors.py:18",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "market_entry": {
+     "x": 0.72,
+     "y": 0.05,
+     "calibrated": false,
+     "source": "anchors.py:19",
+     "note": "anchors.py 注释标明为待校准占位值"
+    }
+   },
+   "rois": [],
+   "source": "anchors.py"
+  },
+  "specops_home": {
+   "probe": [
+    "升级制造",
+    "升级",
+    "空闲中"
+   ],
+   "points": {
+    "tech": {
+     "x": 0.1435,
+     "y": 0.3956,
+     "calibrated": true,
+     "source": "anchors.py:26",
+     "note": ""
+    },
+    "workbench": {
+     "x": 0.33,
+     "y": 0.3956,
+     "calibrated": true,
+     "source": "anchors.py:27",
+     "note": ""
+    },
+    "pharmacy": {
+     "x": 0.1435,
+     "y": 0.7164,
+     "calibrated": true,
+     "source": "anchors.py:28",
+     "note": ""
+    },
+    "armory": {
+     "x": 0.33,
+     "y": 0.7164,
+     "calibrated": true,
+     "source": "anchors.py:29",
+     "note": ""
+    },
+    "back_to_lobby": {
+     "x": 0.09,
+     "y": 0.0507,
+     "calibrated": true,
+     "source": "anchors.py:30",
+     "note": ""
+    }
+   },
+   "rois": [
+    "armory",
+    "pharmacy",
+    "tech",
+    "workbench"
+   ],
+   "source": "anchors.py"
+  },
+  "production": {
+   "probe": [
+    "全部类型",
+    "价格",
+    "品质"
+   ],
+   "points": {
+    "action": {
+     "x": 0.87,
+     "y": 0.878,
+     "calibrated": true,
+     "source": "anchors.py:44",
+     "note": ""
+    },
+    "action_alt": {
+     "x": 0.845,
+     "y": 0.88,
+     "calibrated": true,
+     "source": "anchors.py:45",
+     "note": ""
+    },
+    "quantity_plus": {
+     "x": 0.93,
+     "y": 0.838,
+     "calibrated": true,
+     "source": "anchors.py:46",
+     "note": ""
+    },
+    "quantity_confirm": {
+     "x": 0.8,
+     "y": 0.881,
+     "calibrated": true,
+     "source": "anchors.py:47",
+     "note": ""
+    }
+   },
+   "rois": [
+    "action",
+    "action_roi",
+    "detail_body",
+    "detail_title",
+    "list",
+    "remaining",
+    "top_probe"
+   ],
+   "source": "anchors.py"
+  },
+  "facility_detail": {
+   "probe": [
+    "满级奖励生产图纸",
+    "生产图纸",
+    "升级",
+    "满级"
+   ],
+   "points": {
+    "make": {
+     "x": 0.795,
+     "y": 0.824,
+     "calibrated": true,
+     "source": "anchors.py:66",
+     "note": ""
+    },
+    "upgrade": {
+     "x": 0.69,
+     "y": 0.17,
+     "calibrated": true,
+     "source": "anchors.py:67",
+     "note": ""
+    },
+    "back": {
+     "x": 0.06,
+     "y": 0.05,
+     "calibrated": true,
+     "source": "anchors.py:68",
+     "note": ""
+    }
+   },
+   "rois": [
+    "make_btn",
+    "title"
+   ],
+   "source": "anchors.py"
+  },
+  "replenish": {
+   "probe": [],
+   "points": {
+    "buy": {
+     "x": 0.5,
+     "y": 0.699,
+     "calibrated": true,
+     "source": "anchors.py:76",
+     "note": ""
+    },
+    "cancel": {
+     "x": 0.36,
+     "y": 0.699,
+     "calibrated": true,
+     "source": "anchors.py:76",
+     "note": ""
+    }
+   },
+   "rois": [
+    "list",
+    "price"
+   ],
+   "source": "anchors.py"
+  },
+  "collect": {
+   "probe": [
+    "奖励",
+    "获得",
+    "领取成功",
+    "继续"
+   ],
+   "points": {
+    "dismiss": {
+     "x": 0.501,
+     "y": 0.957,
+     "calibrated": true,
+     "source": "anchors.py:81",
+     "note": ""
+    }
+   },
+   "rois": [],
+   "source": "anchors.py"
+  },
+  "abort": {
+   "probe": [
+    "不退回",
+    "确认中止",
+    "确定中止"
+   ],
+   "points": {
+    "confirm": {
+     "x": 0.582,
+     "y": 0.622,
+     "calibrated": true,
+     "source": "anchors.py:85",
+     "note": ""
+    },
+    "cancel": {
+     "x": 0.42,
+     "y": 0.622,
+     "calibrated": true,
+     "source": "anchors.py:76",
+     "note": ""
+    }
+   },
+   "rois": [],
+   "source": "anchors.py"
+  },
+  "warehouse_full": {
+   "probe": [
+    "仓库空间不足"
+   ],
+   "points": {},
+   "rois": [],
+   "source": "anchors.py"
+  },
+  "department": {
+   "probe": [
+    "战斗部门",
+    "医疗部门",
+    "后勤部门",
+    "研发部门"
+   ],
+   "points": {
+    "tabs.战斗部门": {
+     "x": 0.085,
+     "y": 0.062,
+     "calibrated": true,
+     "source": "anchors.py:93",
+     "note": ""
+    },
+    "tabs.医疗部门": {
+     "x": 0.15,
+     "y": 0.062,
+     "calibrated": true,
+     "source": "anchors.py:94",
+     "note": ""
+    },
+    "tabs.后勤部门": {
+     "x": 0.22,
+     "y": 0.062,
+     "calibrated": true,
+     "source": "anchors.py:95",
+     "note": ""
+    },
+    "tabs.战术部门": {
+     "x": 0.285,
+     "y": 0.062,
+     "calibrated": true,
+     "source": "anchors.py:96",
+     "note": ""
+    },
+    "tabs.研发部门": {
+     "x": 0.355,
+     "y": 0.062,
+     "calibrated": true,
+     "source": "anchors.py:97",
+     "note": ""
+    },
+    "sub_tabs.药品": {
+     "x": 0.07,
+     "y": 0.121,
+     "calibrated": true,
+     "source": "anchors.py:100",
+     "note": ""
+    },
+    "sub_tabs.收集品": {
+     "x": 0.15,
+     "y": 0.121,
+     "calibrated": true,
+     "source": "anchors.py:101",
+     "note": ""
+    },
+    "sub_tabs.材料箱": {
+     "x": 0.22,
+     "y": 0.121,
+     "calibrated": true,
+     "source": "anchors.py:102",
+     "note": ""
+    },
+    "sub_tabs.医药箱": {
+     "x": 0.285,
+     "y": 0.121,
+     "calibrated": true,
+     "source": "anchors.py:103",
+     "note": ""
+    },
+    "sub_tabs.特殊道具": {
+     "x": 0.42,
+     "y": 0.121,
+     "calibrated": true,
+     "source": "anchors.py:104",
+     "note": ""
+    },
+    "one_click_fill": {
+     "x": 0.845,
+     "y": 0.855,
+     "calibrated": true,
+     "source": "anchors.py:106",
+     "note": ""
+    },
+    "buy_button": {
+     "x": 0.845,
+     "y": 0.855,
+     "calibrated": true,
+     "source": "anchors.py:107",
+     "note": ""
+    }
+   },
+   "rois": [
+    "detail",
+    "grid",
+    "price"
+   ],
+   "source": "anchors.py"
+  },
+  "market": {
+   "probe": [
+    "交易行",
+    "求购",
+    "上架",
+    "购买",
+    "出售",
+    "查找商品"
+   ],
+   "points": {
+    "search": {
+     "x": 0.15,
+     "y": 0.1,
+     "calibrated": false,
+     "source": "anchors.py:120",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "buy_tab": {
+     "x": 0.3,
+     "y": 0.1,
+     "calibrated": false,
+     "source": "anchors.py:121",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "sell_tab": {
+     "x": 0.42,
+     "y": 0.1,
+     "calibrated": false,
+     "source": "anchors.py:122",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "qty_minus": {
+     "x": 0.72,
+     "y": 0.46,
+     "calibrated": false,
+     "source": "anchors.py:123",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "qty_plus": {
+     "x": 0.83,
+     "y": 0.46,
+     "calibrated": false,
+     "source": "anchors.py:124",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "buy_button": {
+     "x": 0.87,
+     "y": 0.89,
+     "calibrated": false,
+     "source": "anchors.py:107",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "sell_button": {
+     "x": 0.87,
+     "y": 0.89,
+     "calibrated": false,
+     "source": "anchors.py:126",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "confirm_sell": {
+     "x": 0.87,
+     "y": 0.89,
+     "calibrated": false,
+     "source": "anchors.py:127",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "confirm": {
+     "x": 0.56,
+     "y": 0.705,
+     "calibrated": false,
+     "source": "anchors.py:85",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "cancel": {
+     "x": 0.44,
+     "y": 0.705,
+     "calibrated": false,
+     "source": "anchors.py:76",
+     "note": "anchors.py 注释标明为待校准占位值"
+    },
+    "price_input": {
+     "x": 0.75,
+     "y": 0.335,
+     "calibrated": false,
+     "source": "anchors.py:130",
+     "note": "anchors.py 注释标明为待校准占位值"
+    }
+   },
+   "rois": [
+    "confirm_buttons",
+    "confirm_popup",
+    "detail",
+    "detail_action",
+    "list",
+    "price",
+    "price_input",
+    "qty",
+    "tabs"
+   ],
+   "source": "anchors.py"
+  },
+  "sell_page": {
+   "probe": [],
+   "points": {
+    "出售tab": {
+     "x": 0.169,
+     "y": 0.103,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "购买tab": {
+     "x": 0.102,
+     "y": 0.103,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "交易记录tab": {
+     "x": 0.237,
+     "y": 0.103,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "上架数量": {
+     "x": 0.077,
+     "y": 0.141,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "可领取": {
+     "x": 0.418,
+     "y": 0.143,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "上架按钮_禁止盲点": {
+     "x": 0.682,
+     "y": 0.693,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "上架物品标题": {
+     "x": 0.2354,
+     "y": 0.2339,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "在售最低价": {
+     "x": 0.2898,
+     "y": 0.3143,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "参考价格": {
+     "x": 0.6568,
+     "y": 0.5603,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "预期收入": {
+     "x": 0.6996,
+     "y": 0.6469,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "出售数量": {
+     "x": 0.6061,
+     "y": 0.483,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "使用售位": {
+     "x": 0.7555,
+     "y": 0.4826,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "价格输入框": {
+     "x": 0.683,
+     "y": 0.596,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "数量滑块右端": {
+     "x": 0.7547,
+     "y": 0.5194,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "数量减": {
+     "x": 0.5875,
+     "y": 0.5204,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "数量加": {
+     "x": 0.776,
+     "y": 0.5204,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "价格减": {
+     "x": 0.588,
+     "y": 0.5972,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    },
+    "价格加": {
+     "x": 0.776,
+     "y": 0.5963,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.sell_page.anchors",
+     "note": "实机采集"
+    }
+   },
+   "rois": [],
+   "source": "ui_click_map.json"
+  },
+  "specops": {
+   "probe": [],
+   "points": {
+    "仓库": {
+     "x": 0.1683,
+     "y": 0.0509,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "工作台": {
+     "x": 0.3037,
+     "y": 0.246,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "技术中心": {
+     "x": 0.1237,
+     "y": 0.2464,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "指挥中心": {
+     "x": 0.4927,
+     "y": 0.3393,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "训练中心": {
+     "x": 0.4929,
+     "y": 0.4321,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "制药台": {
+     "x": 0.1192,
+     "y": 0.5719,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "防具台": {
+     "x": 0.3032,
+     "y": 0.5719,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "收藏室": {
+     "x": 0.4882,
+     "y": 0.7107,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "洗消舱": {
+     "x": 0.4877,
+     "y": 0.8022,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    },
+    "进入特勤处": {
+     "x": 0.8654,
+     "y": 0.8313,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.specops.anchors",
+     "note": "实机采集"
+    }
+   },
+   "rois": [],
+   "source": "ui_click_map.json"
+  },
+  "market_item_detail": {
+   "probe": [],
+   "points": {
+    "在售最低价": {
+     "x": 0.1411,
+     "y": 0.1723,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "数量滑条": {
+     "x": 0.8,
+     "y": 0.738,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "数量加": {
+     "x": 0.936,
+     "y": 0.738,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "数量减": {
+     "x": 0.746,
+     "y": 0.738,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "平均单价": {
+     "x": 0.869,
+     "y": 0.81,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "购买按钮": {
+     "x": 0.851,
+     "y": 0.851,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    },
+    "兑换按钮": {
+     "x": 0.849,
+     "y": 0.863,
+     "calibrated": true,
+     "source": "ui_click_map.json:screens.market_item_detail.anchors",
+     "note": "实机采集"
+    }
+   },
+   "rois": [],
+   "source": "ui_click_map.json"
+  }
+ }
+}

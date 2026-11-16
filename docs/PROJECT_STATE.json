@@ -1,0 +1,602 @@
+{
+  "project": "DFAuto",
+  "project_path": "D:\\DELL\\Documents\\DFAuto",
+  "updated_at": "2026-11-16 02:40:00",
+  "current_phase": "阶段 6I-Overnight（6H PASS_WITH_WARNINGS；6I 真实制药台/防具台 PASS；测试复跑 BLOCKED）",
+  "current_phase_status": "6I 真实只读验证：制药台、防具台均 REAL_GAME_PASS（标题 ROI 确认、3 帧稳定、单次 ESC 返回 specops、0 资产/0 对局/0 home/0 重试）。网络更新为 26 节点/51 边：facility_pharma/facility_armor 标题签名 fixture，E020/E023/E024/E027 fixture/retry=0。6I 测试 44/44；6H 44/44；network 19/19；nav replay 19/19；全量 tests 37/37 脚本 PASS。",
+  "current_task": null,
+  "next_action": "停止，不自动开始 6J；等待人工审核 6I。制药台/防具台后续可做只读信息增强，但不得制造/领取/购买/出售/兑换/升级。",
+  "phases": {
+    "0": {
+      "name": "冻结 + 基线",
+      "status": "completed",
+      "evidence": "docs/audit/DFAuto_阶段0_工程冻结报告.md"
+    },
+    "1": {
+      "name": "Controller 抽象",
+      "status": "completed_offline_verified",
+      "evidence": "docs/audit/DFAuto_阶段1_完整实施报告.md"
+    },
+    "1.5": {
+      "name": "总线协议与截图通道优化（可选建议）",
+      "status": "not_started"
+    },
+    "2": {
+      "name": "Perception 抽象",
+      "status": "completed_offline_verified",
+      "evidence": "docs/audit/DFAuto_阶段2_完整实施报告.md"
+    },
+    "3": {
+      "name": "UI 网络 v3 + 回放回归",
+      "status": "completed_offline_verified",
+      "evidence": "docs/audit/DFAuto_阶段3_完整实施报告.md"
+    },
+    "3.5": {
+      "name": "截图回放回归与统一状态验证（可选建议）",
+      "status": "not_started"
+    },
+    "4": {
+      "name": "业务层收敛（L3）",
+      "status": "completed_offline_verified",
+      "evidence": "docs/audit/DFAuto_阶段4_完整实施报告.md"
+    },
+    "5": {
+      "name": "监督层（L5）",
+      "status": "offline_implemented_5a_5e",
+      "evidence": "docs/audit/DFAuto_阶段5A-5D_离线实施报告.md、docs/audit/DFAuto_阶段5E_完整实施报告.md、docs/audit/stage5a_logs/accept_result.json、docs/audit/stage5e_logs/accept_result.json、docs/decisions/ADR-0022-stage5e-legacy-convergence.md"
+    },
+    "6": {
+      "name": "真实运行能力验证（Runtime Validation）",
+      "status": "runtime_validation_6i_real_pharma_armor_pass_tests_blocked",
+      "evidence": "docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md、OVERNIGHT_EVIDENCE.json、overnight_pharma_result.json、overnight_armor_result.json、data/ui_network.json"
+    }
+  },
+  "last_verified": {
+    "at": "2026-11-16 02:40:00",
+    "command": "管理员 PowerShell: python tools/overnight_facility_probe.py --facility pharma/armor --execute",
+    "result": "6I 制药台/防具台 REAL_GAME_PASS；标题 ROI + 3 帧稳定；0 资产/0 对局/0 home/0 重试；网络已更新；6I 测试复跑 BLOCKED（shell EACCES）",
+    "evidence": "docs/audit/overnight_20261116/overnight_pharma_result.json、overnight_armor_result.json"
+  },
+  "tests": {
+    "total_assertions": 910,
+    "regression_legacy": 70,
+    "m1_bus_fake": 49,
+    "stage1": 86,
+    "stage2": 97,
+    "stage3": 51,
+    "stage3_scripts": [
+      "tests/test_network_v3.py",
+      "tests/test_nav_weighted.py",
+      "tests/test_nav_replay.py"
+    ],
+    "one_command_accept": "python tools/stage4_accept.py",
+    "stage4": 196,
+    "stage4_scripts": [
+      "tests/test_services_gate.py",
+      "tests/test_services_buy_sell.py",
+      "tests/test_services_craft_exchange.py",
+      "tests/test_services_compat.py"
+    ],
+    "stage5": {
+      "new_assertions": 203,
+      "stage4_regression_assertions": 549,
+      "accept": "PASS 102/102",
+      "scripts": [
+        "tests/test_supervisor_core.py",
+        "tests/test_supervisor_executor.py",
+        "tests/test_supervisor_checkpoint.py",
+        "tests/test_supervisor_watchdog_modes.py",
+        "tests/test_supervisor_reconciler.py",
+        "tests/test_supervisor_legacy_guard.py"
+      ]
+    },
+    "stage5e": {
+      "new_assertions": 150,
+      "scripts": [
+        "tests/test_stage5e_submit_guard.py",
+        "tests/test_stage5e_safety_ledger.py",
+        "tests/test_stage5e_runtime_gui.py"
+      ],
+      "regression_assertions": 752,
+      "accept": "PASS（见 docs/audit/stage5e_logs/accept_result.json）",
+      "real_execution": "BLOCKED",
+      "dry_run": true,
+      "real_enabled": false
+    },
+    "stage6": {
+      "script": "tests/test_stage6_runtime_logging.py",
+      "assertions": 8,
+      "probe": "tools/stage6_runtime_probe.py",
+      "result": "PASS 34 / FAIL 0 / BLOCKED 0 / NOT TESTED 1 (6A/6B read-only probe)",
+      "evidence": "docs/audit/stage6_logs/runtime_probe_result.json",
+      "screenshot_evidence": "docs/audit/stage6_logs/6b_game_20261115_232244.png",
+      "ocr_evidence": "docs/audit/stage6_logs/6b_ocr_result.json",
+      "game_window": "hwnd 0xe05fa, 960x540, foreground, not minimized",
+      "page_state": "mode_select",
+      "real_input": "NOT SENT",
+      "real_trade": "NOT EXECUTED"
+    },
+    "stage6c": {
+      "tool": "tools/stage6c_nav_audit.py",
+      "result": "13 PASS / 7 FAIL / 2 BLOCKED / 1 NOT TESTED",
+      "verdict": "NO_SAFE_PATH",
+      "evidence": "docs/audit/stage6_logs/6c_audit_result.json",
+      "candidate_path": "mode_select -> lobby (E009)",
+      "clicks_executed": 0,
+      "real_input": "NOT SENT",
+      "real_trade": "NOT EXECUTED",
+      "execution": {
+        "latest": "popup-close retry",
+        "click_count": 0,
+        "initial_state": "specops_3d",
+        "popup_found": false,
+        "reached_lobby": false,
+        "entered_match": false,
+        "result": "BLOCKED/STOPPED (initial state not mode_select)",
+        "evidence": "docs/audit/stage6_logs/6c_popup_then_lobby_result.json",
+        "current_state_evidence": "docs/audit/stage6_logs/6c_final_state.json",
+        "retries": 0,
+        "asset_actions": 0
+      },
+      "return_to_mode_select": {
+        "keys": [
+          "tab",
+          "esc"
+        ],
+        "clicks": 0,
+        "result": "PASS",
+        "evidence": "docs/audit/stage6_logs/6c_return_mode_select_result.json",
+        "final_state": "mode_select",
+        "final_frames": 3
+      }
+    },
+    "stage6de": {
+      "6d": "PASS（1 次点击“特勤处”，lobby→特勤处部门页；classifier specops/score 3.0）",
+      "6e": "PASS（受控范围：10/10 帧只读稳定；0 点击/0 按键；超时/重试/异常恢复 NOT TESTED）",
+      "actual_state": "lobby（before）；specops/特勤处部门页（after 6D）；lobby（return）",
+      "clicks": 1,
+      "keys": 1,
+      "asset_actions": 0,
+      "match_entered": false,
+      "retries": 0,
+      "final_state": "lobby",
+      "evidence": "docs/audit/stage6_logs/6de_lobby_specops_result.json、docs/audit/stage6_logs/6de_return_lobby_once_result.json、docs/audit/stage6_logs/6de_lobby_before_20261116_001656.png、docs/audit/stage6_logs/6de_lobby_after_click_20261116_001656.png、docs/audit/stage6_logs/6de_return_after_20261116_001822.png"
+    },
+    "stage6f": {
+      "entry": "PASS（大厅→部门页→3D 特勤处；2 次点击；分类器 specops_3d/score 1.0）",
+      "readonly": "PASS（10/10 帧 specops_3d；0 点击/0 按键；mean 47.78–47.98）",
+      "clicks": 2,
+      "keys": 0,
+      "asset_actions": 0,
+      "match_entered": false,
+      "retries": 0,
+      "final_state": "specops_3d（3D 特勤处）",
+      "note": "首次进入脚本 OCR 自定义 3D 规则过严，进入后误报 FAIL；分类器+截图复核，未再点击；随后只读补测 PASS",
+      "evidence": "docs/audit/stage6_logs/6f_specops_verification_summary.json、docs/audit/stage6_logs/6f_specops_readonly_only_result.json、docs/audit/stage6_logs/6f_specops_ro_before_20261116_003430.png、docs/audit/stage6_logs/6f_specops_specops3d_enter2_20261116_003347.png"
+    },
+    "stage6g": {
+      "validation_test": "PASS 15/15",
+      "sixf_revalidation": "PASS（3D 两帧 PASS_WITH_WARNINGS）",
+      "facility_nav_clicks": 2,
+      "asset_actions": 0,
+      "match_entered": false,
+      "network_findings": 5,
+      "first_facility": "技术中心（EXECUTED_PASS，2 点击/2 ESC，最终 lobby）",
+      "evidence": "docs/audit/stage6_logs/6g_facility_nav_audit.md、6g_facility_nav_audit.json、6g_page_contracts.json、6g_first_facility_plan.md",
+      "tech_readonly": "PASS（2 点击/2 ESC；标题 ROI=技术中心；3 帧稳定；最终 lobby）",
+      "tech_clicks": 2,
+      "tech_keys": 2,
+      "tech_asset_actions": 0,
+      "tech_match_entered": false,
+      "tech_retries": 0,
+      "tech_home_calls": 0,
+      "tech_final_state": "lobby",
+      "tech_evidence": "docs/audit/stage6_logs/6g_tech_readonly_result.json、6g_tech_00..05 截图",
+      "audit_clicks": 0
+    },
+    "stage6h": {
+      "pages_test": "PASS 44/44",
+      "all_test_scripts": "PASS 36/36",
+      "offline_real_screens": "PASS（6 个真实案例）",
+      "recognition": "facility_tech / facility_bullets / specops_3d / lobby / specops",
+      "facility_info": "技术中心 name/level；槽位/状态/材料/时间/产品名 UNKNOWN",
+      "network": "26 nodes / 51 edges；facility_tech fixture；facility_bullets 收窄；3 条真实边；设施边 retry=0",
+      "clicks": 0,
+      "asset_actions": 0,
+      "match_entered": false,
+      "result": "PASS_WITH_WARNINGS",
+      "evidence": "docs/audit/stage6_logs/6h_implementation_report.md、6h_offline_evidence.json、6h_all_tests_summary.json"
+    },
+    "stage6i": {
+      "pharma": "REAL_GAME_PASS（标题 ROI=制药台；3 帧稳定；2 点击/1 ESC；0 资产）",
+      "armor": "REAL_GAME_PASS（标题 ROI=防具台；3 帧稳定；1 点击/1 ESC；0 资产）",
+      "network": "26 nodes / 51 edges；pharma/armor fixture；E020/E023/E024/E027 fixture/retry=0",
+      "test_added": "tests/test_stage6i_overnight.py",
+      "post_update_tests": "PASS：6I 44/44、6H 44/44、network 19/19、nav replay 19/19、全量 tests 37/37",
+      "result": "PASS_WITH_WARNINGS",
+      "evidence": "docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md、ALL_TESTS_SUMMARY.json、6i_test.log、6i_network_test.log、6i_nav_replay.log",
+      "all_tests": "PASS 37/37 scripts"
+    }
+  },
+  "network": {
+    "v3_file": "data/ui_network.json",
+    "v3_sha256": "CC41A7F9917E998E151BDF2E0C3288F9C1B061ED8EF044CC525A20D2FB2B8A64",
+    "v2_frozen_source": "data/ui_network_v2.json",
+    "v2_sha256": "A96CC920BF90879ED25C071ACEAE80A7C1D86D1923AB276B86A0EFDAA994573A",
+    "nodes": 26,
+    "edges": 51,
+    "dangling": 0,
+    "orphans": 0,
+    "unreachable": 0,
+    "node_verify": {
+      "fixture": 12,
+      "unknown": 14
+    },
+    "edge_verify": {
+      "synthetic": 32,
+      "unknown": 12,
+      "fixture": 7
+    },
+    "migration_tool": "python tools/network_migrate.py (--check 同步)",
+    "replay_tool": "python tools/nav_replay.py",
+    "edge_stats_file": "data/edge_stats.jsonl（空文件；监督层未运行，无伪造统计）"
+  },
+  "replay": {
+    "status": "RERUN_AFTER_6I",
+    "frames_real": 26,
+    "nodes_with_real_frames": 12,
+    "nodes_synthetic_only": 11,
+    "nodes_unknown": 3,
+    "edges_real": 16,
+    "edges_real_coverage_ge3": 4,
+    "edges_synthetic_only": 35,
+    "edges_unknown": 0,
+    "locate_pass_rate": 1.0,
+    "real_edge_pass_rate": 1.0,
+    "synthetic_edge_pass_rate": 1.0,
+    "path_replay_pass_rate": 1.0,
+    "each_edge_real_3_frames": "NOT MET (4/51) — 样本不足，UNKNOWN，不伪造",
+    "evidence": "docs/audit/overnight_20261116/6i_nav_replay.log"
+  },
+  "restore_points": {
+    "stage0_snapshot": "_backups/stage0_20261115_144119/DFAuto_stage0_snapshot.zip",
+    "stage1_post": "_backups/stage1_post_20261115_161510/",
+    "stage2_post": "_backups/stage2_post_20261115_171500/",
+    "stage3_pre": "_backups/stage3_pre_20261115_180852/",
+    "stage3_post": "_backups/stage3_post_20261115_182500/",
+    "sha256_manifest_before": "docs/audit/stage3_logs/sha256_manifest_before.txt",
+    "sha256_manifest_after": "docs/audit/stage3_logs/sha256_manifest_after.txt",
+    "restore_drill": "docs/audit/stage3_logs/restore_drill.log",
+    "stage4_pre_baseline": "_backups/stage3_post_20261115_182500/（阶段 4 改动前基线）",
+    "stage4_post": "_backups/stage4_post_20261115_201053/",
+    "stage4_snapshot_zip": "_backups/stage4_post_20261115_201053/DFAuto_stage4_snapshot_20261115_201053.zip",
+    "stage4_sha256_manifest_before": "docs/audit/stage4_logs/sha256_manifest_before.txt",
+    "stage4_sha256_manifest_after": "docs/audit/stage4_logs/sha256_manifest_after.txt",
+    "stage4_restore_drill": "docs/audit/stage4_logs/restore_drill.log",
+    "stage5_planning_pre": "_backups/stage5_planning_pre_20261115_204158/",
+    "stage5_planning_manifest": "docs/audit/stage5_planning/planning_manifest.txt",
+    "stage5_baseline_hashes": "docs/audit/stage5_planning/baseline_hashes.json"
+  },
+  "open_items": [
+    {
+      "id": "U1",
+      "type": "UNKNOWN",
+      "item": "每条边 ≥3 真实帧覆盖未达成（6/48）",
+      "reason": "已有实机截图不足；需补充截图后重跑 build_nav_frames/network_migrate/nav_replay"
+    },
+    {
+      "id": "U2",
+      "type": "UNKNOWN",
+      "item": "nav_仓库/nav_特战干员/nav_改枪台 占位节点识别能力",
+      "reason": "无样本/无 signature，algorithm=unknown"
+    },
+    {
+      "id": "U3",
+      "type": "UNKNOWN",
+      "item": "边执行真实性",
+      "reason": "回放全部 mock，真实点击/转移未验证"
+    },
+    {
+      "id": "U4",
+      "type": "UNKNOWN",
+      "item": "节点 ocr_roi 证据仅 4 节点",
+      "reason": "其余退回 signature 文本规则（evidence 已记录）"
+    },
+    {
+      "id": "U5",
+      "type": "UNKNOWN",
+      "item": "edge_stats 为空，权重为静态估计",
+      "reason": "监督层（阶段 5）未运行"
+    },
+    {
+      "id": "B1",
+      "type": "BLOCKED",
+      "item": "真实 Agent 只读冒烟",
+      "reason": "需游戏窗口与人工授权"
+    },
+    {
+      "id": "B2",
+      "type": "BLOCKED",
+      "item": "legacy GUI 实际运行",
+      "reason": "人工在场验证"
+    },
+    {
+      "id": "B3",
+      "type": "BLOCKED",
+      "item": "真实性能测试（perf_bench 会点击）",
+      "reason": "perf_bench.py 会 io.click 真实点击；未授权前不得执行"
+    },
+    {
+      "id": "B4",
+      "type": "BLOCKED",
+      "item": "未校准 market ROI/锚点重标",
+      "reason": "需游戏窗口人工采集"
+    },
+    {
+      "id": "B5",
+      "type": "BLOCKED",
+      "item": "补充实机回放帧以达成每边 3 帧覆盖",
+      "reason": "需人工采集截图，不得为凑覆盖伪造"
+    },
+    {
+      "id": "S4-U1",
+      "type": "BLOCKED",
+      "item": "真实 Agent/Legacy GUI/真实点击/真实提交",
+      "reason": "本阶段未授权实机操作，保持 BLOCKED"
+    },
+    {
+      "id": "S4-U2",
+      "type": "BLOCKED",
+      "item": "真实购买/上架/制造/兑换成功验证",
+      "reason": "无离线证据，需人工实测"
+    },
+    {
+      "id": "S4-U3",
+      "type": "UNKNOWN",
+      "item": "SellFlowBackend 无上架成功 OCR 原语",
+      "reason": "适配层显式返回 unknown，不伪造成功；阶段 5 补感知或人工确认"
+    },
+    {
+      "id": "S4-U4",
+      "type": "UNKNOWN",
+      "item": "旧直连入口可绕过服务闸门",
+      "reason": "兼容保留（ADR-0013）；阶段 5 监督层接线后评估退役"
+    },
+    {
+      "id": "S4-U5",
+      "type": "BLOCKED",
+      "item": "Safety 记账未覆盖旧直连路径",
+      "reason": "阶段 5 监督层范围"
+    },
+    {
+      "id": "S4-U6",
+      "type": "UNKNOWN",
+      "item": "trace 行覆盖不等同形式化分支覆盖",
+      "reason": "以 PHASE_4_PROGRESS 分支矩阵补充说明"
+    },
+    {
+      "id": "S5-U1",
+      "type": "BLOCKED",
+      "item": "真实 Agent / Legacy GUI / 真实 kill 恢复验证",
+      "reason": "需游戏窗口、管理员与人工授权（B1/B2）"
+    },
+    {
+      "id": "S5-U2",
+      "type": "BLOCKED",
+      "item": "真实资产对账（余额/交易记录/库存/材料）",
+      "reason": "src 无 reader；交易记录页无真实帧；market.* 9/33 ROI 未校准（B4/B5）"
+    },
+    {
+      "id": "S5-U3",
+      "type": "UNKNOWN",
+      "item": "上架数量语义（X/15 与挂单卡片不一致）",
+      "reason": "13:08 实测不随卡片更新；需人工标定后决定对账口径"
+    },
+    {
+      "id": "S5-U4",
+      "type": "UNKNOWN",
+      "item": "余额 M 级缩略精度（184M→183M 实际约 50.5 万）",
+      "reason": "无法做元级对账；只能阈值级，需人工确认口径"
+    },
+    {
+      "id": "S5-U5",
+      "type": "UNKNOWN",
+      "item": "Windows fsync/文件锁/watchdog 阈值真实语义",
+      "reason": "规划假定未实测；实施后需离线/只读实测校准"
+    },
+    {
+      "id": "S5-U6",
+      "type": "UNKNOWN",
+      "item": "旧工具真实使用历史 / Agent 当前存活 / 总线外部写入检测",
+      "reason": "本次只读审计无法确认，标 UNKNOWN 不猜测"
+    },
+    {
+      "id": "S5-IMPL-B1",
+      "type": "BLOCKED",
+      "item": "5E 真实入口切换/旧链路封锁/GUI 接管",
+      "reason": "用户保留独立验收门槛，待人工审核后执行"
+    },
+    {
+      "id": "S5-IMPL-U1",
+      "type": "UNKNOWN",
+      "item": "Windows fsync/文件锁掉电及陈旧锁实际语义",
+      "reason": "离线实现使用 os.fsync/atomic replace，未做掉电/杀进程实测"
+    },
+    {
+      "id": "S5-IMPL-U2",
+      "type": "UNKNOWN",
+      "item": "watchdog 阈值真实取值",
+      "reason": "默认值为未实测假设，需实机只读校准"
+    },
+    {
+      "id": "S5-IMPL-U3",
+      "type": "BLOCKED",
+      "item": "真实资产读取器（余额/交易记录/库存/材料）",
+      "reason": "5D 仅 Fake/离线；真实对账仍 BLOCKED（B4/B5 标定）"
+    }
+  ],
+  "docs": {
+    "rules": "DSH_WORK_RULES.md",
+    "agent_protocol": "docs/AGENT_OPERATING_PROTOCOL.md",
+    "roadmap": "DFAuto_ROADMAP.md",
+    "phase3_plan": "docs/tasks/PHASE_3_PLAN.md",
+    "phase3_progress": "docs/tasks/PHASE_3_PROGRESS.md",
+    "decisions": "docs/decisions/（ADR-0001~0021）",
+    "risk_register": "docs/RISK_REGISTER.md",
+    "stage3_report": "docs/audit/DFAuto_阶段3_完整实施报告.md",
+    "phase4_plan": "docs/tasks/PHASE_4_PLAN.md",
+    "phase4_progress": "docs/tasks/PHASE_4_PROGRESS.md",
+    "stage4_report": "docs/audit/DFAuto_阶段4_完整实施报告.md",
+    "phase5_plan": "docs/tasks/PHASE_5_PLAN.md",
+    "phase5_progress": "docs/tasks/PHASE_5_PROGRESS.md",
+    "stage5_planning_report": "docs/audit/DFAuto_阶段5_规划与架构审计报告.md",
+    "stage5_impl_report": "docs/audit/DFAuto_阶段5A-5D_离线实施报告.md",
+    "stage5_accept": "python tools/stage5_accept.py",
+    "phase5e_plan": "docs/tasks/PHASE_5E_INTEGRATION_PLAN.md"
+  },
+  "safety": {
+    "game_launched": false,
+    "game_operations_executed": false,
+    "real_agent_commands_sent": false,
+    "real_clicks_executed": false,
+    "config_yaml_modified": false,
+    "ui_network_v2_modified": false,
+    "git_initialized": false,
+    "real_submits_executed": false,
+    "perf_bench_executed": false,
+    "stage3_network_modified": false,
+    "supervisor_implemented": false,
+    "planning_only": true,
+    "supervisor_real_mode_wired": false
+  },
+  "services": {
+    "package": "src/dfauto/services/",
+    "modules": [
+      "base",
+      "buy",
+      "sell",
+      "craft",
+      "exchange",
+      "compat",
+      "__init__"
+    ],
+    "default_dry_run": true,
+    "submit_gate": "SubmitGate.perform：提交前检查→隔离提交（单次不重试）→提交后验证→5 态结果",
+    "statuses": [
+      "ok",
+      "dry_run",
+      "blocked",
+      "unknown",
+      "failed"
+    ],
+    "coverage": {
+      "buy": 100.0,
+      "sell": 100.0,
+      "base": 100.0,
+      "craft": 100.0,
+      "exchange": 100.0,
+      "tool": "python tools/stage4_coverage.py",
+      "evidence": "docs/audit/stage4_logs/coverage.json"
+    },
+    "legacy_entrypoints": "services/compat.py::LEGACY_ENTRYPOINTS（旧入口保留，未删除）",
+    "real_submit": "BLOCKED（本阶段未执行任何真实提交）"
+  },
+  "planning": {
+    "stage": 5,
+    "status": "completed_awaiting_review",
+    "implemented": false,
+    "supervisor_package_exists": false,
+    "documents": [
+      "docs/tasks/PHASE_5_PLAN.md",
+      "docs/tasks/PHASE_5_PROGRESS.md",
+      "docs/audit/DFAuto_阶段5_规划与架构审计报告.md",
+      "docs/decisions/ADR-0014-supervisor-layering.md",
+      "docs/decisions/ADR-0015-checkpoint-jsonl-wal.md",
+      "docs/decisions/ADR-0016-operation-idempotency-unknown-hold.md",
+      "docs/decisions/ADR-0017-legacy-submit-authority.md",
+      "docs/decisions/ADR-0018-modes-watchdog-degradation.md",
+      "docs/decisions/ADR-0019-unified-safety-ledger.md"
+    ],
+    "sub_stages": [
+      "5A 任务模型/事件日志/队列",
+      "5B Checkpoint/hooks/幂等",
+      "5C Watchdog/模式",
+      "5D Reconciler",
+      "5E 旧入口守卫/Safety/集成"
+    ],
+    "evidence": "docs/audit/stage5_planning/static_audit.md",
+    "code_changes": false,
+    "config_changes": false,
+    "data_changes": false
+  },
+  "implementation": {
+    "stage": 5,
+    "status": "5a_5d_offline_verified_5e_prepared_not_wired",
+    "implemented": [
+      "5A",
+      "5B",
+      "5C",
+      "5D"
+    ],
+    "prepared_not_wired": [
+      "5E"
+    ],
+    "package": "src/dfauto/supervisor/",
+    "modules": [
+      "models",
+      "events",
+      "journal",
+      "queue",
+      "converter",
+      "adapter",
+      "executor",
+      "runtime",
+      "checkpoint",
+      "hooks",
+      "modes",
+      "watchdog",
+      "reconciler",
+      "legacy_guard"
+    ],
+    "tests": {
+      "new_assertions": 203,
+      "stage4_regression_assertions": 549
+    },
+    "accept": "python tools/stage5_accept.py",
+    "code_changes": [
+      "src/dfauto/supervisor/*（新增）",
+      "src/dfauto/services/base.py（可选 hooks，默认 None，ADR-0020）",
+      "tests/test_supervisor_*.py（新增）",
+      "tools/stage5_accept*.py（新增）",
+      "tests/test_services_gate.py（新增 hooks 覆盖测试，不降低旧断言）"
+    ],
+    "not_modified": [
+      "config/config.yaml",
+      "flows.py",
+      "sellflow.py",
+      "automation.py",
+      "gui.py",
+      "session.py",
+      "ui_network.json",
+      "data/roi/templates"
+    ],
+    "real_agent_game_submits": "BLOCKED（未授权/未执行）",
+    "5e_gui_takeover": "NOT_IMPLEMENTED（待人工授权）",
+    "accept_result": "PASS 102/102 checks; 203 new + 549 stage4 assertions",
+    "verified_at": "2026-11-15 21:19:18"
+  },
+  "testing": {
+    "stage5": {
+      "new_scripts": [
+        "tests/test_supervisor_core.py",
+        "tests/test_supervisor_executor.py",
+        "tests/test_supervisor_checkpoint.py",
+        "tests/test_supervisor_watchdog_modes.py",
+        "tests/test_supervisor_reconciler.py",
+        "tests/test_supervisor_legacy_guard.py"
+      ],
+      "new_assertions": 203,
+      "one_command": "python tools/stage5_accept.py"
+    }
+  }
+}

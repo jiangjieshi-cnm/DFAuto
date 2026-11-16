@@ -1,0 +1,1487 @@
+{
+  "schema": "deltaforce_ui_anchors_v1",
+  "generated_at": "2026-11-14T05:15+08:00",
+  "purpose": "游戏内 UI 点击路径的 OCR 关键词锚点 + 归一化坐标 fallback，供自研自动化/离线 OCR 测试使用",
+  "normalization": {
+    "coordinate_system": "客户区归一化 0..1：x=像素X/客户区宽，y=像素Y/客户区高，w/h 同理；只对 16:9 有效（容差 2%）",
+    "calibration_resolution": "2560x1440 实机标定（DeltaCrafting anchors.json rev9, 2026-07-26；1920x1080 用 14 张关键页面回放验证）",
+    "pixel_base_alt": "DeltaForceSS/lhdd7536 的 config 是 1920x1080 像素坐标，本文件同时给出换算后的 normalized 值",
+    "dpi": "客户区物理像素；进程需 PerMonitorV2 DPI 感知；注意 1920 客户区可能是 1919x1080（1px 偏差实测）"
+  },
+  "sources": {
+    "DeltaCrafting(anchors.json rev9 + flows)": {
+      "repo": "https://github.com/ixekico/DeltaCrafting",
+      "license": "MIT",
+      "usage": "10 界面 probe/points/rois/keywords + 导航/ESC 层级"
+    },
+    "DeltaForceSS(config.yaml)": {
+      "repo": "https://github.com/yi-zelin/DeltaForceSS",
+      "license": "GPL-3.0",
+      "usage": "1920x1080 像素坐标、OCR 参数/阈值（仅参考思路）"
+    },
+    "lhdd7536/DeltaForceSS(config.yaml replenish_coords, core/replenishment.py)": {
+      "repo": "https://github.com/lhdd7536/DeltaForceSS",
+      "license": "GPL-3.0",
+      "usage": "军需处/仓库补货坐标与流程"
+    },
+    "DeltaForce-SS-Auto(exchange.py)": {
+      "repo": "https://github.com/hebingking/DeltaForce-SS-Auto",
+      "license": "none",
+      "usage": "交易行相对区域/按钮/折扣启发式"
+    },
+    "截图": {
+      "origin": "九游/游民星空/ali213 攻略文章 + GitHub issue 附件",
+      "usage": "离线 OCR/模板测试素材"
+    }
+  },
+  "facilities": {
+    "tech-center": {
+      "cn": "技术中心",
+      "dfss_key": "tech",
+      "moligod_place": "tech",
+      "crafts": "枪械与配件"
+    },
+    "workbench": {
+      "cn": "工作台",
+      "dfss_key": "work",
+      "moligod_place": "workbench",
+      "crafts": "子弹"
+    },
+    "pharmacy-lab": {
+      "cn": "制药台",
+      "dfss_key": "medical",
+      "moligod_place": "pharmacy",
+      "crafts": "药品/针剂/维修工具包"
+    },
+    "armor-station": {
+      "cn": "防具台",
+      "dfss_key": "armor",
+      "moligod_place": "armory",
+      "crafts": "头盔/护甲/胸挂/背包"
+    }
+  },
+  "screens": [
+    {
+      "id": "launcher",
+      "name_cn": "游戏启动器(WeGame/客户端启动器)",
+      "when": "游戏客户端未运行时",
+      "probe": {
+        "roi": null,
+        "must_contain": null,
+        "note": "非固定 ROI：对启动器整窗 OCR 找「开始游戏」并按文字中心点击，天然与分辨率无关"
+      },
+      "ocr_keywords_primary": [
+        "开始游戏"
+      ],
+      "ocr_keywords_secondary": [],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {},
+      "actions": [
+        "OCR 定位「开始游戏」→ 点击；最多 2 次（首点 + 30s 后一次重试），不连点"
+      ],
+      "back": "无（等待游戏客户端窗口出现）",
+      "source": [
+        "DeltaCrafting L2/LaunchFlow.cs",
+        "DeltaCrafting L0/AnchorTable.cs::StateKeywords.LauncherStart"
+      ],
+      "screenshots": [],
+      "confidence": "high (代码实现)"
+    },
+    {
+      "id": "mode-select",
+      "name_cn": "模式选择（烽火地带/全面战场）",
+      "when": "启动后首次进入",
+      "probe": {
+        "roi": {
+          "x": 0.04,
+          "y": 0.655,
+          "w": 0.23,
+          "h": 0.055
+        },
+        "must_contain": "战役模式",
+        "upscale": 2.0,
+        "note": "1080p 下「烽火地带」大字会被系统 OCR 合并误读为「亠地带」，不能当判别词；用卡片下方分类标题「战役模式」"
+      },
+      "ocr_keywords_primary": [
+        "战役模式"
+      ],
+      "ocr_keywords_secondary": [
+        "烽火地带（仅作点击目标，不作判别词）"
+      ],
+      "points": {
+        "mode-entry": {
+          "x": 0.27,
+          "y": 0.382
+        }
+      },
+      "rois": {},
+      "pixel_1920x1080": {
+        "pixel_mode_entry": {
+          "x": 0.27,
+          "y": 0.382
+        }
+      },
+      "actions": [
+        "点击「烽火地带」卡片（normalized 0.27,0.382）→ 进 3D 特勤基地"
+      ],
+      "back": "无",
+      "source": [
+        "DeltaCrafting Data/anchors.json",
+        "CHANGELOG 0.3.1"
+      ],
+      "screenshots": [],
+      "confidence": "high (已 1080p 回放验证)"
+    },
+    {
+      "id": "promo-announce",
+      "name_cn": "活动公告全屏页（可多页）",
+      "when": "活动期内点「烽火地带」后可能插入",
+      "probe": {
+        "roi": {
+          "x": 0.42,
+          "y": 0.925,
+          "w": 0.16,
+          "h": 0.062
+        },
+        "must_contain": "继续",
+        "upscale": 2.0,
+        "note": "「继续」是公告框架固有元素，与具体活动内容无关；已知界面表里放末位判定，避免误把大厅/基地判成公告"
+      },
+      "ocr_keywords_primary": [
+        "继续"
+      ],
+      "ocr_keywords_secondary": [],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {},
+      "actions": [
+        "按 ESC 跳过；上限 8 页，超限保存现场并明确失败"
+      ],
+      "back": "ESC 跳过（专用预算，不占通用兜底 ESC 次数）",
+      "source": [
+        "DeltaCrafting LaunchFlow.cs",
+        "anchors.json"
+      ],
+      "screenshots": [],
+      "confidence": "high"
+    },
+    {
+      "id": "safehouse",
+      "name_cn": "3D 特勤基地（Tab 开始游戏提示）",
+      "when": "烽火地带加载完成后",
+      "probe": {
+        "roi": {
+          "x": 0.38,
+          "y": 0.89,
+          "w": 0.24,
+          "h": 0.1
+        },
+        "must_contain": "开始游戏",
+        "upscale": 2.0,
+        "note": "底部中央「Tab 开始游戏」会随 HUD 浮动，ROI 放宽到 y≈0.89~0.99"
+      },
+      "ocr_keywords_primary": [
+        "开始游戏",
+        "Tab"
+      ],
+      "ocr_keywords_secondary": [],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {},
+      "actions": [
+        "按 Tab 进入干员大厅"
+      ],
+      "back": "无",
+      "source": [
+        "DeltaCrafting LaunchFlow.cs",
+        "anchors.json"
+      ],
+      "screenshots": [],
+      "confidence": "high"
+    },
+    {
+      "id": "lobby",
+      "name_cn": "干员大厅（特勤处入口所在）",
+      "when": "Tab 之后",
+      "probe": {
+        "roi": {
+          "x": 0.79,
+          "y": 0.865,
+          "w": 0.18,
+          "h": 0.062
+        },
+        "must_contain": "行前备战",
+        "upscale": 1.5,
+        "note": "右下「行前备战」为大厅独有（区分特勤处页）；1080p 下默认 2x 会把「战」误读成「找」，故该探针固定 1.5x"
+      },
+      "ocr_keywords_primary": [
+        "行前备战",
+        "特勤处"
+      ],
+      "ocr_keywords_secondary": [
+        "开始游戏",
+        "仓库",
+        "部门",
+        "交易行",
+        "改枪台"
+      ],
+      "points": {
+        "specops-entry(顶栏“特勤处”)": {
+          "x": 0.4375,
+          "y": 0.0507
+        }
+      },
+      "rois": {},
+      "pixel_1920x1080": {
+        "specops-entry": {
+          "x": 0.4375,
+          "y": 0.0507
+        }
+      },
+      "actions": [
+        "点击顶栏「特勤处」→ 进入特勤处总览（进特勤处主入口）"
+      ],
+      "back": "返回大厅：特勤处总览点顶栏「开始游戏」(back-to-lobby 0.09,0.0507)",
+      "source": [
+        "DeltaCrafting anchors.json / SpecOpsNavFlow.cs / LaunchFlow.cs",
+        "截图 department_quartermaster.png 顶栏可见“特勤处/部门/交易行”"
+      ],
+      "screenshots": [
+        "department_quartermaster.png"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "specops-home",
+      "name_cn": "特勤处总览（升级制造页；“制造”tab 下为四设施槽位）",
+      "when": "点大厅顶栏「特勤处」后",
+      "probe": {
+        "roi": {
+          "x": 0.06,
+          "y": 0.075,
+          "w": 0.14,
+          "h": 0.07
+        },
+        "must_contain": "升级制造",
+        "upscale": 2.0,
+        "alt_probes": [
+          {
+            "source": "DeltaForceSS",
+            "roi_pixel_1920": [
+              194,
+              252,
+              90,
+              35
+            ],
+            "roi": {
+              "x": 0.10104,
+              "y": 0.23333,
+              "w": 0.04688,
+              "h": 0.03241
+            },
+            "must_contain": "技术中心"
+          }
+        ],
+        "note": "DeltaCrafting 用「升级制造」判定；DeltaForceSS 用「技术中心」探针（不同版本/不同入口）"
+      },
+      "ocr_keywords_primary": [
+        "升级制造",
+        "空闲中",
+        "技术中心"
+      ],
+      "ocr_keywords_secondary": [
+        "特勤处",
+        "工作台",
+        "制药台",
+        "防具台",
+        "仓库",
+        "指挥中心",
+        "训练中心",
+        "靶场",
+        "潜水中心",
+        "收藏室",
+        "升级",
+        "制造",
+        "收藏"
+      ],
+      "points": {
+        "slot-tech-center": {
+          "x": 0.1435,
+          "y": 0.3956
+        },
+        "slot-workbench": {
+          "x": 0.33,
+          "y": 0.3956
+        },
+        "slot-pharmacy-lab": {
+          "x": 0.1435,
+          "y": 0.7164
+        },
+        "slot-armor-station": {
+          "x": 0.33,
+          "y": 0.7164
+        },
+        "back-to-lobby": {
+          "x": 0.09,
+          "y": 0.0507
+        }
+      },
+      "rois": {
+        "slot-tech-center": {
+          "x": 0.055,
+          "y": 0.309,
+          "w": 0.178,
+          "h": 0.175
+        },
+        "slot-workbench": {
+          "x": 0.241,
+          "y": 0.309,
+          "w": 0.178,
+          "h": 0.175
+        },
+        "slot-pharmacy-lab": {
+          "x": 0.055,
+          "y": 0.629,
+          "w": 0.178,
+          "h": 0.175
+        },
+        "slot-armor-station": {
+          "x": 0.241,
+          "y": 0.629,
+          "w": 0.178,
+          "h": 0.175
+        }
+      },
+      "pixel_1920x1080": {
+        "slots": {
+          "tech-center": {
+            "free_pixel_1920": [
+              240,
+              436
+            ],
+            "free_normalized": {
+              "x": 0.125,
+              "y": 0.4037
+            },
+            "free_size_pixel": [
+              80,
+              36
+            ],
+            "timer_pixel_1920": [
+              164,
+              474
+            ],
+            "timer_normalized": {
+              "x": 0.08542,
+              "y": 0.43889
+            },
+            "timer_size_pixel": [
+              98,
+              26
+            ]
+          },
+          "workbench": {
+            "free_pixel_1920": [
+              592,
+              436
+            ],
+            "free_normalized": {
+              "x": 0.30833,
+              "y": 0.4037
+            },
+            "free_size_pixel": [
+              80,
+              36
+            ],
+            "timer_pixel_1920": [
+              518,
+              474
+            ],
+            "timer_normalized": {
+              "x": 0.26979,
+              "y": 0.43889
+            },
+            "timer_size_pixel": [
+              98,
+              26
+            ]
+          },
+          "pharmacy-lab": {
+            "free_pixel_1920": [
+              240,
+              788
+            ],
+            "free_normalized": {
+              "x": 0.125,
+              "y": 0.72963
+            },
+            "free_size_pixel": [
+              80,
+              36
+            ],
+            "timer_pixel_1920": [
+              164,
+              826
+            ],
+            "timer_normalized": {
+              "x": 0.08542,
+              "y": 0.76481
+            },
+            "timer_size_pixel": [
+              98,
+              26
+            ]
+          },
+          "armor-station": {
+            "free_pixel_1920": [
+              592,
+              788
+            ],
+            "free_normalized": {
+              "x": 0.30833,
+              "y": 0.72963
+            },
+            "free_size_pixel": [
+              80,
+              36
+            ],
+            "timer_pixel_1920": [
+              518,
+              826
+            ],
+            "timer_normalized": {
+              "x": 0.26979,
+              "y": 0.76481
+            },
+            "timer_size_pixel": [
+              98,
+              26
+            ]
+          }
+        },
+        "page_probe_tech_dep_region": [
+          194,
+          252,
+          90,
+          35
+        ],
+        "page_probe_normalized": {
+          "x": 0.10104,
+          "y": 0.23333,
+          "w": 0.04688,
+          "h": 0.03241
+        },
+        "note": "DeltaForceSS 父仓库 tech_dep_region=[194,252,90,35]；lhdd7536 fork 为 [194,245,90,35]（版本差异）"
+      },
+      "facility_states": {
+        "idle": {
+          "keywords": [
+            "空闲中",
+            "空闲"
+          ],
+          "delta_force_ss": "OCR 区域 free → partial_ratio('空闲中')>60 判为 -2 未开工"
+        },
+        "crafting": {
+          "keywords": [
+            "(无固定关键词；解析 HH:MM:SS 倒计时)"
+          ],
+          "detail": "倒计时 OCR：`--psm 7 -c tessedit_char_whitelist=0123456789:`，解析 HH:MM:SS"
+        },
+        "ready_to_collect": {
+          "keywords": [
+            "(负向推断：非空闲且无可解析倒计时)"
+          ],
+          "detail": "非空闲且读不到合法倒计时 → 判定可领取（DeltaCrafting 用多遍共识+倒计时单调性校验，不单帧定案）"
+        }
+      },
+      "actions": [
+        "点设施槽位 → 进生产页（空闲/制造中/完成都点这里）",
+        "槽位含「空闲中」→ 未开工；含倒计时 → 制造中；物品名+无倒计时 → 可领取"
+      ],
+      "back": "点顶栏「开始游戏」→ 回大厅；ESC 行为未在代码中作为常规路径",
+      "source": [
+        "DeltaCrafting anchors.json rev9 (2560x1440 标定, 归一化)",
+        "DeltaForceSS config.yaml departments_coords.dash_page (1920x1080 像素)"
+      ],
+      "screenshots": [
+        "specops_overview_upgrade.png",
+        "specops_overview_states.png"
+      ],
+      "confidence": "high（两套实现交叉验证）"
+    },
+    {
+      "id": "production",
+      "name_cn": "制造页/生产页（技术中心/工作台/制药台/防具台同布局）",
+      "when": "点任一设施槽位后",
+      "probe": {
+        "roi": {
+          "x": 0.04,
+          "y": 0.08,
+          "w": 0.27,
+          "h": 0.075
+        },
+        "must_contain": "全部类型",
+        "upscale": 2.0,
+        "note": "顶部筛选栏「全部类型」在设施空闲/生产中都恒在（「已解锁」标题在生产中会消失）"
+      },
+      "ocr_keywords_primary": [
+        "全部类型",
+        "一键补齐",
+        "生产"
+      ],
+      "ocr_keywords_secondary": [
+        "中止",
+        "已解锁",
+        "参考价格",
+        "交易行最低价",
+        "剩余时间",
+        "材料",
+        "价格",
+        "品质",
+        "已解锁图纸",
+        "领取"
+      ],
+      "points": {
+        "action-button": {
+          "x": 0.9,
+          "y": 0.881
+        }
+      },
+      "rois": {
+        "list-area": {
+          "x": 0.046,
+          "y": 0.178,
+          "w": 0.254,
+          "h": 0.742
+        },
+        "detail-title": {
+          "x": 0.325,
+          "y": 0.148,
+          "w": 0.165,
+          "h": 0.056
+        },
+        "action-button": {
+          "x": 0.82,
+          "y": 0.85,
+          "w": 0.15,
+          "h": 0.062
+        },
+        "remaining-time": {
+          "x": 0.795,
+          "y": 0.788,
+          "w": 0.175,
+          "h": 0.062
+        }
+      },
+      "pixel_1920x1080": {
+        "list_point": [
+          182,
+          162
+        ],
+        "list_point_normalized": {
+          "x": 0.09479,
+          "y": 0.15
+        },
+        "list_size": [
+          348,
+          816
+        ],
+        "list_size_normalized": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 0.18125,
+          "h": 0.75556
+        },
+        "item_size": [
+          368,
+          84
+        ],
+        "item_size_normalized": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 0.19167,
+          "h": 0.07778
+        },
+        "list_black_spot(滚动悬停点)": [
+          110,
+          540
+        ],
+        "list_black_spot_normalized": {
+          "x": 0.05729,
+          "y": 0.5
+        },
+        "build_position(“生产”按钮)": [
+          1682,
+          950
+        ],
+        "build_position_normalized": {
+          "x": 0.87604,
+          "y": 0.87963
+        },
+        "action_button_roi_normalized(DeltaCrafting)": {
+          "x": 0.82,
+          "y": 0.85,
+          "w": 0.15,
+          "h": 0.062
+        },
+        "remaining_time_roi_normalized": {
+          "x": 0.795,
+          "y": 0.788,
+          "w": 0.175,
+          "h": 0.062
+        },
+        "detail_title_roi_normalized": {
+          "x": 0.325,
+          "y": 0.148,
+          "w": 0.165,
+          "h": 0.056
+        }
+      },
+      "ocr_configs_per_facility": {
+        "tech": "--psm 7 -l chi_sim",
+        "work": "--psm 7 -l chi_sim -c tessedit_char_whitelist= 0123456789.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+双头弹独箭形号霰射鼠",
+        "medical": "--psm 7 -l chi_sim",
+        "armor": "--psm 7 -l chi_sim"
+      },
+      "match_thresholds_per_facility": {
+        "tech": 71,
+        "work": 96.5,
+        "medical": 80,
+        "armor": 80
+      },
+      "action_button_states": {
+        "一键补齐": "缺料（可自动购买；点了会打开 replenish-popup）",
+        "生产": "材料齐备，可开工（点击后按钮应变成「中止」才算成功）",
+        "中止": "已在制造中（异常态：说明总览观察与生产页不一致，应中止本轮）"
+      },
+      "actions": [
+        "左侧配方列表按物品名 OCR 定位（滚动到底/20页上限），点击行",
+        "点击后必须校验 detail-title 出现该物品名（防止选错行静默造错）",
+        "读右下按钮文字判断状态；缺料→replenish-popup；可开工→点击→校验按钮变「中止」→读 remaining-time",
+        "ESC 返回特勤处总览"
+      ],
+      "back": "ESC → specops-home（8s 超时校验）",
+      "source": [
+        "DeltaCrafting anchors.json / CraftStartFlow.cs",
+        "DeltaForceSS config.yaml departments_coords + OCR_configs/factors",
+        "截图 production_*.png"
+      ],
+      "screenshots": [
+        "production_tech_center.png",
+        "production_pharmacy.png",
+        "production_armor_station.png",
+        "extra/production_tech_center_photo.jpg"
+      ],
+      "confidence": "high（坐标+OCR 关键词双来源；三设施截图覆盖）"
+    },
+    {
+      "id": "replenish-popup",
+      "name_cn": "一键补齐清单弹窗（缺料购买）",
+      "when": "生产页右下按钮为「一键补齐」时点击",
+      "probe": {
+        "roi": {
+          "x": 0.19,
+          "y": 0.2,
+          "w": 0.17,
+          "h": 0.1
+        },
+        "must_contain": "补齐清单",
+        "upscale": 2.0,
+        "note": "实测「键」字常被 OCR 吞掉（读成「一补齐清单」），故判定词取「补齐清单」抗丢字；截图确认标题为「一键补齐清单」"
+      },
+      "ocr_keywords_primary": [
+        "一键补齐清单",
+        "补齐清单",
+        "交易行"
+      ],
+      "ocr_keywords_secondary": [
+        "总价",
+        "购买",
+        "一键补齐",
+        "兑换",
+        "军需处兑换"
+      ],
+      "points": {
+        "buy(底部绿色总价按钮)": {
+          "x": 0.5,
+          "y": 0.699
+        }
+      },
+      "rois": {},
+      "pixel_1920x1080": {
+        "price_point(OCR 总价)": [
+          834,
+          734
+        ],
+        "price_point_normalized": {
+          "x": 0.43438,
+          "y": 0.67963
+        },
+        "price_size": [
+          250,
+          38
+        ],
+        "price_size_normalized": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 0.13021,
+          "h": 0.03519
+        },
+        "price_position(点价购买)": [
+          964,
+          750
+        ],
+        "price_position_normalized": {
+          "x": 0.50208,
+          "y": 0.69444
+        }
+      },
+      "ui_layout_from_screenshot": {
+        "title": "左上「⚠ 一键补齐清单」，右上 X 关闭",
+        "rows": "每行：[✓勾选] [物品图标] [名称 + 来源(交易行/军需处兑换)] [单价] [小计]",
+        "footer": "底部中央绿色按钮显示总价（如 3,604,407）；点击=确认购买"
+      },
+      "actions": [
+        "OCR 总价（数字白名单）→ 可配金额上限 → 只点一次购买（有副作用禁止重试）→ 等待按钮变「生产」或「仓库空间不足」Toast"
+      ],
+      "back": "ESC 关闭；购买成功后回生产页（按钮变「生产」）",
+      "source": [
+        "DeltaCrafting anchors.json / CraftStartFlow.cs",
+        "DeltaForceSS config.yaml price_point/price_position",
+        "截图 replenish_popup.png"
+      ],
+      "screenshots": [
+        "replenish_popup.png",
+        "extra/replenish_popup_crop.png"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "collect-result",
+      "name_cn": "领取结算弹窗（获得奖励）",
+      "when": "制造完成点槽位 / 生产页点「领取」后",
+      "probe": {
+        "roi": {
+          "x": 0.4,
+          "y": 0.185,
+          "w": 0.2,
+          "h": 0.09
+        },
+        "must_contain": "奖励",
+        "upscale": 2.0,
+        "note": "判定词取「奖励」抗丢字（全屏有「获得奖励」字样）"
+      },
+      "ocr_keywords_primary": [
+        "奖励",
+        "获得奖励"
+      ],
+      "ocr_keywords_secondary": [
+        "继续",
+        "领取"
+      ],
+      "points": {
+        "dismiss(底部“继续”)": {
+          "x": 0.501,
+          "y": 0.957
+        }
+      },
+      "rois": {},
+      "pixel_1920x1080": {
+        "dismiss_normalized": {
+          "x": 0.501,
+          "y": 0.957
+        }
+      },
+      "actions": [
+        "点击底部中间「继续」关闭；备选：按 Space（DeltaForceSS/SS-Auto 实测有效）"
+      ],
+      "back": "关闭后可能回生产页（需再 ESC 回总览）或直接回总览——两条分支都要校验",
+      "source": [
+        "DeltaCrafting CollectFlow.cs / anchors.json",
+        "DeltaForceSS main.py (space)",
+        "DeltaForce-SS-Auto workshop.py (Space 关奖励)"
+      ],
+      "screenshots": [],
+      "confidence": "high（坐标来自标定，关闭键 Space 有旁证）"
+    },
+    {
+      "id": "abort-confirm",
+      "name_cn": "中止制造确认弹窗",
+      "when": "制造中点右下「中止」按钮后",
+      "probe": {
+        "roi": {
+          "x": 0.36,
+          "y": 0.4,
+          "w": 0.28,
+          "h": 0.075
+        },
+        "must_contain": "不退回",
+        "upscale": 2.0,
+        "note": "判定词「不退回」为该弹窗独有（抗丢字）；确认按钮为右侧绿色「中止」"
+      },
+      "ocr_keywords_primary": [
+        "不退回",
+        "中止"
+      ],
+      "ocr_keywords_secondary": [
+        "取消",
+        "材料将不退回"
+      ],
+      "points": {
+        "confirm(右侧“中止”)": {
+          "x": 0.582,
+          "y": 0.622
+        }
+      },
+      "rois": {},
+      "pixel_1920x1080": {
+        "confirm_normalized": {
+          "x": 0.582,
+          "y": 0.622
+        }
+      },
+      "actions": [
+        "点「中止」确认；按钮坐标未校准(0,0)时拒绝点击并留现场"
+      ],
+      "back": "点「取消」或 ESC 关闭（ESC 行为为推断，代码中未显式实现）",
+      "source": [
+        "DeltaCrafting AbortFlow.cs / anchors.json"
+      ],
+      "screenshots": [],
+      "confidence": "medium-high（坐标已标定，ESC 未验证）"
+    },
+    {
+      "id": "warehouse-full",
+      "name_cn": "仓库空间不足 Toast（叠加状态）",
+      "when": "一键补齐购买 或 领取产物 时仓库满",
+      "probe": {
+        "roi": {
+          "x": 0.42,
+          "y": 0.135,
+          "w": 0.18,
+          "h": 0.065
+        },
+        "must_contain": "仓库空间不足",
+        "upscale": 2.0,
+        "note": "顶部中央短暂 Toast，非独立页面；必须与正常成功态并行探测，命中立即中止本轮"
+      },
+      "ocr_keywords_primary": [
+        "仓库空间不足"
+      ],
+      "ocr_keywords_secondary": [
+        "空间不足",
+        "仓库已满"
+      ],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {},
+      "actions": [
+        "立即中止本轮 + 系统通知，不再重复点击购买/领取"
+      ],
+      "back": "无",
+      "source": [
+        "DeltaCrafting anchors.json / CollectFlow / CraftStartFlow"
+      ],
+      "screenshots": [],
+      "confidence": "high（2560x1440 与 1080p 样本均验证）"
+    },
+    {
+      "id": "market",
+      "name_cn": "交易行（购买/出售/交易记录）",
+      "when": "顶栏「交易行」进入",
+      "probe": {
+        "roi": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 0.12
+        },
+        "must_contain": "交易行",
+        "alt_probes": [
+          {
+            "roi": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.45,
+              "h": 0.35
+            },
+            "must_contain": "请输入想要查找的商品"
+          }
+        ],
+        "note": "无任何仓库给出标定坐标；以 OCR 关键词定位为主（导航 tab / 搜索框占位文字）"
+      },
+      "ocr_keywords_primary": [
+        "交易行",
+        "请输入想要查找的商品",
+        "购买"
+      ],
+      "ocr_keywords_secondary": [
+        "出售",
+        "交易记录",
+        "我的收藏",
+        "收藏品",
+        "电子物品",
+        "医疗道具",
+        "工具材料",
+        "家居物品",
+        "工艺藏品",
+        "资料情报",
+        "能源燃料",
+        "消耗品",
+        "在售最低价",
+        "参考价格",
+        "兑换成本",
+        "预估",
+        "兑换",
+        "上架"
+      ],
+      "points": {
+        "nav-tab-交易行(按文字点击)": {
+          "note": "OCR 找「交易行」且 y<0.12H，点文字中心（无固定坐标）"
+        },
+        "search-box(默认兜底)": {
+          "x": 0.115,
+          "y": 0.13
+        }
+      },
+      "rois": {
+        "card-region(搜索网格 3列x6行)": {
+          "x": 0.14,
+          "y": 0.06,
+          "w": 0.71,
+          "h": 0.86
+        },
+        "dialog-region(兑换/购买确认弹窗)": {
+          "x": 0.22,
+          "y": 0.28,
+          "w": 0.58,
+          "h": 0.67
+        }
+      },
+      "pixel_1920x1080": {},
+      "layout_heuristics": {
+        "card_columns_x_centers": [
+          0.25,
+          0.49,
+          0.74
+        ],
+        "card_rows_y_range": [
+          0.17,
+          0.85
+        ],
+        "source": "DeltaForce-SS-Auto exchange.py CARD_REGION/DIALOG_REGION 注释（实测网格 3 列 × 6 行）"
+      },
+      "exchange_button_heuristic": "先精确匹配「兑换」(y>0.8H, x>0.7W, fuzzy≥0.85)，失败再放宽匹配；按钮变灰/置灰=已兑换或不可用，不点击",
+      "discount_heuristic": "从弹窗文本「兑换成本」「预估」附近解析折扣百分比；< min_discount_percent(默认20%) 不兑换",
+      "search_input": "点搜索框 → Ctrl+A → 剪贴板粘贴(中文)或 Unicode 逐字输入 → Enter",
+      "sold_out": "「上架/出售」流程在所有已研究开源项目中均未实现（只有 UI 关键词与截图）",
+      "actions": [
+        "搜物品 → 卡片 → 详情 → 兑换/购买 → 处理成功/失败/余额不足弹窗"
+      ],
+      "back": "ESC 逐级返回搜索页/上级（DeltaForce-SS-Auto 用多次 ESC + 页面判定重试；层级未完整验证）",
+      "source": [
+        "DeltaForce-SS-Auto exchange.py",
+        "截图 market_purchase.png",
+        "DeltaForceSS config.yaml(price_point/price_position 为购买点价)",
+        "充值/上架未实现→known_gap"
+      ],
+      "screenshots": [
+        "market_purchase.png",
+        "extra/market_item_detail.png"
+      ],
+      "confidence": "medium（关键词/相对区域可靠，固定坐标未标定）"
+    },
+    {
+      "id": "department-quartermaster",
+      "name_cn": "部门/军需处（兑换、特殊商品、补货）",
+      "when": "顶栏「部门」→ 二级 tab「军需处」",
+      "probe": {
+        "roi": null,
+        "must_contain": "军需处",
+        "alt_probes": [
+          {
+            "roi": {
+              "x": 0.05,
+              "y": 0.05,
+              "w": 0.35,
+              "h": 0.1
+            },
+            "must_contain": "部门任务"
+          }
+        ],
+        "note": "无标定坐标，按 OCR 关键词点：顶栏「部门」→ 子 tab「军需处」"
+      },
+      "ocr_keywords_primary": [
+        "军需处",
+        "部门任务",
+        "兑换"
+      ],
+      "ocr_keywords_secondary": [
+        "赛季任务",
+        "战斗部门",
+        "医疗部门",
+        "后勤部门",
+        "战术部门",
+        "研发部门",
+        "特殊道具",
+        "收集品",
+        "购买",
+        "库存",
+        "整理"
+      ],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {
+        "note": "以下来自 lhdd7536 fork config.yaml replenish_coords，1920x1080 基准，已换算 normalized",
+        "dep_tab(顶栏“部门”)": {
+          "pixel": [
+            580,
+            55
+          ],
+          "normalized": {
+            "x": 0.30208,
+            "y": 0.05093
+          }
+        },
+        "quartermaster(军需处)": {
+          "pixel": [
+            464,
+            107
+          ],
+          "normalized": {
+            "x": 0.24167,
+            "y": 0.09907
+          }
+        },
+        "medical_dep(医疗部门卡片)": {
+          "pixel": [
+            555,
+            680
+          ],
+          "normalized": {
+            "x": 0.28906,
+            "y": 0.62963
+          }
+        },
+        "collectibles_tab(收集品)": {
+          "pixel": [
+            327,
+            127
+          ],
+          "normalized": {
+            "x": 0.17031,
+            "y": 0.11759
+          }
+        },
+        "titanium_alloy.click": {
+          "pixel": [
+            1173,
+            481
+          ],
+          "normalized": {
+            "x": 0.61094,
+            "y": 0.44537
+          }
+        },
+        "titanium_alloy.quantity_region": {
+          "pixel": [
+            1668,
+            774,
+            12,
+            19
+          ],
+          "normalized": {
+            "x": 0.86875,
+            "y": 0.71667,
+            "w": 0.00625,
+            "h": 0.01759
+          }
+        },
+        "advanced_fuel.click": {
+          "pixel": [
+            305,
+            699
+          ],
+          "normalized": {
+            "x": 0.15885,
+            "y": 0.64722
+          }
+        },
+        "advanced_fuel.quantity_region": {
+          "pixel": [
+            1593,
+            774,
+            12,
+            19
+          ],
+          "normalized": {
+            "x": 0.82969,
+            "y": 0.71667,
+            "w": 0.00625,
+            "h": 0.01759
+          }
+        },
+        "increase_btn(数量+)": {
+          "pixel": [
+            1762,
+            833
+          ],
+          "normalized": {
+            "x": 0.91771,
+            "y": 0.7713
+          }
+        },
+        "fill_btn(填满)": {
+          "pixel": [
+            1638,
+            935
+          ],
+          "normalized": {
+            "x": 0.85313,
+            "y": 0.86574
+          }
+        },
+        "buy_btn(购买/确认)": {
+          "pixel": [
+            1057,
+            754
+          ],
+          "normalized": {
+            "x": 0.55052,
+            "y": 0.69815
+          }
+        }
+      },
+      "nav_path_from_screenshot": {
+        "top_bar_tabs": [
+          "开始游戏",
+          "仓库",
+          "特勤干员",
+          "部门",
+          "交易行",
+          "特勤处",
+          "改枪台"
+        ],
+        "department_sub_tabs": [
+          "部门任务",
+          "赛季任务",
+          "军需处"
+        ],
+        "department_cards": [
+          "战斗部门",
+          "医疗部门",
+          "后勤部门",
+          "战术部门"
+        ],
+        "note": "截图 department_quartermaster.png（1237x801 裁切）顶栏/二级 tab/四部门卡片清晰；文章口径为五个部门（含研发部门），研发部门每日 12:00/20:00 刷新随机商品（[9game 特勤处入门攻略](https://a.9game.cn/sjzxd/10506422.html)）"
+      },
+      "replenish_flow": [
+        "顶栏「部门」",
+        "「军需处」",
+        "「医疗部门」",
+        "「收集品」",
+        "点钛合金/高级燃料",
+        "OCR 数量(9x17px 数字)",
+        "不足则「+」×N → 「填满」→「购买」×2(第二次确认)",
+        "ESC → 「仓库」→「整理」→「确认」"
+      ],
+      "actions": [
+        "OCR 关键词导航 + 固定坐标兜底；购买有金额/数量风险，需人工阈值"
+      ],
+      "back": "ESC 回主界面；补货代码紧接着点「仓库」做整理（说明 ESC 可退出军需处到主界面）",
+      "source": [
+        "lhdd7536/DeltaForceSS core/replenishment.py (jsDelivr raw)",
+        "lhdd7536 config.yaml replenish_coords",
+        "截图 department_quartermaster.png",
+        "9game 攻略"
+      ],
+      "screenshots": [
+        "department_quartermaster.png"
+      ],
+      "confidence": "medium（坐标来自 fork，未在 S12 实机复核）"
+    },
+    {
+      "id": "warehouse",
+      "name_cn": "仓库/整理（补货后整理、空间不足处置）",
+      "when": "军需处返回后，或仓库满告警时",
+      "probe": {
+        "roi": null,
+        "must_contain": "仓库",
+        "note": "无标定坐标；OCR 关键词+顶栏 tab 兜底"
+      },
+      "ocr_keywords_primary": [
+        "仓库",
+        "整理"
+      ],
+      "ocr_keywords_secondary": [
+        "确认",
+        "容量",
+        "仓库空间不足",
+        "背包",
+        "胸挂",
+        "口袋",
+        "重量"
+      ],
+      "points": {},
+      "rois": {},
+      "pixel_1920x1080": {
+        "warehouse_tab(顶栏“仓库”)": {
+          "pixel": [
+            319,
+            50
+          ],
+          "normalized": {
+            "x": 0.16615,
+            "y": 0.0463
+          }
+        },
+        "sort_btn(整理)": {
+          "pixel": [
+            1210,
+            904
+          ],
+          "normalized": {
+            "x": 0.63021,
+            "y": 0.83704
+          }
+        },
+        "confirm_sort(确认整理)": {
+          "pixel": [
+            1749,
+            957
+          ],
+          "normalized": {
+            "x": 0.91094,
+            "y": 0.88611
+          }
+        }
+      },
+      "actions": [
+        "点整理 → 点确认整理；仓库满时优先清理而不是继续制造"
+      ],
+      "back": "ESC",
+      "source": [
+        "lhdd7536 config.yaml replenish_coords",
+        "core/replenishment.py"
+      ],
+      "screenshots": [],
+      "confidence": "medium"
+    }
+  ],
+  "navigation_chains": [
+    {
+      "name": "冷启动到大厅",
+      "steps": [
+        "launcher: OCR「开始游戏」→点击 ≤2 次",
+        "mode-select: 点「烽火地带」(0.27,0.382)",
+        "promo-announce: ESC×N(≤8)",
+        "safehouse: Tab",
+        "lobby: 到达（探针「行前备战」0.79,0.865）"
+      ]
+    },
+    {
+      "name": "大厅→特勤处（进特勤处主入口）",
+      "steps": [
+        "lobby 顶栏「特勤处」OCR 定位/点 (0.4375,0.0507)",
+        "specops-home: 探针「升级制造」/「技术中心」"
+      ]
+    },
+    {
+      "name": "一轮制造",
+      "steps": [
+        "specops-home: 四槽位状态（空闲中/倒计时/可领取）",
+        "可领取: 点槽位 → collect-result →「继续」/Space",
+        "空闲: 点槽位 → production → 选物品行 → 校验详情标题",
+        "按钮=一键补齐 → replenish-popup → 点绿色总价 → 回生产页",
+        "按钮=生产 → 点击 → 按钮变「中止」→ 读剩余时间",
+        "ESC → specops-home"
+      ]
+    },
+    {
+      "name": "中止制造",
+      "steps": [
+        "specops-home 点槽位 → production（按钮应为「中止」）",
+        "点 action-button → abort-confirm（点「中止」）或直接回总览",
+        "校验回 specops-home"
+      ]
+    },
+    {
+      "name": "军需处补货",
+      "steps": [
+        "顶栏「部门」→「军需处」→「医疗部门」→「收集品」",
+        "点目标材料 → OCR 数量 → 不足则 +/填满/购买×2",
+        "ESC →「仓库」→「整理」→「确认」"
+      ]
+    },
+    {
+      "name": "交易行",
+      "steps": [
+        "顶栏「交易行」→ 搜索框输入物品名 → Enter",
+        "卡片网格(3×6) → 卡片 → 详情 →「兑换/购买」",
+        "处理成功/失败弹窗；ESC 逐级返回"
+      ]
+    }
+  ],
+  "esc_hierarchy": [
+    {
+      "from": "collect-result",
+      "action": "点「继续」(0.501,0.957) 或 Space",
+      "to": "production 或 specops-home（两条分支都要校验）",
+      "source": "CollectFlow.cs / DeltaForceSS space"
+    },
+    {
+      "from": "production",
+      "action": "ESC",
+      "to": "specops-home",
+      "source": "CraftStartFlow.EscBackToHomeAsync / DeltaForceSS craft()"
+    },
+    {
+      "from": "replenish-popup",
+      "action": "ESC（失败路径）；成功后自动回生产页",
+      "to": "production / specops-home",
+      "source": "CraftStartFlow / DeltaForceSS buy_material()"
+    },
+    {
+      "from": "abort-confirm",
+      "action": "点「取消」；ESC 为推断兜底",
+      "to": "production",
+      "source": "AbortFlow.cs（未显式实现 ESC）"
+    },
+    {
+      "from": "production(领取后)",
+      "action": "ESC",
+      "to": "specops-home",
+      "source": "CollectFlow.cs"
+    },
+    {
+      "from": "specops-home",
+      "action": "点顶栏「开始游戏」(0.09,0.0507)",
+      "to": "lobby",
+      "source": "anchors.json back-to-lobby"
+    },
+    {
+      "from": "promo-announce",
+      "action": "ESC",
+      "to": "下一张公告/加载流程",
+      "source": "LaunchFlow.cs"
+    },
+    {
+      "from": "market(搜索页/详情页)",
+      "action": "ESC（多次+页面判定重试）",
+      "to": "上级页面，最终回特勤处/主界面",
+      "source": "DeltaForce-SS-Auto exchange.py _back_to_search/_return_to_teqin"
+    },
+    {
+      "from": "department-quartermaster",
+      "action": "ESC",
+      "to": "主界面（补货代码 ESC 后点仓库 tab）",
+      "source": "core/replenishment.py"
+    },
+    {
+      "from": "lobby",
+      "action": "ESC（打开菜单，未验证）",
+      "to": "未获取",
+      "source": "known_gap"
+    }
+  ],
+  "lobby_to_specops": {
+    "entry_name": "顶栏页签「特勤处」",
+    "normalized_point": {
+      "x": 0.4375,
+      "y": 0.0507
+    },
+    "pixel_2560x1440": {
+      "x": 1120,
+      "y": 73
+    },
+    "pixel_1920x1080": {
+      "x": 840,
+      "y": 55
+    },
+    "ocr_fallback": "OCR 找「特勤处」文字（顶栏 y<0.12H）后点其中心；截图证实顶栏顺序：开始游戏/仓库/特勤干员/部门/交易行/特勤处/改枪台",
+    "verified": "DeltaCrafting 2560x1440 实机标定 + 1080p 回放；未在 S12 复核"
+  },
+  "known_gaps": [
+    "交易行「上架/出售」流程：所有已研究开源项目均未实现，只有 UI 关键词（出售/交易记录/上架）与截图",
+    "领取结算若为多页/带动画，逐页点击节奏与等待时间未获取（代码仅点一次「继续」/Space）",
+    "lobby/部门/交易行 的完整 ESC 返回层级未在单一实现中验证；交易行用多次 ESC 试探",
+    "军需处 replenish_coords 来自 lhdd7536 fork config（1920x1080 基准，S10~S11 时代），未在 S12 实机复核",
+    "「研发部门（每日12:00/20:00刷新）」的特殊道具界面没有开源坐标，仅文章描述",
+    "无任何仓库提交游戏截图数据集；screens/ 为攻略站公开截图 + issue 照片，分辨率/裁切不一，不能直接当标定基准"
+  ],
+  "risks": [
+    "只按坐标点击会在赛季 UI 更新后错点（DeltaForceSS 每赛季换 config）→ 必须以 OCR 关键词为主、坐标为 fallback",
+    "OCR 关键词要用「抗丢字」版本（补齐清单 而非 一键补齐清单；奖励 而非 获得奖励）",
+    "同一文字在不同界面出现（开始游戏 在启动器/基地/顶栏）→ 必须结合 ROI 与界面探针，不可全局找词点击",
+    "中文 OCR 对全角/半角标点与空格敏感 → 先做 normalize（去空白、全角冒号/逗号折叠）再比对",
+    "带数量/价格的元素（总价/库存）误读风险高 → 数字白名单 + 多遍读取 + 金额上限保护"
+  ],
+  "screenshot_manifest": [
+    {
+      "file": "screens/specops_overview_upgrade.png",
+      "interface": "特勤处总览(升级tab)",
+      "size": "893x551",
+      "origin": "9game S7 制造/上交速览",
+      "use": "四设施槽位/等级/其他设施入口 OCR"
+    },
+    {
+      "file": "screens/specops_overview_states.png",
+      "interface": "特勤处总览(空闲中+倒计时)",
+      "size": "859x548",
+      "origin": "同上",
+      "use": "状态分类（空闲中/倒计时）"
+    },
+    {
+      "file": "screens/production_tech_center.png",
+      "interface": "技术中心制造页(选中+参考价格)",
+      "size": "600x291",
+      "origin": "游民星空 S7 制造任务攻略(九游转载)",
+      "use": "列表/筛选栏/详情标题 OCR"
+    },
+    {
+      "file": "screens/production_pharmacy.png",
+      "interface": "制药台制造页",
+      "size": "600x287",
+      "use": "制药台列表 OCR"
+    },
+    {
+      "file": "screens/production_armor_station.png",
+      "interface": "防具台制造页",
+      "size": "600x284",
+      "use": "防具台列表 OCR"
+    },
+    {
+      "file": "screens/replenish_popup.png",
+      "interface": "一键补齐清单弹窗(全图)",
+      "size": "1237x801",
+      "origin": "ali213 阿萨拉牌盒兑换攻略",
+      "use": "标题/材料行/总价按钮 OCR"
+    },
+    {
+      "file": "screens/department_quartermaster.png",
+      "interface": "部门/军需处(顶栏+二级tab+四部门卡片)",
+      "size": "1237x801",
+      "origin": "ali213",
+      "use": "军需处导航关键词/相对布局"
+    },
+    {
+      "file": "screens/market_purchase.png",
+      "interface": "交易行购买页(分类tab+商品网格)",
+      "size": "902x556",
+      "origin": "9game 攻略",
+      "use": "交易行关键词/网格布局"
+    },
+    {
+      "file": "screens/extra/...",
+      "interface": "补充：制造页照片(issue10)、交易行物品详情、补齐弹窗裁切",
+      "use": "非主清单，见 extra/"
+    },
+    {
+      "file": "screens/templates/btn_*.png, tab_*.png",
+      "interface": "delta_auto 仓库自带的游戏 UI 按钮/页签模板截图",
+      "origin": "github.com/133SingalJia/delta_auto/images",
+      "use": "模板匹配测试素材（free/create/space_continue/teqinchu 等 11 张）"
+    }
+  ]
+}

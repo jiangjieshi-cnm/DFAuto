@@ -1,0 +1,66 @@
+app:
+  name: DFAuto
+  language: zh
+  version: 0.1.4
+game:
+  window_title: 三角洲行动
+  exe_keyword: DeltaForceClient-Win64-Shipping
+  require_admin: true
+  maximize_on_start: false
+  restore_window_on_exit: true
+  fit_window_on_screen: true
+market:
+  source_order:
+  - zxfps
+  - moligod
+  - kkrb
+  - dfapi
+  refresh_seconds: 600
+  sell_discount: 0.98
+  fee_rate: 0.13
+planner:
+  priority_items:
+  - .300 BLK TTV
+  - .300BLK TTV
+  min_profit_per_hour: 3000
+  max_candidates: 60
+  facility_slots:
+    workbench: 2
+    pharmacy: 2
+    armory: 2
+    tech: 2
+  facility_levels:
+    workbench: 3
+    pharmacy: 3
+    armory: 3
+    tech: 3
+  priority_boost: 1.35
+  # 每日窗口标的（材料最低价时段开工、成品最高价时段上架）
+  # 窗口标的会置顶到对应设施的第一个生产槽（当前：防具台 → 精英防弹背心）
+  daily_window_priority: true
+  daily_window_targets: ["精英防弹背心"]
+automation:
+  dry_run: true
+  auto_buy_materials: false
+  max_actions_per_minute: 24
+  action_delay_ms:
+  - 350
+  - 1200
+  click_jitter_px: 2
+  start_hotkey: F9
+  stop_hotkey: F12
+  screenshots_on_error: true
+  max_consecutive_failures: 3
+  craft_queue_size: 4
+  idle_sleep_seconds: 600
+  # advise=只在日志提示最佳开工/上架窗口；enforce=不在窗口就延后该产物开工
+  # enforce 目前只作用于 daily_window_targets 里的产物（精英防弹背心），其它产物不受影响
+  respect_daily_windows: enforce
+  trade_buy_limit: 3
+  trade_sell_items: []
+safety:
+  max_spend_per_hour: 3000000
+  max_spend_per_session: 20000000
+  allow_market_sell: false
+  allow_market_buy: false
+  pause_on_unknown_screen: true

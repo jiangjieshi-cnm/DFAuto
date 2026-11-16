@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "client_size": [
+  960,
+  540
+ ],
+ "generated_at": "2026-11-15T16:35:15",
+ "sources": [
+  "src/dfauto/anchors.py",
+  "data/ui_click_map.json",
+  "data/sell_page_model.json",
+  "src/dfauto/sellflow.py"
+ ],
+ "rois": {
+  "full": {
+   "roi": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "calibrated": true,
+   "source": "perception.py（显式整帧入口）",
+   "note": "唯一允许的整帧识别 ROI"
+  },
+  "specops_home.tech": {
+   "roi": [
+    0.055,
+    0.309,
+    0.233,
+    0.484
+   ],
+   "calibrated": true,
+   "source": "anchors.py:26",
+   "note": "specops_home 页面实测 ROI"
+  },
+  "specops_home.workbench": {
+   "roi": [
+    0.241,
+    0.309,
+    0.419,
+    0.484
+   ],
+   "calibrated": true,
+   "source": "anchors.py:27",
+   "note": "specops_home 页面实测 ROI"
+  },
+  "specops_home.pharmacy": {
+   "roi": [
+    0.055,
+    0.629,
+    0.233,
+    0.804
+   ],
+   "calibrated": true,
+   "source": "anchors.py:28",
+   "note": "specops_home 页面实测 ROI"
+  },
+  "specops_home.armory": {
+   "roi": [
+    0.241,
+    0.629,
+    0.419,
+    0.804
+   ],
+   "calibrated": true,
+   "source": "anchors.py:29",
+   "note": "specops_home 页面实测 ROI"
+  },
+  "production.list": {
+   "roi": [
+    0.03,
+    0.13,
+    0.32,
+    0.96
+   ],
+   "calibrated": true,
+   "source": "anchors.py:50",
+   "note": "production 页面实测 ROI"
+  },
+  "production.detail_title": {
+   "roi": [
+    0.32,
+    0.14,
+    0.56,
+    0.21
+   ],
+   "calibrated": true,
+   "source": "anchors.py:51",
+   "note": "production 页面实测 ROI"
+  },
+  "production.detail_body": {
+   "roi": [
+    0.32,
+    0.2,
+    0.98,
+    0.82
+   ],
+   "calibrated": true,
+   "source": "anchors.py:52",
+   "note": "production 页面实测 ROI"
+  },
+  "production.action_roi": {
+   "roi": [
+    0.7,
+    0.79,
+    0.995,
+    0.94
+   ],
+   "calibrated": true,
+   "source": "anchors.py:54",
+   "note": "production 页面实测 ROI"
+  },
+  "production.action": {
+   "roi": [
+    0.76,
+    0.8,
+    0.99,
+    0.95
+   ],
+   "calibrated": true,
+   "source": "anchors.py:44",
+   "note": "production 页面实测 ROI"
+  },
+  "production.remaining": {
+   "roi": [
+    0.795,
+    0.788,
+    0.97,
+    0.85
+   ],
+   "calibrated": true,
+   "source": "anchors.py:56",
+   "note": "production 页面实测 ROI"
+  },
+  "production.top_probe": {
+   "roi": [
+    0.02,
+    0.06,
+    0.3,
+    0.14
+   ],
+   "calibrated": true,
+   "source": "anchors.py:57",
+   "note": "production 页面实测 ROI"
+  },
+  "facility_detail.make_btn": {
+   "roi": [
+    0.7,
+    0.775,
+    0.93,
+    0.88
+   ],
+   "calibrated": true,
+   "source": "anchors.py:71",
+   "note": "facility_detail 页面实测 ROI"
+  },
+  "facility_detail.title": {
+   "roi": [
+    0.6,
+    0.08,
+    0.95,
+    0.26
+   ],
+   "calibrated": true,
+   "source": "anchors.py:72",
+   "note": "facility_detail 页面实测 ROI"
+  },
+  "replenish.price": {
+   "roi": [
+    0.6,
+    0.6,
+    0.9,
+    0.75
+   ],
+   "calibrated": true,
+   "source": "anchors.py:77",
+   "note": "replenish 页面实测 ROI"
+  },
+  "replenish.list": {
+   "roi": [
+    0.28,
+    0.25,
+    0.72,
+    0.62
+   ],
+   "calibrated": true,
+   "source": "anchors.py:50",
+   "note": "replenish 页面实测 ROI"
+  },
+  "department.grid": {
+   "roi": [
+    0.03,
+    0.15,
+    0.72,
+    0.75
+   ],
+   "calibrated": true,
+   "source": "anchors.py:110",
+   "note": "department 页面实测 ROI"
+  },
+  "department.detail": {
+   "roi": [
+    0.74,
+    0.14,
+    0.99,
+    0.6
+   ],
+   "calibrated": true,
+   "source": "anchors.py:111",
+   "note": "department 页面实测 ROI"
+  },
+  "department.price": {
+   "roi": [
+    0.74,
+    0.6,
+    0.99,
+    0.72
+   ],
+   "calibrated": true,
+   "source": "anchors.py:77",
+   "note": "department 页面实测 ROI"
+  },
+  "market.tabs": {
+   "roi": [
+    0.18,
+    0.06,
+    0.6,
+    0.14
+   ],
+   "calibrated": false,
+   "source": "anchors.py:92",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.list": {
+   "roi": [
+    0.04,
+    0.2,
+    0.46,
+    0.94
+   ],
+   "calibrated": false,
+   "source": "anchors.py:50",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.detail": {
+   "roi": [
+    0.5,
+    0.15,
+    0.96,
+    0.94
+   ],
+   "calibrated": false,
+   "source": "anchors.py:111",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.price": {
+   "roi": [
+    0.5,
+    0.26,
+    0.95,
+    0.4
+   ],
+   "calibrated": false,
+   "source": "anchors.py:77",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.qty": {
+   "roi": [
+    0.66,
+    0.42,
+    0.88,
+    0.51
+   ],
+   "calibrated": false,
+   "source": "anchors.py:137",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.detail_action": {
+   "roi": [
+    0.5,
+    0.82,
+    0.98,
+    0.96
+   ],
+   "calibrated": false,
+   "source": "anchors.py:138",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.price_input": {
+   "roi": [
+    0.5,
+    0.3,
+    0.95,
+    0.39
+   ],
+   "calibrated": false,
+   "source": "anchors.py:130",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.confirm_popup": {
+   "roi": [
+    0.3,
+    0.4,
+    0.7,
+    0.78
+   ],
+   "calibrated": false,
+   "source": "anchors.py:140",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "market.confirm_buttons": {
+   "roi": [
+    0.36,
+    0.64,
+    0.64,
+    0.78
+   ],
+   "calibrated": false,
+   "source": "anchors.py:141",
+   "note": "anchors.py 注释标明为待校准占位值"
+  },
+  "sell.grid": {
+   "roi": [
+    0.6433,
+    0.1671,
+    0.948,
+    0.9496
+   ],
+   "calibrated": true,
+   "source": "ui_click_map.json:screens.sell_page.grid",
+   "note": "9 列；行数动态（实测最多 13 行）；格子 cw=0.03386 ch=0.06019"
+  },
+  "sell.header": {
+   "roi": [
+    0.0,
+    0.0,
+    1.0,
+    0.13
+   ],
+   "calibrated": true,
+   "source": "sellflow.py",
+   "note": "出售页顶部标题/页签区（sellflow.py 实测）"
+  },
+  "sell.left_panel": {
+   "roi": [
+    0.0,
+    0.1,
+    0.6,
+    0.95
+   ],
+   "calibrated": true,
+   "source": "sellflow.py",
+   "note": "左侧上架数量/卡片区（sellflow.py 实测）"
+  },
+  "sell.form": {
+   "roi": [
+    0.53,
+    0.26,
+    0.8,
+    0.69
+   ],
+   "calibrated": true,
+   "source": "sellflow.py",
+   "note": "出售表单面板（sellflow.py 实测）"
+  },
+  "sell.price_panel": {
+   "roi": [
+    0.5,
+    0.26,
+    0.95,
+    0.4
+   ],
+   "calibrated": true,
+   "source": "sellflow.py",
+   "note": "价格输入区（sellflow.py 实测）"
+  }
+ }
+}

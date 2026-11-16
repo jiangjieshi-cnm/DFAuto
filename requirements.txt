@@ -1,0 +1,18 @@
+# DFAuto 运行依赖（与已验证的 venv 一致：Python 3.12.4 / Win11 x64）
+# 安装：.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 说明：OCR 使用 rapidocr-onnxruntime（自带 onnxruntime 推理与 PP-OCR 模型），
+#       不依赖 Tesseract/PaddleOCR。onnxruntime 必须走 venv，全局环境会 access violation。
+numpy==1.26.4
+opencv-python==4.10.0.84
+onnxruntime==1.19.2
+rapidocr-onnxruntime==1.4.4
+pillow==10.4.0
+mss==9.0.1
+pyautogui==0.9.54
+pydirectinput==1.0.4
+requests==2.32.3
+pyyaml==6.0.2
+#
+# 打包（仅开发/构建机需要，不属于运行依赖）：
+#   .venv\Scripts\python.exe -m pip install pyinstaller

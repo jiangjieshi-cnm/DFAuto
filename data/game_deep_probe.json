@@ -1,0 +1,185 @@
+{
+ "luaconfig_lines": 277,
+ "hd_lines": 154,
+ "logs": {
+  "files": [
+   {
+    "name": "DeltaForce.log",
+    "size": 7633543
+   },
+   {
+    "name": "cef3.log",
+    "size": 32675
+   },
+   {
+    "name": "DeltaForce-backup-2026.11.14-15.15.33.log",
+    "size": 5452993
+   },
+   {
+    "name": "DeltaForce-backup-2026.11.14-15.05.18.log",
+    "size": 6541268
+   }
+  ],
+  "keyword_hits": {}
+ },
+ "pixuicache": [
+  {
+   "path": "pixuicache\\.cache\\items\\00421EE848998E629BB614E7E8BA0835",
+   "size": 199528,
+   "head_hex": "89504e470d0a1a0a0000000d4948445200000822000002c2",
+   "head_ascii": ".PNG........IHDR...\"...."
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\00421EE848998E629BB614E7E8BA0835_head",
+   "size": 400,
+   "head_hex": "6c6173742d6d6f6469666965647c5765642c203234204a75",
+   "head_ascii": "last-modified|Wed, 24 Ju"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\04F8582C02DAB09A2B63E587E5D8CB36",
+   "size": 1768,
+   "head_hex": "ffd8ffe000104a46494600010100000100010000ffdb0043",
+   "head_ascii": "......JFIF.............C"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\04F8582C02DAB09A2B63E587E5D8CB36_head",
+   "size": 348,
+   "head_hex": "4c6173742d4d6f6469666965647c5765642c203035204175",
+   "head_ascii": "Last-Modified|Wed, 05 Au"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\052E8DF051F3729C701773B1AA32742C",
+   "size": 79529,
+   "head_hex": "89504e470d0a1a0a0000000d494844520000014c0000014c",
+   "head_ascii": ".PNG........IHDR...L...L"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\052E8DF051F3729C701773B1AA32742C_head",
+   "size": 397,
+   "head_hex": "6c6173742d6d6f6469666965647c5475652c203136204a75",
+   "head_ascii": "last-modified|Tue, 16 Ju"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\060E92911A6CD7B2B257D78886A3B0FB",
+   "size": 7125,
+   "head_hex": "ffd8ffe000104a46494600010100000100010000ffe20228",
+   "head_ascii": "......JFIF.............("
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\060E92911A6CD7B2B257D78886A3B0FB_head",
+   "size": 307,
+   "head_hex": "6c6173742d6d6f6469666965647c53756e2c203234204d61",
+   "head_ascii": "last-modified|Sun, 24 Ma"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\07C46B8C57590AA0E2A17EA0E561EC43",
+   "size": 7707,
+   "head_hex": "ffd8ffe000104a46494600010100000100010000ffe201d8",
+   "head_ascii": "......JFIF.............."
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\07C46B8C57590AA0E2A17EA0E561EC43_head",
+   "size": 310,
+   "head_hex": "6c6173742d6d6f6469666965647c5361742c203232204175",
+   "head_ascii": "last-modified|Sat, 22 Au"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\084024FECF0A860AE85F312679CA8FCD",
+   "size": 28285,
+   "head_hex": "89504e470d0a1a0a0000000d494844520000014c0000014c",
+   "head_ascii": ".PNG........IHDR...L...L"
+  },
+  {
+   "path": "pixuicache\\.cache\\items\\084024FECF0A860AE85F312679CA8FCD_head",
+   "size": 396,
+   "head_hex": "6c6173742d6d6f6469666965647c5475652c203136204a75",
+   "head_ascii": "last-modified|Tue, 16 Ju"
+  }
+ ],
+ "dolphin_paks": [
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.10_WindowsNoEditor_37129_P.pak",
+   "size": 6667303,
+   "head": "0000000000000000000000000000000000ba0300000000000004bb76d0d3dcd4",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "4469960000000000000000000000000000000001e1126f5a0b0000009a6d6500"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.11_WindowsNoEditor_37130_P.pak",
+   "size": 6032178,
+   "head": "0000000000000000000000000000000000ba0300000000000004bb76d0d3dcd4",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "7bf59d0000000000000000000000000000000001e1126f5a0b000000f5f75b00"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.12_WindowsNoEditor_37131_P.pak",
+   "size": 2122287,
+   "head": "0100000000000000000000000100000049000000000000004a1e000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "337d950000000000000000000000000000000001e1126f5a0b000000f2472000"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.16_WindowsNoEditor_37135_P.pak",
+   "size": 56012369,
+   "head": "010000000000000000000000010000004900000000000000290d000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "7836650000000000000000000000000000000001e1126f5a0b000000943d5603"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.555_WindowsNoEditor_37674_P.pak",
+   "size": 460471,
+   "head": "0000000000000000000000000000000000e403000000000000fee0800195831b",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "3102a40000000000000000000000000000000001e1126f5a0b0000001a030700"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.556_WindowsNoEditor_37675_P.pak",
+   "size": 3903,
+   "head": "010000000000000000000000010000004900000000000000ec03000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "e9575c0000000000000000000000000000000001e1126f5a0b000000520a0000"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.557_WindowsNoEditor_37676_P.pak",
+   "size": 401589,
+   "head": "00000000000000000000000000000000009002000000000000fde436c4d65f79",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "bb27ba0000000000000000000000000000000001e1126f5a0b000000481e0600"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.558_WindowsNoEditor_37677_P.pak",
+   "size": 41057,
+   "head": "0100000000000000000000000100000049000000000000002b27000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "1af7100000000000000000000000000000000001e1126f5a0b000000a49c0000"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.560_WindowsNoEditor_37679_P.pak",
+   "size": 1164631,
+   "head": "010000000000000000000000010000004900000000000000b204000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "a64d5c0000000000000000000000000000000001e1126f5a0b0000004a771000"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.561_WindowsNoEditor_37680_P.pak",
+   "size": 3134,
+   "head": "010000000000000000000000010000004900000000000000cb05000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "f2fd640000000000000000000000000000000001e1126f5a0b000000c1090000"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.565_WindowsNoEditor_37684_P.pak",
+   "size": 6690227,
+   "head": "010000000000000000000000010000004900000000000000650e000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "b6440d0000000000000000000000000000000001e1126f5a0b00000036e36500"
+  },
+  {
+   "path": "DeltaForce\\Saved\\Dolphin\\1.101.37119.18\\Paks\\1.101.37119.18.566_WindowsNoEditor_37685_P.pak",
+   "size": 661456,
+   "head": "0100000000000000000000000100000049000000000000001a0d000000000000",
+   "magic_off_from_tail": 20,
+   "tail_head_hex": "fdf52e0000000000000000000000000000000001e1126f5a0b00000043e70900"
+  }
+ ]
+}

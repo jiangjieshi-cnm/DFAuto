@@ -1,0 +1,8 @@
+[
+ {"tag":"cat_equip","click":[0.066,0.339],"wait":2.0},
+ {"tag":"cat_mod","click":[0.066,0.397],"wait":2.0},
+ {"tag":"cat_ammo","click":[0.066,0.454],"wait":2.0},
+ {"tag":"cat_collect","click":[0.069,0.512],"wait":2.0},
+ {"tag":"cat_consume","click":[0.069,0.569],"wait":2.0},
+ {"tag":"cat_key","click":[0.066,0.627],"wait":2.0}
+]

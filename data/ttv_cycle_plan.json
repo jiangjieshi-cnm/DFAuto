@@ -1,0 +1,683 @@
+{
+ "generated_at": 1794670599.1496303,
+ "now_price": {
+  "TTV": 6947.0,
+  "COOLANT": 329778.0,
+  "COFFEE": 385792.0,
+  "CUTLASS": 26137.0
+ },
+ "unit_rule": {
+  "batch_rounds": 120,
+  "craft_hours": 8,
+  "fee": 0.13,
+  "sell_discount": 0.98
+ },
+ "hourly": {
+  "TTV": [
+   7027,
+   7027,
+   7045,
+   7227,
+   7467,
+   7431,
+   7147,
+   6787,
+   6707,
+   6684,
+   6747,
+   6822,
+   6809,
+   6853,
+   6987,
+   6865,
+   7009,
+   6969,
+   6920,
+   6920,
+   6920,
+   6929,
+   6974,
+   6991
+  ],
+  "COOLANT": [
+   388872,
+   377776,
+   362292,
+   355325,
+   350164,
+   355325,
+   364099,
+   382679,
+   391711,
+   396098,
+   393259,
+   387582,
+   390937,
+   382421,
+   370034,
+   365905,
+   369518,
+   369776,
+   368744,
+   370292,
+   365389,
+   363583,
+   358164,
+   353002
+  ],
+  "COFFEE": [
+   350712,
+   347057,
+   345839,
+   347058,
+   345109,
+   346327,
+   353148,
+   365085,
+   366059,
+   367521,
+   364841,
+   364597,
+   366059,
+   366546,
+   367034,
+   369470,
+   371906,
+   373367,
+   374829,
+   375317,
+   375804,
+   378971,
+   379458,
+   380189
+  ],
+  "CUTLASS": [
+   27430,
+   26945,
+   26379,
+   25814,
+   25652,
+   26379,
+   27026,
+   28158,
+   32361,
+   36969,
+   37211,
+   33574,
+   33573,
+   30825,
+   27268,
+   26622,
+   26622,
+   26622,
+   26622,
+   27511,
+   28077,
+   28077,
+   27996,
+   27592
+  ]
+ },
+ "per_craft_hour": [
+  {
+   "craft_hour": 0,
+   "sell_hour": 8,
+   "ttv_price_sell": 6707,
+   "coolant_cost": 388872,
+   "fuel_cost": 94536,
+   "material_cost": 483408,
+   "revenue": 686172,
+   "profit": 202765
+  },
+  {
+   "craft_hour": 1,
+   "sell_hour": 9,
+   "ttv_price_sell": 6684,
+   "coolant_cost": 377776,
+   "fuel_cost": 93501,
+   "material_cost": 471277,
+   "revenue": 683888,
+   "profit": 212611
+  },
+  {
+   "craft_hour": 2,
+   "sell_hour": 10,
+   "ttv_price_sell": 6747,
+   "coolant_cost": 362292,
+   "fuel_cost": 93055,
+   "material_cost": 455347,
+   "revenue": 690265,
+   "profit": 234918
+  },
+  {
+   "craft_hour": 3,
+   "sell_hour": 11,
+   "ttv_price_sell": 6822,
+   "coolant_cost": 355325,
+   "fuel_cost": 93218,
+   "material_cost": 448543,
+   "revenue": 698007,
+   "profit": 249464
+  },
+  {
+   "craft_hour": 4,
+   "sell_hour": 12,
+   "ttv_price_sell": 6809,
+   "coolant_cost": 350164,
+   "fuel_cost": 92690,
+   "material_cost": 442854,
+   "revenue": 696608,
+   "profit": 253754
+  },
+  {
+   "craft_hour": 5,
+   "sell_hour": 13,
+   "ttv_price_sell": 6853,
+   "coolant_cost": 355325,
+   "fuel_cost": 93176,
+   "material_cost": 448502,
+   "revenue": 701178,
+   "profit": 252677
+  },
+  {
+   "craft_hour": 6,
+   "sell_hour": 14,
+   "ttv_price_sell": 6987,
+   "coolant_cost": 364099,
+   "fuel_cost": 95043,
+   "material_cost": 459142,
+   "revenue": 714820,
+   "profit": 255678
+  },
+  {
+   "craft_hour": 7,
+   "sell_hour": 15,
+   "ttv_price_sell": 6865,
+   "coolant_cost": 382679,
+   "fuel_cost": 98311,
+   "material_cost": 480990,
+   "revenue": 702338,
+   "profit": 221348
+  },
+  {
+   "craft_hour": 8,
+   "sell_hour": 16,
+   "ttv_price_sell": 7009,
+   "coolant_cost": 391711,
+   "fuel_cost": 99605,
+   "material_cost": 491316,
+   "revenue": 717105,
+   "profit": 225789
+  },
+  {
+   "craft_hour": 9,
+   "sell_hour": 17,
+   "ttv_price_sell": 6969,
+   "coolant_cost": 396098,
+   "fuel_cost": 101122,
+   "material_cost": 497220,
+   "revenue": 713012,
+   "profit": 215792
+  },
+  {
+   "craft_hour": 10,
+   "sell_hour": 18,
+   "ttv_price_sell": 6920,
+   "coolant_cost": 393259,
+   "fuel_cost": 100513,
+   "material_cost": 493772,
+   "revenue": 708033,
+   "profit": 214261
+  },
+  {
+   "craft_hour": 11,
+   "sell_hour": 19,
+   "ttv_price_sell": 6920,
+   "coolant_cost": 387582,
+   "fuel_cost": 99543,
+   "material_cost": 487125,
+   "revenue": 708033,
+   "profit": 220908
+  },
+  {
+   "craft_hour": 12,
+   "sell_hour": 20,
+   "ttv_price_sell": 6920,
+   "coolant_cost": 390937,
+   "fuel_cost": 99908,
+   "material_cost": 490845,
+   "revenue": 708033,
+   "profit": 217188
+  },
+  {
+   "craft_hour": 13,
+   "sell_hour": 21,
+   "ttv_price_sell": 6929,
+   "coolant_cost": 382421,
+   "fuel_cost": 99343,
+   "material_cost": 481764,
+   "revenue": 708920,
+   "profit": 227156
+  },
+  {
+   "craft_hour": 14,
+   "sell_hour": 22,
+   "ttv_price_sell": 6974,
+   "coolant_cost": 370034,
+   "fuel_cost": 98576,
+   "material_cost": 468610,
+   "revenue": 713490,
+   "profit": 244880
+  },
+  {
+   "craft_hour": 15,
+   "sell_hour": 23,
+   "ttv_price_sell": 6991,
+   "coolant_cost": 365905,
+   "fuel_cost": 99023,
+   "material_cost": 464928,
+   "revenue": 715297,
+   "profit": 250369
+  },
+  {
+   "craft_hour": 16,
+   "sell_hour": 0,
+   "ttv_price_sell": 7027,
+   "coolant_cost": 369518,
+   "fuel_cost": 99632,
+   "material_cost": 469150,
+   "revenue": 718946,
+   "profit": 249796
+  },
+  {
+   "craft_hour": 17,
+   "sell_hour": 1,
+   "ttv_price_sell": 7027,
+   "coolant_cost": 369776,
+   "fuel_cost": 99997,
+   "material_cost": 469774,
+   "revenue": 718946,
+   "profit": 249173
+  },
+  {
+   "craft_hour": 18,
+   "sell_hour": 2,
+   "ttv_price_sell": 7045,
+   "coolant_cost": 368744,
+   "fuel_cost": 100363,
+   "material_cost": 469107,
+   "revenue": 720754,
+   "profit": 251647
+  },
+  {
+   "craft_hour": 19,
+   "sell_hour": 3,
+   "ttv_price_sell": 7227,
+   "coolant_cost": 370292,
+   "fuel_cost": 100707,
+   "material_cost": 470999,
+   "revenue": 739375,
+   "profit": 268375
+  },
+  {
+   "craft_hour": 20,
+   "sell_hour": 4,
+   "ttv_price_sell": 7467,
+   "coolant_cost": 365389,
+   "fuel_cost": 100970,
+   "material_cost": 466360,
+   "revenue": 763930,
+   "profit": 297570
+  },
+  {
+   "craft_hour": 21,
+   "sell_hour": 5,
+   "ttv_price_sell": 7431,
+   "coolant_cost": 363583,
+   "fuel_cost": 101762,
+   "material_cost": 465345,
+   "revenue": 760280,
+   "profit": 294936
+  },
+  {
+   "craft_hour": 22,
+   "sell_hour": 6,
+   "ttv_price_sell": 7147,
+   "coolant_cost": 358164,
+   "fuel_cost": 101864,
+   "material_cost": 460028,
+   "revenue": 731190,
+   "profit": 271162
+  },
+  {
+   "craft_hour": 23,
+   "sell_hour": 7,
+   "ttv_price_sell": 6787,
+   "coolant_cost": 353002,
+   "fuel_cost": 101945,
+   "material_cost": 454948,
+   "revenue": 694357,
+   "profit": 239410
+  }
+ ],
+ "best_triple": {
+  "base_start": 5,
+  "starts": [
+   5,
+   13,
+   21
+  ],
+  "sells": [
+   13,
+   21,
+   5
+  ],
+  "total_profit": 774769,
+  "rows": [
+   {
+    "craft_hour": 5,
+    "sell_hour": 13,
+    "ttv_price_sell": 6853,
+    "coolant_cost": 355325,
+    "fuel_cost": 93176,
+    "material_cost": 448502,
+    "revenue": 701178,
+    "profit": 252677
+   },
+   {
+    "craft_hour": 13,
+    "sell_hour": 21,
+    "ttv_price_sell": 6929,
+    "coolant_cost": 382421,
+    "fuel_cost": 99343,
+    "material_cost": 481764,
+    "revenue": 708920,
+    "profit": 227156
+   },
+   {
+    "craft_hour": 21,
+    "sell_hour": 5,
+    "ttv_price_sell": 7431,
+    "coolant_cost": 363583,
+    "fuel_cost": 101762,
+    "material_cost": 465345,
+    "revenue": 760280,
+    "profit": 294936
+   }
+  ]
+ },
+ "top_triples": [
+  {
+   "base_start": 5,
+   "starts": [
+    5,
+    13,
+    21
+   ],
+   "sells": [
+    13,
+    21,
+    5
+   ],
+   "total_profit": 774769,
+   "rows": [
+    {
+     "craft_hour": 5,
+     "sell_hour": 13,
+     "ttv_price_sell": 6853,
+     "coolant_cost": 355325,
+     "fuel_cost": 93176,
+     "material_cost": 448502,
+     "revenue": 701178,
+     "profit": 252677
+    },
+    {
+     "craft_hour": 13,
+     "sell_hour": 21,
+     "ttv_price_sell": 6929,
+     "coolant_cost": 382421,
+     "fuel_cost": 99343,
+     "material_cost": 481764,
+     "revenue": 708920,
+     "profit": 227156
+    },
+    {
+     "craft_hour": 21,
+     "sell_hour": 5,
+     "ttv_price_sell": 7431,
+     "coolant_cost": 363583,
+     "fuel_cost": 101762,
+     "material_cost": 465345,
+     "revenue": 760280,
+     "profit": 294936
+    }
+   ]
+  },
+  {
+   "base_start": 6,
+   "starts": [
+    6,
+    14,
+    22
+   ],
+   "sells": [
+    14,
+    22,
+    6
+   ],
+   "total_profit": 771720,
+   "rows": [
+    {
+     "craft_hour": 6,
+     "sell_hour": 14,
+     "ttv_price_sell": 6987,
+     "coolant_cost": 364099,
+     "fuel_cost": 95043,
+     "material_cost": 459142,
+     "revenue": 714820,
+     "profit": 255678
+    },
+    {
+     "craft_hour": 14,
+     "sell_hour": 22,
+     "ttv_price_sell": 6974,
+     "coolant_cost": 370034,
+     "fuel_cost": 98576,
+     "material_cost": 468610,
+     "revenue": 713490,
+     "profit": 244880
+    },
+    {
+     "craft_hour": 22,
+     "sell_hour": 6,
+     "ttv_price_sell": 7147,
+     "coolant_cost": 358164,
+     "fuel_cost": 101864,
+     "material_cost": 460028,
+     "revenue": 731190,
+     "profit": 271162
+    }
+   ]
+  },
+  {
+   "base_start": 4,
+   "starts": [
+    4,
+    12,
+    20
+   ],
+   "sells": [
+    12,
+    20,
+    4
+   ],
+   "total_profit": 768512,
+   "rows": [
+    {
+     "craft_hour": 4,
+     "sell_hour": 12,
+     "ttv_price_sell": 6809,
+     "coolant_cost": 350164,
+     "fuel_cost": 92690,
+     "material_cost": 442854,
+     "revenue": 696608,
+     "profit": 253754
+    },
+    {
+     "craft_hour": 12,
+     "sell_hour": 20,
+     "ttv_price_sell": 6920,
+     "coolant_cost": 390937,
+     "fuel_cost": 99908,
+     "material_cost": 490845,
+     "revenue": 708033,
+     "profit": 217188
+    },
+    {
+     "craft_hour": 20,
+     "sell_hour": 4,
+     "ttv_price_sell": 7467,
+     "coolant_cost": 365389,
+     "fuel_cost": 100970,
+     "material_cost": 466360,
+     "revenue": 763930,
+     "profit": 297570
+    }
+   ]
+  },
+  {
+   "base_start": 3,
+   "starts": [
+    3,
+    11,
+    19
+   ],
+   "sells": [
+    11,
+    19,
+    3
+   ],
+   "total_profit": 738747,
+   "rows": [
+    {
+     "craft_hour": 3,
+     "sell_hour": 11,
+     "ttv_price_sell": 6822,
+     "coolant_cost": 355325,
+     "fuel_cost": 93218,
+     "material_cost": 448543,
+     "revenue": 698007,
+     "profit": 249464
+    },
+    {
+     "craft_hour": 11,
+     "sell_hour": 19,
+     "ttv_price_sell": 6920,
+     "coolant_cost": 387582,
+     "fuel_cost": 99543,
+     "material_cost": 487125,
+     "revenue": 708033,
+     "profit": 220908
+    },
+    {
+     "craft_hour": 19,
+     "sell_hour": 3,
+     "ttv_price_sell": 7227,
+     "coolant_cost": 370292,
+     "fuel_cost": 100707,
+     "material_cost": 470999,
+     "revenue": 739375,
+     "profit": 268375
+    }
+   ]
+  }
+ ],
+ "sell_peak_hours": [
+  {
+   "hour": 4,
+   "price": 7467
+  },
+  {
+   "hour": 5,
+   "price": 7431
+  },
+  {
+   "hour": 3,
+   "price": 7227
+  },
+  {
+   "hour": 6,
+   "price": 7147
+  },
+  {
+   "hour": 2,
+   "price": 7045
+  }
+ ],
+ "coolant_low_hours": [
+  {
+   "hour": 4,
+   "price": 350164
+  },
+  {
+   "hour": 23,
+   "price": 353002
+  },
+  {
+   "hour": 3,
+   "price": 355325
+  },
+  {
+   "hour": 5,
+   "price": 355325
+  },
+  {
+   "hour": 22,
+   "price": 358164
+  }
+ ],
+ "coffee_low_hours": [
+  {
+   "hour": 4,
+   "price": 345109
+  },
+  {
+   "hour": 2,
+   "price": 345839
+  },
+  {
+   "hour": 5,
+   "price": 346327
+  },
+  {
+   "hour": 1,
+   "price": 347057
+  },
+  {
+   "hour": 3,
+   "price": 347058
+  }
+ ],
+ "cutlass_low_hours": [
+  {
+   "hour": 4,
+   "price": 25652
+  },
+  {
+   "hour": 3,
+   "price": 25814
+  },
+  {
+   "hour": 2,
+   "price": 26379
+  },
+  {
+   "hour": 5,
+   "price": 26379
+  },
+  {
+   "hour": 15,
+   "price": 26622
+  }
+ ]
+}

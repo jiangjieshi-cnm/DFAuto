@@ -1,0 +1,3069 @@
+{
+ "schema_version": "1.0",
+ "game": "三角洲行动 / Delta Force",
+ "server": "国服 (CN)",
+ "version": "S12「微光」赛季 (2026-11-05 开启)",
+ "snapshot_time": "2026-11-14T04:50+08:00",
+ "fee_model": "手续费 10% 起（偏离官方推荐价可升至 11%-12%+）+ 保证金 3%（上架即扣、不退还）",
+ "notes": [
+  "配方/等级/耗时来自 deltaforce.th.gl 生产规划器（230 条配方），材料数量与其配方页逐条核对。",
+  "价格来自 g.aitags.cn 价格排行（交易行最低在售价，2026-11-14 04:01 快照）。",
+  "不可交易材料（高级燃料/中级·高级子弹生产零件）按兑换成本或官方参考价折算，见 exchanges.json。",
+  ".300 BLK TTV 配方存在型号歧义，confidence=medium，见 notes。"
+ ],
+ "recipes": [
+  {
+   "id": "r001tac",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".300 BLK TAC-TX",
+   "output_en": ".300 BLK TAC-TX (Gold, tier-5)",
+   "aliases": [
+    "金.300BLK",
+    ".300BLK(5级)"
+   ],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5268,
+   "sell_price_hint_note": "zxfps item 16 实时价（2026-11-14）",
+   "estimated_material_cost": 252027,
+   "estimated_net_profit": 506648,
+   "estimated_profit_per_hour": 63199,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "medium",
+   "notes": "moligod 金.300BLK 同名配方；此前被误标成 .300 BLK TTV，已纠正",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r001ttv",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".300 BLK TTV",
+   "output_en": ".300 BLK TTV (Gold, tier-5 AP)",
+   "aliases": [
+    ".300BLK TTV",
+    "300 BLK TTV*",
+    ".300 Blackout TTV"
+   ],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 1,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "航天冷却剂",
+     "name_en": "Aerospace Coolant",
+     "qty": 1,
+     "unit_price_estimate": 343713
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 6627,
+   "sell_price_hint_note": "zxfps item 1757 实时价（2026-11-14）",
+   "estimated_material_cost": 436829,
+   "estimated_net_profit": 506648,
+   "estimated_profit_per_hour": 63199,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "medium",
+   "notes": "moligod 配方 372850003：高级燃料×1+航天冷却剂×1；与 TAC-TX(金.300BLK 4材料) 是两种不同子弹",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r002",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "4.6x30mm AP ST",
+   "output_en": "4.6x30mm AP ST",
+   "aliases": [],
+   "output_qty": 150,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 1,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "航天冷却剂",
+     "name_en": "Aerospace Coolant",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5911,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 427539,
+   "estimated_net_profit": 343846,
+   "estimated_profit_per_hour": 42891,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": "使用航天冷却剂；S12 限定/高阶弹。",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r003",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.7x28mm SS190",
+   "output_en": "5.7x28mm SS190",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5417,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 230993,
+   "estimated_net_profit": 334542,
+   "estimated_profit_per_hour": 41731,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r004",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "4.6x30mm AP SX",
+   "output_en": "4.6x30mm AP SX",
+   "aliases": [],
+   "output_qty": 150,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "高精度电子卡尺",
+     "name_en": "High-precision Digital Caliper",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 4272,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 237061,
+   "estimated_net_profit": 320435,
+   "estimated_profit_per_hour": 39971,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r005",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "7.62x39mm AP",
+   "output_en": "7.62x39mm AP",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5421,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 254372,
+   "estimated_net_profit": 311580,
+   "estimated_profit_per_hour": 38867,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r006",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "7.62x51mm LS",
+   "output_en": "7.62x51mm LS",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 1,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "航天冷却剂",
+     "name_en": "Aerospace Coolant",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 7400,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 468399,
+   "estimated_net_profit": 304161,
+   "estimated_profit_per_hour": 37941,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": "赛季限定弹：1 航天冷却剂 + 1 高级燃料 → 120 发；售价曾长期锁定 4,800/发。",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r007",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "7.62x51mm M62",
+   "output_en": "7.62x51mm M62",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 3,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 6267,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 361672,
+   "estimated_net_profit": 292603,
+   "estimated_profit_per_hour": 36499,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r008",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.8x42mm DVC12",
+   "output_en": "5.8x42mm DVC12",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5215,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 254780,
+   "estimated_net_profit": 289666,
+   "estimated_profit_per_hour": 36133,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r009",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.45x39mm BS",
+   "output_en": "5.45x39mm BS",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "电动爆破锤",
+     "name_en": "Electric Breaching Hammer",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 4529,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 194278,
+   "estimated_net_profit": 278550,
+   "estimated_profit_per_hour": 34746,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r010",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "9x39mm BP",
+   "output_en": "9x39mm BP",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 4744,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 234214,
+   "estimated_net_profit": 261060,
+   "estimated_profit_per_hour": 32565,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r011",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.56x45mm M995",
+   "output_en": "5.56x45mm M995",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 4732,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 234350,
+   "estimated_net_profit": 259671,
+   "estimated_profit_per_hour": 32391,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r012",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "6.8x51mm Hybrid",
+   "output_en": "6.8x51mm Hybrid",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5074,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 307996,
+   "estimated_net_profit": 221730,
+   "estimated_profit_per_hour": 27659,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r013",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "7.62x54R BT",
+   "output_en": "7.62x54R BT",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 3,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 4,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5614,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 395470,
+   "estimated_net_profit": 190632,
+   "estimated_profit_per_hour": 23779,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r014",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".45 ACP Super",
+   "output_en": ".45 ACP Super",
+   "aliases": [],
+   "output_qty": 120,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 2,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "音讯播放器",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 5002,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r015",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.45x39mm BT",
+   "output_en": "5.45x39mm BT",
+   "aliases": [],
+   "output_qty": 180,
+   "materials": [
+    {
+     "name": "中级子弹生产零件",
+     "name_en": "Intermediate Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 20845
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 37800,
+   "facility_level": 2,
+   "action_level": 27,
+   "sell_price_hint": 1716,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 49492,
+   "estimated_net_profit": 219234,
+   "estimated_profit_per_hour": 20879,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r016",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "7.62x51mm M61",
+   "output_en": "7.62x51mm M61",
+   "aliases": [],
+   "output_qty": 60,
+   "materials": [
+    {
+     "name": "高级子弹生产零件",
+     "name_en": "Advanced Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 61840
+    },
+    {
+     "name": "自旋型手锯",
+     "name_en": "Spinning Hand Saw",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "无线便携电钻",
+     "name_en": "Cordless Portable Drill",
+     "qty": 4,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 14460,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 579894,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": "6级弹，需高级子弹生产零件（禁止交易）。",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r017",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".338 Lap Mag AP",
+   "output_en": ".338 Lap Mag AP",
+   "aliases": [],
+   "output_qty": 10,
+   "materials": [
+    {
+     "name": "高级子弹生产零件",
+     "name_en": "Advanced Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 61840
+    },
+    {
+     "name": "自旋型手锯",
+     "name_en": "Spinning Hand Saw",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 14460,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 498702,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": "一次仅10发；需高级子弹生产零件。",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r018",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "6.8x51mm AP",
+   "output_en": "6.8x51mm AP",
+   "aliases": [],
+   "output_qty": 60,
+   "materials": [
+    {
+     "name": "高级子弹生产零件",
+     "name_en": "Advanced Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 61840
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 4,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 4,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 14460,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 261048,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r019",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "5.7x28mm HT+",
+   "output_en": "5.7x28mm HT+",
+   "aliases": [],
+   "output_qty": 180,
+   "materials": [
+    {
+     "name": "中级子弹生产零件",
+     "name_en": "Intermediate Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 20845
+    },
+    {
+     "name": "火药",
+     "name_en": "Gunpowder",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "记忆卡",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 37800,
+   "facility_level": 2,
+   "action_level": 27,
+   "sell_price_hint": 1656,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 70081,
+   "estimated_net_profit": 189249,
+   "estimated_profit_per_hour": 18024,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r020",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": "12.7x55mm PS12B",
+   "output_en": "12.7x55mm PS12B",
+   "aliases": [],
+   "output_qty": 90,
+   "materials": [
+    {
+     "name": "高级燃料",
+     "name_en": "Advanced Fuel",
+     "qty": 4,
+     "unit_price_estimate": 93116
+    },
+    {
+     "name": "高精度电子卡尺",
+     "name_en": "High-precision Digital Caliper",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 5,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": 4963,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 472430,
+   "estimated_net_profit": -83827,
+   "estimated_profit_per_hour": -10457,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r021",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".50 BMG M903 SLAP",
+   "output_en": ".50 BMG M903 SLAP",
+   "aliases": [],
+   "output_qty": 20,
+   "materials": [
+    {
+     "name": "高级子弹生产零件",
+     "name_en": "Advanced Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 61840
+    },
+    {
+     "name": "高性能燃油",
+     "name_en": "High-performance Fuel",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "液压破门器",
+     "name_en": "Hydraulic Breacher",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "自旋型手锯",
+     "name_en": "Spinning Hand Saw",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 14460,
+   "facility_level": 3,
+   "action_level": 39,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 575984,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r022",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".300 BLK FMJ",
+   "output_en": ".300 BLK (Purple, tier-4)",
+   "aliases": [
+    "紫.300BLK",
+    ".300BLK(4级)",
+    ".300 Blackout (紫色)"
+   ],
+   "output_qty": 180,
+   "materials": [
+    {
+     "name": "中级子弹生产零件",
+     "name_en": "Intermediate Ammo Production Part",
+     "qty": 2,
+     "unit_price_estimate": 20845
+    },
+    {
+     "name": "无线便携电钻",
+     "name_en": "Cordless Portable Drill",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "低级燃料",
+     "name_en": "Low-grade Fuel",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 37800,
+   "facility_level": 2,
+   "action_level": 27,
+   "sell_price_hint": 1827,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 86047,
+   "estimated_net_profit": 200061,
+   "estimated_profit_per_hour": 19053,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "low",
+   "notes": "moligod 紫.300BLK（4 级）；此前输出名未归一，已改为规范弹种名 .300 BLK FMJ",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r023",
+   "facility": "工作台",
+   "facility_en": "Workbench",
+   "output": ".300 BLK V-Max",
+   "output_en": ".300 BLK (Blue, tier-3)",
+   "aliases": [
+    "蓝.300BLK",
+    ".300BLK(3级)",
+    ".300 Blackout (蓝色)"
+   ],
+   "output_qty": 180,
+   "materials": [
+    {
+     "name": "燃油",
+     "name_en": "Fuel Oil",
+     "qty": 1,
+     "unit_price_estimate": 36603
+    },
+    {
+     "name": "初级子弹生产零件",
+     "name_en": "Basic Ammo Production Part",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 27000,
+   "facility_level": 1,
+   "action_level": 15,
+   "sell_price_hint": 302,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 56761,
+   "estimated_net_profit": -9468,
+   "estimated_profit_per_hour": -1262,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "low",
+   "notes": "moligod 蓝.300BLK（3 级）；已改为规范弹种名 .300 BLK V-Max",
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r024",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "高级头盔维修组合",
+   "output_en": "Advanced Helmet Repair Kit",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "移动电缆",
+     "name_en": "Mobile Cable",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "无线便携电钻",
+     "name_en": "Cordless Portable Drill",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 479910,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 330056,
+   "estimated_net_profit": 87466,
+   "estimated_profit_per_hour": 10910,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r025",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "高级护甲维修组合",
+   "output_en": "Advanced Armor Repair Kit",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "移动电缆",
+     "name_en": "Mobile Cable",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "无线便携电钻",
+     "name_en": "Cordless Portable Drill",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 28860,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 498520,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 348434,
+   "estimated_net_profit": 85278,
+   "estimated_profit_per_hour": 10638,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r026",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "精密护甲维修包",
+   "output_en": "Precision Armor Repair Pack",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "特种钢",
+     "name_en": "Special Steel",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "无线便携电钻",
+     "name_en": "Cordless Portable Drill",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 269375,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 123556,
+   "estimated_net_profit": 110800,
+   "estimated_profit_per_hour": 9221,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r027",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "战地医疗箱",
+   "output_en": "Field Med Kit",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "无菌敷料包",
+     "name_en": "Sterile Dressing Pack",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "听诊器",
+     "name_en": "Stethoscope",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "纯净水",
+     "name_en": "Purified Water",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 155826,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 78299,
+   "estimated_net_profit": 57270,
+   "estimated_profit_per_hour": 4766,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r028",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "精密头盔维修包",
+   "output_en": "Precision Helmet Repair Pack",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "特种钢",
+     "name_en": "Special Steel",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "喷漆",
+     "name_en": "Spray Paint",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 92095,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 81341,
+   "estimated_net_profit": -1218,
+   "estimated_profit_per_hour": -101,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r029",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "感知强化剂",
+   "output_en": "Perception Enhancer",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "含氟牙膏",
+     "name_en": "Fluoride Toothpaste",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "乳酪",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 42000,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r030",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "感知活化针",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "含氟牙膏",
+     "name_en": "Fluoride Toothpaste",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 7458,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r031",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "OE2战斗兴奋剂",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "纯净水",
+     "name_en": "Purified Water",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "乳酪",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 23003,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r032",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "去甲肾上腺素",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "乳酪",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 10450,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r033",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "M1肌肉强化针",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "乳酪",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 15000,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r034",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "体能针",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "英式茶包",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "含氟牙膏",
+     "name_en": "Fluoride Toothpaste",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 26182,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r035",
+   "facility": "制药台",
+   "facility_en": "Pharmacy Bench",
+   "output": "M2肌肉注射剂",
+   "output_en": "M2 Muscle Injector",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "小药瓶",
+     "name_en": "Small Medicine Bottle",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "纯净水",
+     "name_en": "Purified Water",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "乳酪",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 35000,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r036",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "重型突击背心",
+   "output_en": "Heavy Assault Vest",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 516121,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 76735,
+   "estimated_net_profit": 372290,
+   "estimated_profit_per_hour": 30981,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r037",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "FS复合防弹衣",
+   "output_en": "FS Composite Body Armor",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 428633,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 37248,
+   "estimated_net_profit": 335663,
+   "estimated_profit_per_hour": 27933,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r038",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "Hvk-2防弹衣",
+   "output_en": "Hvk-2 Body Armor",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 407609,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 68193,
+   "estimated_net_profit": 286427,
+   "estimated_profit_per_hour": 23836,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r039",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "精英防弹衣",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 37248,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r040",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "GN重型夜视头盔",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "镜头",
+     "name_en": "Lens",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 627280,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 470852,
+   "estimated_net_profit": 74882,
+   "estimated_profit_per_hour": 6231,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r041",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "MK-2战术背心",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "陶瓷护甲",
+     "name_en": "Ballistic Ceramic",
+     "qty": 1,
+     "unit_price_estimate": 36603
+    },
+    {
+     "name": "调味料套组",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "角磨机",
+     "name_en": "Angle Grinder",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 72060,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 173216,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": null,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r042",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "GIR野战胸挂",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "高分子布料",
+     "name_en": "Polymer Fabric",
+     "qty": 1,
+     "unit_price_estimate": 36603
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "螺丝刀",
+     "name_en": "Screwdriver",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 119073,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 54160,
+   "estimated_net_profit": 49434,
+   "estimated_profit_per_hour": 4114,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r043",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "DAR突击手胸挂",
+   "output_en": null,
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "聚乙烯纤维",
+     "name_en": "Polyethylene Fiber",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高精度电子卡尺",
+     "name_en": "High-precision Digital Caliper",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "螺丝刀",
+     "name_en": "Screwdriver",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 74376,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r044",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "H09防暴头盔",
+   "output_en": "H09 Riot Helmet",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 326876,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 30945,
+   "estimated_net_profit": 253437,
+   "estimated_profit_per_hour": 21090,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r045",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "DICH-1战术头盔",
+   "output_en": "DICH-1 Tactical Helmet",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 301146,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 37248,
+   "estimated_net_profit": 224749,
+   "estimated_profit_per_hour": 18703,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r046",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "GN重型头盔",
+   "output_en": "GN Heavy Helmet",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "芳纶纤维",
+     "name_en": "Aramid Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "压力计",
+     "name_en": "Pressure Gauge",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 222150,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 39193,
+   "estimated_net_profit": 154078,
+   "estimated_profit_per_hour": 12822,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r047",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "GN久战重型夜视头盔",
+   "output_en": "GN Heavy NV Helmet",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "陶瓷护甲",
+     "name_en": "Ballistic Ceramic",
+     "qty": 1,
+     "unit_price_estimate": 36603
+    },
+    {
+     "name": "高出力粉碎钳",
+     "name_en": "High-power Crusher Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 261428,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 84254,
+   "estimated_net_profit": 143188,
+   "estimated_profit_per_hour": 7948,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r048",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "Mask-1铁壁头盔",
+   "output_en": "Mask-1 Iron Wall Helmet",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "钛合金",
+     "name_en": "Titanium Alloy",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 117989,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 8050,
+   "estimated_net_profit": 94600,
+   "estimated_profit_per_hour": 7872,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r049",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "GT5野战背包",
+   "output_en": "GT5 Field Backpack",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "聚乙烯纤维",
+     "name_en": "Polyethylene Fiber",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "螺丝刀",
+     "name_en": "Screwdriver",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "布基胶带",
+     "name_en": "Duct Tape",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 43260,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 126000,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 28620,
+   "estimated_net_profit": 81000,
+   "estimated_profit_per_hour": 6741,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r050",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "黑鹰野战胸挂",
+   "output_en": "Blackhawk Field Chest Rig",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "聚乙烯纤维",
+     "name_en": "Polyethylene Fiber",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 3,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "螺丝刀",
+     "name_en": "Screwdriver",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 48042,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r051",
+   "facility": "防具台",
+   "facility_en": "Armor Bench",
+   "output": "飓风战术胸挂",
+   "output_en": "Hurricane Tactical Chest Rig",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "聚乙烯纤维",
+     "name_en": "Polyethylene Fiber",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 64860,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": null,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 35794,
+   "estimated_net_profit": null,
+   "estimated_profit_per_hour": null,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r052",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "HVK旋风强化导气",
+   "output_en": "HVK Cyclone Gas Block",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "石工锤",
+     "name_en": "Masonry Hammer",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 24300,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 142606,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 37998,
+   "estimated_net_profit": 86069,
+   "estimated_profit_per_hour": 12751,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r053",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "轻语战术消音器",
+   "output_en": "Whisper Tactical Suppressor",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "石工锤",
+     "name_en": "Masonry Hammer",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "尖嘴钳",
+     "name_en": "Needle-nose Pliers",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 25260,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 87463,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 40480,
+   "estimated_net_profit": 35613,
+   "estimated_profit_per_hour": 5075,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r054",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "XCOG突击3.5倍瞄准镜",
+   "output_en": "XCOG 3.5x Scope",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "超能胶",
+     "name_en": null,
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 21660,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 65181,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 30089,
+   "estimated_net_profit": 26618,
+   "estimated_profit_per_hour": 4424,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r055",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "视点3倍瞄准镜",
+   "output_en": "Sight 3x Scope",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 3,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 21660,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 60555,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 30591,
+   "estimated_net_profit": 22092,
+   "estimated_profit_per_hour": 3672,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r056",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "M157火控光学系统",
+   "output_en": "M157 Fire Control Optic",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "高精度电子卡尺",
+     "name_en": "High-precision Digital Caliper",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 32460,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 37874,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 46630,
+   "estimated_net_profit": -13680,
+   "estimated_profit_per_hour": -1517,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r057",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "全景红点瞄准镜",
+   "output_en": "Panoramic Red Dot",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "一盒钉子",
+     "name_en": "Box of Nails",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 32460,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 22084,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 10008,
+   "estimated_net_profit": 9205,
+   "estimated_profit_per_hour": 1021,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r058",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "多用途战术增高架",
+   "output_en": "Multi-purpose Riser",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "LED灯管",
+     "name_en": "LED Tube",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "波纹软管",
+     "name_en": "Corrugated Hose",
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 32460,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 16835,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 5562,
+   "estimated_net_profit": 9084,
+   "estimated_profit_per_hour": 1008,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r059",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "死寂消音器",
+   "output_en": "Dead Silence Suppressor",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "石工锤",
+     "name_en": "Masonry Hammer",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 37800,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 47974,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 37998,
+   "estimated_net_profit": 3739,
+   "estimated_profit_per_hour": 356,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r060",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "骨架狙击枪托",
+   "output_en": "Skeleton Sniper Stock",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "超能胶",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 32460,
+   "facility_level": 1,
+   "action_level": null,
+   "sell_price_hint": 35573,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 19937,
+   "estimated_net_profit": 11012,
+   "estimated_profit_per_hour": 1221,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r061",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "复合弓",
+   "output_en": "Compound Bow",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "工具箱",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 2,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 2,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 54060,
+   "facility_level": 2,
+   "action_level": null,
+   "sell_price_hint": 114000,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 67662,
+   "estimated_net_profit": 31518,
+   "estimated_profit_per_hour": 2099,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r062",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "AUG突击步枪",
+   "output_en": "AUG Assault Rifle",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "工具箱",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 4,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 86460,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 122314,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 58713,
+   "estimated_net_profit": 47700,
+   "estimated_profit_per_hour": 1986,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  },
+  {
+   "id": "r063",
+   "facility": "技术中心",
+   "facility_en": "Tech Center",
+   "output": "M4A1突击步枪",
+   "output_en": "M4A1 Assault Rifle",
+   "aliases": [],
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "工具箱",
+     "name_en": null,
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "枪械零件",
+     "name_en": "Gun Parts",
+     "qty": 1,
+     "unit_price_estimate": null
+    },
+    {
+     "name": "原木木板",
+     "name_en": "Raw Wood Plank",
+     "qty": 4,
+     "unit_price_estimate": null
+    }
+   ],
+   "craft_seconds": 86460,
+   "facility_level": 3,
+   "action_level": null,
+   "sell_price_hint": 117573,
+   "sell_price_hint_note": "g.aitags.cn/price-rank 交易行最低在售价快照 2026-11-14 04:01（哈夫币）",
+   "estimated_material_cost": 58713,
+   "estimated_net_profit": 43576,
+   "estimated_profit_per_hour": 1814,
+   "profit_model": "net = sell_price*qty*(1-10%手续费-3%保证金) - material_cost; 材料价用交易行最低在售价，不可交易材料用兑换成本推算",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/production",
+    "https://deltaforce.th.gl/zh-TW/production-planner",
+    "https://g.aitags.cn/manufacture",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "confidence": "high",
+   "notes": null,
+   "snapshot": "2026-11-14"
+  }
+ ]
+}

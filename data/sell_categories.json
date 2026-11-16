@@ -1,0 +1,105 @@
+{
+ "generated_at": "2026-11-15T05:07:06",
+ "icons_y": [
+  0.211,
+  0.274,
+  0.348,
+  0.396,
+  0.459,
+  0.511,
+  0.585,
+  0.656
+ ],
+ "categories": [
+  {
+   "y": 0.211,
+   "tooltip": [
+    "中圾材科箱",
+    "54/54"
+   ],
+   "header": [
+    "有达择要上架的道具"
+   ],
+   "filled": 35,
+   "shot": "_shots\\sell_cats\\cat_211_050642.png"
+  },
+  {
+   "y": 0.274,
+   "tooltip": [
+    "高圾医药箱",
+    "72/72"
+   ],
+   "header": [
+    "有择要上架的道具"
+   ],
+   "filled": 78,
+   "shot": "_shots\\sell_cats\\cat_274_050646.png"
+  },
+  {
+   "y": 0.348,
+   "tooltip": [
+    "初圾医药箱",
+    "36/36"
+   ],
+   "header": [
+    "有择要上架的道具"
+   ],
+   "filled": 42,
+   "shot": "_shots\\sell_cats\\cat_348_050649.png"
+  },
+  {
+   "y": 0.396,
+   "tooltip": [
+    "高圾弹药箱",
+    "IV"
+   ],
+   "header": [
+    "有达择要上架的道具"
+   ],
+   "filled": 8,
+   "shot": "_shots\\sell_cats\\cat_396_050653.png"
+  },
+  {
+   "y": 0.459,
+   "tooltip": [],
+   "header": [
+    "有择要上架的道具"
+   ],
+   "filled": 44,
+   "shot": "_shots\\sell_cats\\cat_459_050656.png"
+  },
+  {
+   "y": 0.511,
+   "tooltip": [
+    "钓鱼扩容"
+   ],
+   "header": [
+    "有达择要上架的道具"
+   ],
+   "filled": 22,
+   "shot": "_shots\\sell_cats\\cat_511_050700.png"
+  },
+  {
+   "y": 0.585,
+   "tooltip": [
+    "钓鱼扩容"
+   ],
+   "header": [
+    "有达择要上架的道具"
+   ],
+   "filled": 22,
+   "shot": "_shots\\sell_cats\\cat_585_050703.png"
+  },
+  {
+   "y": 0.656,
+   "tooltip": [
+    "钓鱼扩容"
+   ],
+   "header": [
+    "有达择要上架的道具"
+   ],
+   "filled": 22,
+   "shot": "_shots\\sell_cats\\cat_656_050706.png"
+  }
+ ]
+}

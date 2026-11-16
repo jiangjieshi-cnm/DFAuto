@@ -1,0 +1,370 @@
+{
+ "generated_at": 1794645249.6407921,
+ "generated_at_str": "2026-11-14 16:34:09",
+ "ammo_1d_down": [
+  {
+   "bl": -10.44,
+   "grade": 4,
+   "id": 1704,
+   "isGet": 1,
+   "name": "4.6x30mm FMJ ST",
+   "oid": 1361,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/4.6x30.png",
+   "price": 1072
+  },
+  {
+   "bl": -9.06,
+   "grade": 3,
+   "id": 1730,
+   "isGet": 1,
+   "name": "5.7x28mm HT",
+   "oid": 1385,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/5.7x28.png",
+   "price": 602
+  },
+  {
+   "bl": -2.79,
+   "grade": 5,
+   "id": 5,
+   "isGet": 1,
+   "name": "5.56x45mm M995",
+   "oid": 635,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/5.56x45mm.png",
+   "price": 4537
+  },
+  {
+   "bl": -2.61,
+   "grade": 3,
+   "id": 53,
+   "isGet": 1,
+   "name": "12 Gauge 8.5毫米鹿弹",
+   "oid": 623,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/12-Gauge.png",
+   "price": 373
+  },
+  {
+   "bl": 0,
+   "grade": 5,
+   "id": 1757,
+   "isGet": 1,
+   "name": ".300 BLK TTV",
+   "oid": 1395,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/300BLK.png",
+   "price": 7027
+  }
+ ],
+ "ammo_7d_down": [
+  {
+   "bl": -18.91,
+   "grade": 4,
+   "id": 1704,
+   "isGet": 1,
+   "name": "4.6x30mm FMJ ST",
+   "oid": 1361,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/4.6x30.png",
+   "price": 1322
+  },
+  {
+   "bl": -14.6,
+   "grade": 5,
+   "id": 13,
+   "isGet": 1,
+   "name": "7.62x54R BT",
+   "oid": 658,
+   "pic": "https://orzice.com/update/sjz_pic/658.png",
+   "price": 6574
+  },
+  {
+   "bl": -11.41,
+   "grade": 5,
+   "id": 15,
+   "isGet": 1,
+   "name": "4.6x30mm AP SX",
+   "oid": 668,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/4.6x30mm.png",
+   "price": 4822
+  },
+  {
+   "bl": -4.94,
+   "grade": 5,
+   "id": 1318,
+   "isGet": 1,
+   "name": ".45 ACP Super",
+   "oid": 1379,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/45-ACP.png",
+   "price": 5262
+  },
+  {
+   "bl": -4.12,
+   "grade": 5,
+   "id": 5,
+   "isGet": 1,
+   "name": "5.56x45mm M995",
+   "oid": 635,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/5.56x45mm.png",
+   "price": 4732
+  }
+ ],
+ "ammo_7d_up": [
+  {
+   "bl": 54.66,
+   "grade": 3,
+   "id": 1284,
+   "isGet": 1,
+   "name": "45-70 Govt RN",
+   "oid": 1212,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/37290300001.png",
+   "price": 494
+  },
+  {
+   "bl": 34.48,
+   "grade": 3,
+   "id": 40,
+   "isGet": 1,
+   "name": "9x39mm SP5",
+   "oid": 665,
+   "pic": "https://orzice.com/update/sjz_pic/665.png",
+   "price": 464
+  },
+  {
+   "bl": 32.26,
+   "grade": 3,
+   "id": 38,
+   "isGet": 1,
+   "name": "5.45x39mm PS",
+   "oid": 631,
+   "pic": "https://orzice.com/update/sjz_pic/631.png",
+   "price": 279
+  },
+  {
+   "bl": 31.23,
+   "grade": 4,
+   "id": 1733,
+   "isGet": 1,
+   "name": "5.45x39mm SPALL",
+   "oid": 1390,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/5.45x39.png",
+   "price": 1457
+  },
+  {
+   "bl": 31.18,
+   "grade": 4,
+   "id": 1283,
+   "isGet": 1,
+   "name": "45-70 Govt FMJ",
+   "oid": 1211,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/37290400001.png",
+   "price": 1668
+  }
+ ],
+ "item_1d_down": [
+  {
+   "bl": -11.63,
+   "grade": 6,
+   "id": 83,
+   "isGet": 1,
+   "name": "酒店国王房",
+   "oid": 681,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E9%95%BF%E5%BC%93%E6%BA%AA%E8%B0%B7%E9%87%91%E5%8D%A1.png",
+   "price": 4489866
+  },
+  {
+   "bl": -10.53,
+   "grade": 4,
+   "id": 1110,
+   "isGet": 1,
+   "name": "监狱体检室",
+   "oid": 742,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15050500003.png",
+   "price": 648027
+  },
+  {
+   "bl": -8.33,
+   "grade": 6,
+   "id": 79,
+   "isGet": 1,
+   "name": "总裁室会客厅",
+   "oid": 708,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E8%88%AA%E5%A4%A9%E5%9F%BA%E5%9C%B0%E9%87%91%E5%8D%A1.png",
+   "price": 4123960
+  },
+  {
+   "bl": -8.11,
+   "grade": 6,
+   "id": 1104,
+   "isGet": 1,
+   "name": "典狱长收藏室",
+   "oid": 737,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15050500004.png",
+   "price": 4989484
+  },
+  {
+   "bl": -7.69,
+   "grade": 5,
+   "id": 1601,
+   "isGet": 1,
+   "name": "汽轮机控制室",
+   "oid": 1344,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15050600004.png",
+   "price": 683500
+  }
+ ],
+ "collectible_7d_up": [
+  {
+   "bl": 38.46,
+   "grade": 5,
+   "id": 94,
+   "isGet": 1,
+   "name": "酒店王子房",
+   "oid": 676,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E9%95%BF%E5%BC%93%E6%BA%AA%E8%B0%B7%E7%99%BD%E5%8D%A1.png",
+   "price": 699243
+  },
+  {
+   "bl": 25,
+   "grade": 5,
+   "id": 98,
+   "isGet": 1,
+   "name": "雷达站数据中心",
+   "oid": 685,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E9%95%BF%E5%BC%93%E6%BA%AA%E8%B0%B7%E7%99%BD%E5%8D%A1.png",
+   "price": 564693
+  },
+  {
+   "bl": 25,
+   "grade": 5,
+   "id": 95,
+   "isGet": 1,
+   "name": "酒店黑桃房",
+   "oid": 677,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E9%95%BF%E5%BC%93%E6%BA%AA%E8%B0%B7%E7%99%BD%E5%8D%A1.png",
+   "price": 1007368
+  },
+  {
+   "bl": 22.73,
+   "grade": 5,
+   "id": 1108,
+   "isGet": 1,
+   "name": "水位控制室",
+   "oid": 736,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/15050500010.png",
+   "price": 1501984
+  },
+  {
+   "bl": 21.43,
+   "grade": 5,
+   "id": 96,
+   "isGet": 1,
+   "name": "酒店方片房",
+   "oid": 678,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/key/p_%E9%95%BF%E5%BC%93%E6%BA%AA%E8%B0%B7%E7%99%BD%E5%8D%A1.png",
+   "price": 473749
+  }
+ ],
+ "ammo_yesterday_flip": [
+  {
+   "bl": 43,
+   "grade": 3,
+   "hour_max": 4,
+   "hour_min": 0,
+   "id": 1284,
+   "name": "45-70 Govt RN",
+   "oid": 1212,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/37290300001.png",
+   "price_max": 764,
+   "price_min": 464,
+   "profit": 200.68
+  },
+  {
+   "bl": 36,
+   "grade": 3,
+   "hour_max": 22,
+   "hour_min": 7,
+   "id": 51,
+   "name": ".357 Magnum JHP",
+   "oid": 605,
+   "pic": "https://orzice.com/update/sjz_pic/605.png",
+   "price_max": 499,
+   "price_min": 319,
+   "profit": 115.13
+  },
+  {
+   "bl": 27,
+   "grade": 3,
+   "hour_max": 14,
+   "hour_min": 9,
+   "id": 52,
+   "name": ".50 AE JHP",
+   "oid": 615,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/50-AE.png",
+   "price_max": 504,
+   "price_min": 344,
+   "profit": 94.48
+  },
+  {
+   "bl": 26,
+   "grade": 3,
+   "hour_max": 18,
+   "hour_min": 9,
+   "id": 1118,
+   "name": "玻纤柳叶箭矢",
+   "oid": 672,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/37270300001.png",
+   "price_max": 769,
+   "price_min": 529,
+   "profit": 140.03
+  },
+  {
+   "bl": 25,
+   "grade": 4,
+   "hour_max": 19,
+   "hour_min": 6,
+   "id": 31,
+   "name": ".50 AE FMJ",
+   "oid": 614,
+   "pic": "https://playerhub.df.qq.com/playerhub/60004/object/gun/ammo/50-AE.png",
+   "price_max": 740,
+   "price_min": 515,
+   "profit": 128.8
+  },
+  {
+   "bl": 24,
+   "grade": 3,
+   "hour_max": 19,
+   "hour_min": 2,
+   "id": 40,
+   "name": "9x39mm SP5",
+   "oid": 665,
+   "pic": "https://orzice.com/update/sjz_pic/665.png",
+   "price_max": 604,
+   "price_min": 424,
+   "profit": 101.48
+  },
+  {
+   "bl": 21,
+   "grade": 3,
+   "hour_max": 21,
+   "hour_min": 1,
+   "id": 50,
+   "name": ".357 Magnum 9号霰射\"鼠弹\"",
+   "oid": 606,
+   "pic": "https://orzice.com/update/sjz_pic/606.png",
+   "price_max": 268,
+   "price_min": 193,
+   "profit": 40.16
+  },
+  {
+   "bl": 21,
+   "grade": 3,
+   "hour_max": 6,
+   "hour_min": 0,
+   "id": 41,
+   "name": "12.7x55mm PS12A",
+   "oid": 625,
+   "pic": "https://orzice.com/update/sjz_pic/625.png",
+   "price_max": 624,
+   "price_min": 449,
+   "profit": 93.88
+  }
+ ]
+}

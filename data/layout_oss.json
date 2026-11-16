@@ -1,0 +1,439 @@
+{
+  "schema": "deltaforce_specialops_layout_oss_v1",
+  "generated_at": "2026-11-14T05:00+08:00",
+  "deltaforcess_pixel_1920x1080": {
+    "baseline_resolution": [
+      1920,
+      1080
+    ],
+    "scale_rule": "主程序 scale_factor = 屏幕宽度/1920，对所有 departments_coords 坐标同比缩放；只接受 1920x1080 / 2560x1440 / 3840x2160",
+    "dash_page": {
+      "tech": {
+        "free": [
+          240,
+          436
+        ],
+        "free_size": [
+          80,
+          36
+        ],
+        "timmer": [
+          164,
+          474
+        ],
+        "timmer_size": [
+          98,
+          26
+        ]
+      },
+      "work": {
+        "free": [
+          592,
+          436
+        ],
+        "free_size": [
+          80,
+          36
+        ],
+        "timmer": [
+          518,
+          474
+        ],
+        "timmer_size": [
+          98,
+          26
+        ]
+      },
+      "medical": {
+        "free": [
+          240,
+          788
+        ],
+        "free_size": [
+          80,
+          36
+        ],
+        "timmer": [
+          164,
+          826
+        ],
+        "timmer_size": [
+          98,
+          26
+        ]
+      },
+      "armor": {
+        "free": [
+          592,
+          788
+        ],
+        "free_size": [
+          80,
+          36
+        ],
+        "timmer": [
+          518,
+          826
+        ],
+        "timmer_size": [
+          98,
+          26
+        ]
+      }
+    },
+    "list": {
+      "list_black_spot": [
+        110,
+        540
+      ],
+      "list_point": [
+        182,
+        162
+      ],
+      "list_size": [
+        348,
+        816
+      ],
+      "item_size": [
+        368,
+        84
+      ]
+    },
+    "buy": {
+      "price_point": [
+        834,
+        734
+      ],
+      "price_size": [
+        250,
+        38
+      ],
+      "buy_points": [
+        [
+          846,
+          856
+        ],
+        [
+          886,
+          856
+        ]
+      ],
+      "buy_size": [
+        36,
+        36
+      ],
+      "buy_positions": [
+        [
+          866,
+          874
+        ],
+        [
+          906,
+          874
+        ]
+      ],
+      "price_position": [
+        964,
+        750
+      ],
+      "build_position": [
+        1682,
+        950
+      ]
+    },
+    "page_probe": {
+      "tech_dep_region": [
+        194,
+        252,
+        90,
+        35
+      ],
+      "must_contain": "技术中心"
+    },
+    "ocr_configs": {
+      "tech": "--psm 7 -l chi_sim",
+      "work": "--psm 7 -l chi_sim -c tessedit_char_whitelist= 0123456789.ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+双头弹独箭形号霰射鼠",
+      "medical": "--psm 7 -l chi_sim",
+      "armor": "--psm 7 -l chi_sim"
+    },
+    "ocr_match_thresholds": {
+      "tech": 71,
+      "work": 96.5,
+      "medical": 80,
+      "armor": 80
+    },
+    "source": "yi-zelin/DeltaForceSS config.yaml (S11 rev, commit 59bf389)"
+  },
+  "deltacrafting_normalized": {
+    "coordinate_system": "客户区归一化 0..1（x=像素X/客户区宽，y=像素Y/客户区高），任意 16:9 分辨率换算",
+    "calibrated_on": "2560×1440 实机标定；1920×1080 样本验证 2026-07-30(rev9:新增仓库空间不足 Toast 判定)",
+    "keywords": {
+      "idle": [
+        "空闲中",
+        "空闲"
+      ],
+      "buttonProduce": [
+        "生产"
+      ],
+      "buttonReplenish": [
+        "一键补齐",
+        "补齐"
+      ],
+      "buttonAbort": [
+        "中止"
+      ],
+      "buttonCollect": [
+        "领取"
+      ],
+      "launcherStart": [
+        "开始游戏"
+      ]
+    },
+    "screens": {
+      "mode-select": {
+        "probe": {
+          "roi": {
+            "x": 0.04,
+            "y": 0.655,
+            "w": 0.23,
+            "h": 0.055
+          },
+          "mustContain": "战役模式"
+        },
+        "points": {
+          "mode-entry": {
+            "x": 0.27,
+            "y": 0.382
+          }
+        },
+        "rois": {}
+      },
+      "promo-announce": {
+        "probe": {
+          "roi": {
+            "x": 0.42,
+            "y": 0.925,
+            "w": 0.16,
+            "h": 0.062
+          },
+          "mustContain": "继续"
+        },
+        "points": {},
+        "rois": {}
+      },
+      "safehouse": {
+        "probe": {
+          "roi": {
+            "x": 0.38,
+            "y": 0.89,
+            "w": 0.24,
+            "h": 0.1
+          },
+          "mustContain": "开始游戏"
+        },
+        "points": {},
+        "rois": {}
+      },
+      "lobby": {
+        "probe": {
+          "roi": {
+            "x": 0.79,
+            "y": 0.865,
+            "w": 0.18,
+            "h": 0.062
+          },
+          "mustContain": "行前备战",
+          "upscale": 1.5
+        },
+        "points": {
+          "specops-entry": {
+            "x": 0.4375,
+            "y": 0.0507
+          }
+        },
+        "rois": {}
+      },
+      "specops-home": {
+        "probe": {
+          "roi": {
+            "x": 0.06,
+            "y": 0.075,
+            "w": 0.14,
+            "h": 0.07
+          },
+          "mustContain": "升级制造"
+        },
+        "points": {
+          "slot-tech-center": {
+            "x": 0.1435,
+            "y": 0.3956
+          },
+          "slot-workbench": {
+            "x": 0.33,
+            "y": 0.3956
+          },
+          "slot-pharmacy-lab": {
+            "x": 0.1435,
+            "y": 0.7164
+          },
+          "slot-armor-station": {
+            "x": 0.33,
+            "y": 0.7164
+          },
+          "back-to-lobby": {
+            "x": 0.09,
+            "y": 0.0507
+          }
+        },
+        "rois": {
+          "slot-tech-center": {
+            "x": 0.055,
+            "y": 0.309,
+            "w": 0.178,
+            "h": 0.175
+          },
+          "slot-workbench": {
+            "x": 0.241,
+            "y": 0.309,
+            "w": 0.178,
+            "h": 0.175
+          },
+          "slot-pharmacy-lab": {
+            "x": 0.055,
+            "y": 0.629,
+            "w": 0.178,
+            "h": 0.175
+          },
+          "slot-armor-station": {
+            "x": 0.241,
+            "y": 0.629,
+            "w": 0.178,
+            "h": 0.175
+          }
+        }
+      },
+      "production": {
+        "probe": {
+          "roi": {
+            "x": 0.04,
+            "y": 0.08,
+            "w": 0.27,
+            "h": 0.075
+          },
+          "mustContain": "全部类型"
+        },
+        "points": {
+          "action-button": {
+            "x": 0.9,
+            "y": 0.881
+          }
+        },
+        "rois": {
+          "list-area": {
+            "x": 0.046,
+            "y": 0.178,
+            "w": 0.254,
+            "h": 0.742
+          },
+          "detail-title": {
+            "x": 0.325,
+            "y": 0.148,
+            "w": 0.165,
+            "h": 0.056
+          },
+          "action-button": {
+            "x": 0.82,
+            "y": 0.85,
+            "w": 0.15,
+            "h": 0.062
+          },
+          "remaining-time": {
+            "x": 0.795,
+            "y": 0.788,
+            "w": 0.175,
+            "h": 0.062
+          }
+        }
+      },
+      "replenish-popup": {
+        "probe": {
+          "roi": {
+            "x": 0.19,
+            "y": 0.2,
+            "w": 0.17,
+            "h": 0.1
+          },
+          "mustContain": "补齐清单"
+        },
+        "points": {
+          "buy": {
+            "x": 0.5,
+            "y": 0.699
+          }
+        },
+        "rois": {}
+      },
+      "collect-result": {
+        "probe": {
+          "roi": {
+            "x": 0.4,
+            "y": 0.185,
+            "w": 0.2,
+            "h": 0.09
+          },
+          "mustContain": "奖励"
+        },
+        "points": {
+          "dismiss": {
+            "x": 0.501,
+            "y": 0.957
+          }
+        },
+        "rois": {}
+      },
+      "abort-confirm": {
+        "probe": {
+          "roi": {
+            "x": 0.36,
+            "y": 0.4,
+            "w": 0.28,
+            "h": 0.075
+          },
+          "mustContain": "不退回"
+        },
+        "points": {
+          "confirm": {
+            "x": 0.582,
+            "y": 0.622
+          }
+        },
+        "rois": {}
+      },
+      "warehouse-full": {
+        "probe": {
+          "roi": {
+            "x": 0.42,
+            "y": 0.135,
+            "w": 0.18,
+            "h": 0.065
+          },
+          "mustContain": "仓库空间不足"
+        },
+        "points": {},
+        "rois": {}
+      }
+    },
+    "source": "ixekico/DeltaCrafting Data/anchors.json rev9 (MIT)"
+  },
+  "field_notes": {
+    "dash_page.free": "设施槽位点击点（空闲/制造中/完成都点这里进入）",
+    "dash_page.timmer": "倒计时 OCR 区域左上角；timmer_size 为宽高",
+    "list_point/list_size": "生产界面左侧配方列表 OCR 区域 (x,y,w,h)",
+    "item_size": "单行配方 item 的标称尺寸，用于 Canny+Hough 切行时的最小面积过滤",
+    "list_black_spot": "滚动鼠标悬停点（列表内空白处）",
+    "price_point/price_size": "一键补齐清单弹窗内的总价 OCR 区域",
+    "buy_points/buy_size": "槽位上『缺料可购买』图标位置（3材料/4材料两套）",
+    "buy_positions": "点击进入购买页的按钮位置",
+    "build_position": "生产页右下『生产/开始制造』按钮"
+  }
+}

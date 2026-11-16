@@ -1,0 +1,27 @@
+{
+ "source": "_shots\\live_bus\\shots\\035413_933_sell_ammo_again.png",
+ "image": [
+  960,
+  540
+ ],
+ "containers": [],
+ "grid_bbox": [
+  0.6,
+  0.1704,
+  0.9979,
+  1.0
+ ],
+ "content_bbox": [
+  0.6,
+  0.1994,
+  0.9979,
+  1.0
+ ],
+ "cols": 8,
+ "rows_est": 9,
+ "cell_size_norm": [
+  0.0497,
+  0.0922
+ ],
+ "montage": "_shots\\sell_research\\grid_montage.png"
+}

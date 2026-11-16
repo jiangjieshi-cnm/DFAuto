@@ -1,0 +1,225 @@
+{
+ "version": 2,
+ "generated_at": "2026-11-15T16:35:16",
+ "client_size": [
+  960,
+  540
+ ],
+ "sources": [
+  "assets/templates/*.png",
+  "data/templates/*.png",
+  "src/dfauto/templates.py SEMANTIC_TEMPLATES"
+ ],
+ "item_templates": {
+  "300BLKTTV": {
+   "native": "data\\templates\\300BLKTTV.png",
+   "sell_scale": "data\\templates\\300BLKTTV_sell.png",
+   "native_size": [
+    37,
+    46
+   ],
+   "sell_size": [
+    16,
+    20
+   ],
+   "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "300BLKTAC-TX": {
+   "native": "data\\templates\\300BLKTAC-TX.png",
+   "sell_scale": "data\\templates\\300BLKTAC-TX_sell.png",
+   "native_size": [
+    66,
+    52
+   ],
+   "sell_size": [
+    29,
+    23
+   ],
+   "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "300BLKFMJ": {
+   "native": "data\\templates\\300BLKFMJ.png",
+   "sell_scale": "data\\templates\\300BLKFMJ_sell.png",
+   "native_size": [
+    66,
+    52
+   ],
+   "sell_size": [
+    29,
+    23
+   ],
+   "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "300BLKTV": {
+   "native": "data\\templates\\300BLKTV.png",
+   "sell_scale": "data\\templates\\300BLKTV_sell.png",
+   "native_size": [
+    48,
+    54
+   ],
+   "sell_size": [
+    21,
+    24
+   ],
+   "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "300BLKV-MaX": {
+   "native": "data\\templates\\300BLKV-MaX.png",
+   "sell_scale": "data\\templates\\300BLKV-MaX_sell.png",
+   "native_size": [
+    66,
+    52
+   ],
+   "sell_size": [
+    29,
+    23
+   ],
+   "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  }
+ },
+ "ui_templates": {
+  "ui.btn_add": {
+   "path": "assets/templates/btn_add.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "replenish"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_confirm_exit": {
+   "path": "assets/templates/btn_confirm_exit.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "confirm"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_create": {
+   "path": "assets/templates/btn_create.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "craft"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_free": {
+   "path": "assets/templates/btn_free.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "idle"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_has_created": {
+   "path": "assets/templates/btn_has_created.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "abort"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_space_continue": {
+   "path": "assets/templates/btn_space_continue.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "continue"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.btn_wegame_start": {
+   "path": "assets/templates/btn_wegame_start.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.tab_continue": {
+   "path": "assets/templates/tab_continue.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "continue"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.tab_fenghuo": {
+   "path": "assets/templates/tab_fenghuo.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "mode_fenghuo"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.tab_teqinchu": {
+   "path": "assets/templates/tab_teqinchu.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [
+    "specops_tab"
+   ],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  },
+  "ui.tab_upgrade_dept": {
+   "path": "assets/templates/tab_upgrade_dept.png",
+   "base_width": 2560,
+   "calibrated": true,
+   "source": "assets/templates",
+   "semantics": [],
+   "note": "2560 基准宽度的 UI 按钮/页签裁切图"
+  }
+ },
+ "semantics": {
+  "abort": [
+   "ui.btn_has_created"
+  ],
+  "confirm": [
+   "ui.btn_confirm_exit"
+  ],
+  "continue": [
+   "ui.btn_space_continue",
+   "ui.tab_continue"
+  ],
+  "craft": [
+   "ui.btn_create"
+  ],
+  "idle": [
+   "ui.btn_free"
+  ],
+  "mode_fenghuo": [
+   "ui.tab_fenghuo"
+  ],
+  "replenish": [
+   "ui.btn_add"
+  ],
+  "specops_tab": [
+   "ui.tab_teqinchu"
+  ]
+ }
+}

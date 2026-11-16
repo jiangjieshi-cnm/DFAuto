@@ -1,0 +1,283 @@
+{
+ "generated_at": "2026-11-15T12:59:08",
+ "scan_filled": 62,
+ "probes": [
+  {
+   "cell": {
+    "r": 11,
+    "c": 3,
+    "x": 0.7618,
+    "y": 0.8593,
+    "std": 58.1
+   },
+   "form": true,
+   "fields": {
+    "item": "自旋型手锅",
+    "lowest_price": 120283,
+    "ref_price": 97562,
+    "price_input": 120293,
+    "expected_income": 44217,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.6324,
+    "net_per_unit": 44217.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r11c3_125915.png"
+  },
+  {
+   "cell": {
+    "r": 1,
+    "c": 3,
+    "x": 0.7618,
+    "y": 0.2574,
+    "std": 53.4
+   },
+   "form": true,
+   "fields": {
+    "item": "FS复合防弹衣（全新）",
+    "lowest_price": 437953,
+    "ref_price": 415669,
+    "price_input": 437953,
+    "expected_income": 380580,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.131,
+    "net_per_unit": 380580.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r1c3_125929.png"
+  },
+  {
+   "cell": {
+    "r": 1,
+    "c": 2,
+    "x": 0.7279,
+    "y": 0.2574,
+    "std": 52.7
+   },
+   "form": true,
+   "fields": {
+    "item": "FS复合防弹衣（全新）",
+    "lowest_price": 437953,
+    "ref_price": 415669,
+    "price_input": 437953,
+    "expected_income": 380580,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.131,
+    "net_per_unit": 380580.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r1c2_125942.png"
+  },
+  {
+   "cell": {
+    "r": 0,
+    "c": 2,
+    "x": 0.7279,
+    "y": 0.1972,
+    "std": 49.2
+   },
+   "form": true,
+   "fields": {
+    "item": "FS复合防弹衣（全新）",
+    "lowest_price": 437953,
+    "ref_price": 415669,
+    "price_input": 437953,
+    "expected_income": 380580,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.131,
+    "net_per_unit": 380580.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r0c2_125954.png"
+  },
+  {
+   "cell": {
+    "r": 9,
+    "c": 8,
+    "x": 0.9311,
+    "y": 0.7389,
+    "std": 42.9
+   },
+   "form": true,
+   "fields": {
+    "item": null,
+    "lowest_price": 26040,
+    "ref_price": 23790,
+    "price_input": 26040,
+    "expected_income": 405,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.9844,
+    "net_per_unit": 405.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r9c8_130008.png"
+  },
+  {
+   "cell": {
+    "r": 1,
+    "c": 1,
+    "x": 0.6941,
+    "y": 0.2574,
+    "std": 41.0
+   },
+   "form": true,
+   "fields": {
+    "item": "FS复合防弹衣（全新）",
+    "lowest_price": 437953,
+    "ref_price": 415669,
+    "price_input": 437953,
+    "expected_income": 380580,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.131,
+    "net_per_unit": 380580.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r1c1_130023.png"
+  },
+  {
+   "cell": {
+    "r": 10,
+    "c": 3,
+    "x": 0.7618,
+    "y": 0.7991,
+    "std": 40.1
+   },
+   "form": true,
+   "fields": {
+    "item": "军用望远锁",
+    "lowest_price": 94566,
+    "ref_price": 93334,
+    "price_input": 94566,
+    "expected_income": 92177,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.0253,
+    "net_per_unit": 92177.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r10c3_130035.png"
+  },
+  {
+   "cell": {
+    "r": 3,
+    "c": 6,
+    "x": 0.8634,
+    "y": 0.3778,
+    "std": 39.5
+   },
+   "form": true,
+   "fields": {
+    "item": "GN重型头盔（全新）",
+    "lowest_price": 215615,
+    "ref_price": 204150,
+    "price_input": 7076,
+    "expected_income": 197368,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": -26.8926,
+    "net_per_unit": 197368.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r3c6_130049.png"
+  },
+  {
+   "cell": {
+    "r": 9,
+    "c": 2,
+    "x": 0.7279,
+    "y": 0.7389,
+    "std": 39.0
+   },
+   "form": true,
+   "fields": {
+    "item": "军用望远锁",
+    "lowest_price": 99546,
+    "ref_price": 93334,
+    "price_input": 99546,
+    "expected_income": 96504,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.0306,
+    "net_per_unit": 96504.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r9c2_130102.png"
+  },
+  {
+   "cell": {
+    "r": 2,
+    "c": 3,
+    "x": 0.7618,
+    "y": 0.3176,
+    "std": 38.9
+   },
+   "form": true,
+   "fields": {
+    "item": "FS复合防弹衣（全新）",
+    "lowest_price": 437953,
+    "ref_price": 415669,
+    "price_input": 437953,
+    "expected_income": 380580,
+    "qty": 1,
+    "qty_max": 1,
+    "selected_all": true,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.131,
+    "net_per_unit": 380580.0
+   },
+   "shot": "_shots\\batch_drill\\probe_r2c3_130115.png"
+  }
+ ],
+ "rect": [
+  960,
+  39,
+  1920,
+  579
+ ],
+ "result": "未找到堆叠数>1的物品（当前装备箱里都是单件）"
+}

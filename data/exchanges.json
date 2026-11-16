@@ -1,0 +1,251 @@
+{
+ "schema_version": "1.0",
+ "game": "三角洲行动 / Delta Force",
+ "server": "国服 (CN)",
+ "version": "S12「微光」赛季（2026-11-05 开启）",
+ "snapshot_time": "2026-11-14T16:03+08:00",
+ "currency": "哈夫币 Havoc Coin (HB)",
+ "exchange_entry_cn": "游戏大厅 → 部门 → 军需处 → 选择部门（医疗/研发/战术/后勤/战斗）→ 物资兑换 / 特殊道具",
+ "exchange_entry_en": "Lobby → Departments → Quartermaster → pick a department → Exchange / Special Items",
+ "refresh_rules": [
+  "部门/军需处兑换品约每 2 小时刷新一次（实测：16:00 前显示 0时1分后更新上架，16:01 兑换后显示 1时59分后更新上架）",
+  "单次刷新限购 20 组；一组 = 可编程处理器×1+清新橘味能量凝胶×1 → 钛合金×4，或 盒装挂耳咖啡×1+海盗弯刀×1 → 高级燃料×4",
+  "军需处常驻兑换（以物换物）不受刷新影响；限时兑换会轮换",
+  "军需处兑换得到的物品为绑定状态，不能再上架交易行"
+ ],
+ "items": [
+  {
+   "id": "ex001",
+   "output": "高级燃料",
+   "output_en": "Advanced Fuel",
+   "output_qty": 4,
+   "materials": [
+    {
+     "name": "盒装挂耳咖啡",
+     "name_en": "Boxed Drip Coffee",
+     "qty": 1,
+     "market_price": 372637,
+     "tradeable": true
+    },
+    {
+     "name": "海盗弯刀",
+     "name_en": "Pirate Cutlass",
+     "qty": 1,
+     "market_price": 24682,
+     "tradeable": true
+    }
+   ],
+   "department": "医疗部门",
+   "limit": "单次刷新限购 20 组（每组产出 4 个）；约每 2 小时刷新一次（实测）",
+   "derived_unit_cost": 99330,
+   "derived_unit_cost_note": "(372637+24682)/4，按 2026-11-14 16:00 交易行在售最低价折算；高级燃料禁止交易",
+   "usage": "工作台 5 级品阶子弹的关键材料（如 .300 BLK TTV、M995、M62、5.7 SS190、5.45 BS、4.6 AP SX 等 17 条配方）",
+   "confidence": "high",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/collectibles/item_15020010035",
+    "https://gask.cc/gl/183690.html",
+    "https://www.9game.cn/sjzxd/11706113.html",
+    "https://g.aitags.cn/price-rank"
+   ],
+   "notes": "th.gl 物品说明：『该物品可由盒装挂耳咖啡同其他材料一次性兑换四个，禁止交易』；gask/9game 兑换链为『海盗弯刀 + 盒装挂耳咖啡』。输入数量 1+1 为合理推断（未在来源中逐字确认）。",
+   "in_game_evidence": "医疗部门-收集品 侧栏描述：『可由盒装挂耳咖啡同其他材料一次性兑换四个，禁止交易』；_shots/live_bus/shots/155951_283_46_dept_advfuel.png"
+  },
+  {
+   "id": "ex002",
+   "output": "中级子弹生产零件",
+   "output_en": "Intermediate Ammo Production Part",
+   "output_qty": 4,
+   "materials": [
+    {
+     "name": "E型滤毒罐",
+     "name_en": "Type-E Gas Mask Filter",
+     "qty": 1,
+     "market_price": 59271,
+     "tradeable": true
+    },
+    {
+     "name": "机械破障锤",
+     "name_en": "Mechanical Breaching Hammer",
+     "qty": 1,
+     "market_price": 24110,
+     "tradeable": true
+    }
+   ],
+   "department": "医疗部门",
+   "limit": "未确认",
+   "derived_unit_cost": 20845,
+   "usage": "工作台 4 级品阶子弹（如 .300 Blackout 紫色、12.7x55 PD12、45-70 系列等 25 条配方）",
+   "confidence": "medium",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/collectibles/item_15080050024",
+    "https://gask.cc/gl/183690.html",
+    "https://www.9game.cn/sjzxd/11706113.html"
+   ],
+   "notes": "th.gl：『可由E型滤毒罐同其他材料一次性兑换四个，禁止交易』。"
+  },
+  {
+   "id": "ex003",
+   "output": "机械工蜂模型",
+   "output_en": "Mechanical Drone Bee Model",
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "海盗金币",
+     "name_en": "Pirate Coin",
+     "qty": 1,
+     "market_price": null,
+     "tradeable": null
+    },
+    {
+     "name": "高级咖啡豆",
+     "name_en": "Premium Coffee Beans",
+     "qty": 1,
+     "market_price": null,
+     "tradeable": false
+    }
+   ],
+   "department": "医疗部门",
+   "limit": "未确认",
+   "derived_unit_cost": null,
+   "usage": "防具台高级防具（五级/六级甲、顶级六套）关键材料",
+   "confidence": "medium",
+   "source": [
+    "https://gask.cc/gl/183690.html",
+    "https://www.kangehao.com/news/219988.html"
+   ],
+   "notes": "输入数量未确认；高级咖啡豆无法在交易行购买（17173）。"
+  },
+  {
+   "id": "ex004",
+   "output": "钛合金",
+   "output_en": "Titanium Alloy",
+   "output_qty": 4,
+   "materials": [
+    {
+     "name": "可编程处理器",
+     "name_en": "Programmable Processor",
+     "qty": 1,
+     "market_price": 72219,
+     "tradeable": true
+    },
+    {
+     "name": "清新橘味能量凝胶",
+     "name_en": "Fresh Orange Energy Gel",
+     "qty": 1,
+     "market_price": 46956,
+     "tradeable": true
+    }
+   ],
+   "department": "医疗部门",
+   "limit": "单次刷新限购 20 组（每组产出 4 个）；约每 2 小时刷新一次（实测 限购20→19）",
+   "derived_unit_cost": 29794,
+   "usage": "防具台高阶护甲",
+   "confidence": "high",
+   "source": [
+    "https://gask.cc/gl/183690.html",
+    "https://www.kangehao.com/news/219988.html"
+   ],
+   "derived_unit_cost_note": "(72219+46956)/4，按 2026-11-14 16:00 交易行在售最低价折算；钛合金禁止交易",
+   "in_game_evidence": "实机兑换确认弹窗原文『确定用以下物品兑换钛合金x4吗？』，确认后限购 20→19；_shots/live_bus/shots/160134_999_51_titanium_exchange.png / 160143_842_52_titanium_confirm.png"
+  },
+  {
+   "id": "ex005",
+   "output": "防弹陶瓷",
+   "output_en": "Ballistic Ceramic",
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "哈夫币",
+     "name_en": "Havoc Coin",
+     "qty": 36603
+    }
+   ],
+   "department": "医疗部门",
+   "derived_unit_cost": 36603,
+   "usage": "防具台护甲",
+   "confidence": "medium",
+   "source": [
+    "https://gask.cc/gl/183690.html"
+   ]
+  },
+  {
+   "id": "ex006",
+   "output": "高分子布料",
+   "output_en": "Polymer Fabric",
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "哈夫币",
+     "name_en": "Havoc Coin",
+     "qty": 36603
+    }
+   ],
+   "department": "医疗部门",
+   "derived_unit_cost": 36603,
+   "usage": "防具台背包/护甲/胸挂",
+   "confidence": "medium",
+   "source": [
+    "https://gask.cc/gl/183690.html"
+   ]
+  },
+  {
+   "id": "ex007",
+   "output": "燃油",
+   "output_en": "Fuel Oil",
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "哈夫币",
+     "name_en": "Havoc Coin",
+     "qty": 36603
+    }
+   ],
+   "department": "医疗部门",
+   "derived_unit_cost": 36603,
+   "usage": "工作台低级子弹（如 .300 Blackout 蓝色：燃油×1 + 初级子弹生产零件×1）",
+   "confidence": "medium",
+   "source": [
+    "https://gask.cc/gl/183690.html"
+   ]
+  },
+  {
+   "id": "ex008",
+   "output": "工具箱",
+   "output_en": "Toolbox",
+   "output_qty": 1,
+   "materials": [
+    {
+     "name": "哈夫币",
+     "name_en": "Havoc Coin",
+     "qty": 25614
+    }
+   ],
+   "department": "医疗部门",
+   "derived_unit_cost": 25614,
+   "usage": "技术中心多条配件配方",
+   "confidence": "medium",
+   "source": [
+    "https://gask.cc/gl/183690.html"
+   ]
+  },
+  {
+   "id": "ex009",
+   "output": "高级子弹生产零件",
+   "output_en": "Advanced Ammo Production Part",
+   "output_qty": 1,
+   "materials": [],
+   "department": "非兑换：局内产出 / 研发部门限时商店哈夫币购买 / 任务奖励",
+   "derived_unit_cost": 61840,
+   "derived_unit_cost_note": "禁止交易；61840 为 th.gl 官方参考价，仅作成本估算",
+   "usage": "工作台 6 级及以上子弹（.338 Lap Mag AP、7.62x51 M61、7.62x54R SNB、6.8x51 AP、.50 BMG 系列等 7 条配方）",
+   "confidence": "high",
+   "source": [
+    "https://deltaforce.th.gl/zh-TW/db/collectibles/item_15080050025",
+    "https://baike.baidu.com/item/高级子弹生产零件",
+    "https://www.9game.cn/sjzxd/12192288.html"
+   ],
+   "notes": "主要刷新：长弓溪谷/航天基地/巴克什的航空箱、武器箱；航天基地绝密黑室/宿舍楼概率高；研发限时商店可用哈夫币买。"
+  }
+ ],
+ "non_tradeable_note": "军需处兑换产物与部分制造产物为绑定/禁止交易：高级燃料、中级子弹生产零件、高级子弹生产零件、火箭燃料、卫星锅、部分6级装备、特勤处升级所需稀有物资（17173、知乎）。它们只能用于制造或升级，不能上架交易行。"
+}

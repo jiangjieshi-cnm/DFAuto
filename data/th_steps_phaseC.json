@@ -1,0 +1,5 @@
+[
+ {"tag":"sub_chest","click":[0.077,0.494],"wait":1.8},
+ {"tag":"sub_backpack","click":[0.077,0.544],"wait":1.8},
+ {"tag":"cat_mod","click":[0.065,0.599],"wait":1.8}
+]

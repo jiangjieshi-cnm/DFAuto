@@ -1,0 +1,39 @@
+# Virtual env / Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build / packaging outputs
+build/
+dist/
+docs/audit/productization_20261116/exe_preview/
+docs/testing/exe_after_fix/
+docs/testing/exe_after_fix2/
+
+# Runtime / test artifacts
+_backups/
+_shots/
+logs/
+docs/testing/logs/
+*.log
+*.tmp
+
+# Large local research/fixture sources
+raw/
+research/
+
+# Local databases / generated plans
+data/prices.db
+data/*.db
+data/plan.json
+data/plan_report.md
+data/quick_plan.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

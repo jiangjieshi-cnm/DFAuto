@@ -1,0 +1,170 @@
+# 游戏本体存储层只读扫描报告
+
+- 游戏根目录：`D:\WeGameApps\rail_apps\DeltaForce(2001918)`
+- 文件总数：3219，总大小：130.3 GB
+- 扫描时间：2026-11-15T00:33:22
+
+## 顶层目录文件数
+
+- `DeltaForce`：2438
+- `WeGameLauncher`：341
+- `icreate`：306
+- `Engine`：88
+- `tiny_cache`：24
+- `TCLS`：12
+- `rail_files`：8
+- `DeltaForceClient.exe`：1
+- `三角洲行动卸载.exe`：1
+
+## 扩展名分布（前 20）
+
+- `<none>`：1012 个 / 327.7 MB
+- `.bin`：404 个 / 10635.5 MB
+- `.pak`：391 个 / 118848.6 MB
+- `.png`：306 个 / 4.3 MB
+- `.dll`：296 个 / 1159.4 MB
+- `.log`：199 个 / 231.4 MB
+- `.ini`：146 个 / 0.2 MB
+- `.dat`：58 个 / 235.2 MB
+- `.mp3`：55 个 / 7.1 MB
+- `.exe`：40 个 / 829.7 MB
+- `.cfg`：29 个 / 0.1 MB
+- `.effect`：21 个 / 0.1 MB
+- `.xml`：17 个 / 0.1 MB
+- `.manifest`：16 个 / 196.2 MB
+- `.json`：13 个 / 0.1 MB
+- `.meta`：13 个 / 0.0 MB
+- `.10am_12039`：10 个 / 1.5 MB
+- `.11am_12039`：10 个 / 1.5 MB
+- `.12pm_12039`：10 个 / 1.5 MB
+- `.13am_12039`：10 个 / 1.5 MB
+
+## 关键词命中文件（前 60）
+
+- `DeltaForce\Binaries\Win64\asr_units.txt`（107928 B）
+    - 【market】061 MADE 1062 MAINTAIN 1063 MAJOR 1064 MAKE 1065 MAKING 1066 MAN 1067 MAN 1068 MANNER 1069 MANY 1070 MAR 1071 MARK 1072 MARKET 1073 MARRIAGE 1074 MARRIED 1075 M
+    - 【deliver】 418 DEAD 419 DEAL 420 DEAR 421 DEATH 422 DECISION 423 DECLARE 424 DEEP 425 DEF 426 DEFINITE 427 DEGREE 428 DELIGHT 429 DELIVER 430 DEMAND 431 DEN 432 DEPART 43
+    - 【trade】HER 1783 TOLD 1784 TON 1785 TONGUE 1786 TOO 1787 TOOK 1788 TOR 1789 TOUCH 1790 TOWARDS 1791 TOWN 1792 TRA 1793 TRA 1794 TRADE 1795 TRADITION 1796 TRAIN 1797 TRA
+- `DeltaForce\Binaries\Win64\decoder_v4_small.nn`（2472220 B）
+    - 【TTV】0yQ >PH4> *|>v a>^F_> eVG<5hj rt > =' s<yU 1=u*C= s<Re +>pf q5>h v;46 u=$+ =f#6 =,7+>H >;;u=;#A= 6=aQ =g_=> =`!f lR'<Q <ttV> aE=5 >.AH> sx=T% j}L< <5f`= >2;X=8 
+- `DeltaForce\Content\Paks\1.101.37119.18.562_WindowsNoEditor_37681_P.pak`（619470 B）
+    - 【order】WidthStrength #aturate ThicknessX Radius fracDepthBias x-TSlateSderVSfalsefalse None %tru $rkerTranss PSDefault Custom Border E4}I 0M_UI_BoxReticle iling : Plat
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk196optional-WindowsClient.pak`（3280795 B）
+    - 【TTV】7c %5"5!H %Nw@@f9i.zyA yC$Rt 9C(iu< s{<. +C:#  IF~Y {='48} ]UuV "2\D ""gvff wwvwww6 o{?X 2J3'2(s3 92{X 22Tv @y~'h (2ZS !TTvv 4OSWf $`!! N7|- b@1X v7#$" t7 r8 FC
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk20optional-WindowsClient.pak`（3321910 B）
+    - 【TTV】]~ Fi&## axy# kz]X i44g *po>Gt 2}0F TEW} < {b }[yn 'LMM YbfT lDn|z$ }i=s |DJz viWF J89t7` ^zEN  GEN ;x!b kS&YQO E:ufN! zTTv2 Ap87 O*i{ _3eR tunr r5xt {EXC 2$_@Y
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk236optional-WindowsClient.pak`（543920 B）
+    - 【TTV】_ JLU1 w{xw JUSOO TSYH Bk)} ~1`@ ` 01 vMSQE x$"" ![2,"%"Ww x{w- B,A,1,A, UUO= g=w{g Ll~v u^wywug wnwvw w<w, TTUU #[B+ -^TTV Bn@` (GVT NjhgqwbvFf. 6_+I na'tA "="
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk237optional-WindowsClient.pak`（2093380 B）
+    - 【TTV】r$F -dF^ QC6o J$#2 ] yZd@ o~Q5 ]EBb],$ Pe-{v xj+] ~lKYU "=jdt;n^r n?3HM nZVD ]ch$ ~5`q aN<Dl fh76p) '7w( {<5yQQQ9 K$ C jttv %feSXt Vz!j tt*UE8(& :-$9 FOF~ ZUWT 
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk240optional-WindowsClient.pak`（595767 B）
+    - 【TTV】De 9}Nh5Z j%""" x,@  ^mffFFDDD@ ]4yV 1iL@4o Cv2d C ""DDfV  [Uww T6@-X 42et )eJIDDD3333~ IuRk oEhV QSUl |*gE $2N b Bv d #TTvv E#UDVE 33UU 3Dev t)]J O@[ev )"fU N(
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk242optional-WindowsClient.pak`（975439 B）
+    - 【TTV】w F3E- B9\_ KAA& e'|- -95%83 5m@e% ]+[G'7'| /p(x <=XJDl: R!$8 @!D0@ B<H@*D_ +;}PW  k=8 6JS( b;Q  \V`P  T@PPP VTTT @``` TTTV Lk T Lk*4 R UT% PXVA **554 UUU4 \@PT
+- `DeltaForce\Content\Paks\pak-0-0-pakchunk314-WindowsClient.pak`（2551916 B）
+    - 【TTV】??hT TLBIXa }d@NTUH@B${G voSS t5p" oX2D VG'9  F)& t+{l~ 1f%U\kW ngkUO ;(E_ F.Uy [U F uC+R  ($K #rL# w8LA c,joOa KPQG#y ~TTv ESm8!@ "H$C ?+BV HHQo +w7d|c8[1O cnM
+    - 【order】/ |44vpp t'!Lb\ dOzW: KY&iQ vM'0 _<,d so|! w4n) )Ug&q ma{~&= \jnEb <a&Ow&+ O?=0 \WQ8I FqXA .U 8 |# e $0dc CdCe A@@@@ DFBorder_0 RenderOpacity 'GWp WBP_Shop_Merc
+- `DeltaForce\Content\Paks\pak-0-1-pakchunk113-WindowsClient.pak`（1896114 B）
+    - 【TTV】vZ c}h; `>qwK /{h6 *(hp PO:d0 a3]H m2__ @I+T #g{i Android PF_DXT5H 5555C UX``; UTXX uuQY `@@`L PPX` &^XP LaI/ PP^U @`ZU TTVU5 WVVD UUU* QUYQ K6f/ ,^7UZ 5nwsw );
+    - 【order】 Thhol PositionP Rota DisplacementMode Offset_RGBSplit ChannelAdjus olor_Globa Intz Opacity GlitchMask MSquareRoot TransOrder0/ Saturate  Floor G$ordinateSystem
+- `DeltaForce\Content\Paks\pak-0-2-pakchunk386-WindowsClient.pak`（2531685 B）
+    - 【TTV】5 c9DCD "^@!9b 3#*s_Rl CsC43D] 6^0: XUTT55b ZfwE `# 7 ~fvfv%g 25RS& V"e B 6JUU5c 5]S52144C` WF`AF`AF@ vvwgv ]8HJ4KT:eA Sttvn@; IDM2 fS"! 5"A4 RJaV+u oVfuC5$2Y &
+- `DeltaForce\Content\Paks\pak-0-2-pakchunk386optional-WindowsClient.pak`（3041436 B）
+    - 【TTV】t2t2T@ 042G2 c0vd F3#K 7zor0 s8o4 _-Y-ZIIR1& @PTP_/_0Iy VRxz =:::@| T_AQe 1],H '"5DVUhgI@%?76% ;H#& _|R& [Nh][P A@QPZ 94TTvw 5D4Twh '"3#vV i/lQ urrr s&ZVVvf Ozq
+- `DeltaForce\Content\Paks\pak-0-2-pakchunk76-WindowsClient.pak`（131151 B）
+    - 【order】 %DM3' g$z, @]Ly9} Z+s| x\%xD ~Yt& &Bb`\ #>BcQdW fNA~ ^cK<I mC[O Mp?\ lC A jlC A Image_407 CanvasPanelSlot_0 tGSD 256[ Border RenderOpacity  C#`w \#XB` LayoutDa
+- `DeltaForce\Content\Movies\BattlePass\BattlePassComNew.bin`（356076 B）
+    - 【TTV】  1]ht6 Q-Dh (I0! SkWe D`AP r%**Y1 #uT] O807 z@?+ *((p F!bl ]QX( Z"QXt X,uDP T,,` [mv= I2I$ C]O| x|hW ^x,l 8:CJT h~{9} )ttVel M5)P y2Ry 4Y2PLA P,OIJ m:#U {9/~J 
+- `DeltaForce\Content\Movies\ComputerInteraction\Brakkesh_Asala02.bin`（1656072 B）
+    - 【TTV】E]`f1 RP l O|X? ,\O)^| 1>}q 8C?R !~:R &11u ?<2_ h'i: < _= -}res P<>^ BW2wQ Pd)*{ >}ZR_ +p1> 9R|p b|0>>8~ z}Nr {LL% e@E] TTVU NhA] IS+M 0i:) 41/( P`MD- |zM@ xz1F
+- `DeltaForce\Content\Movies\ComputerInteraction\Brakkesh_Haavk01.bin`（2421240 B）
+    - 【TTV】{ CPJR *BE  UYYPF JU1j DCBpU :]tt .eO` |Byg k^[: p4&- tXn%r KL"H i,!QbD Qq_<! 6m.Dk R*{Zw[" *1:1 AkoE! 1f\* c?B" !!!{2; ttVIL%d& 4P?8aX 6U2,) lYlP_ APg-D,_c +8^
+- `DeltaForce\Content\Movies\Main\ModeHall_CapturetheFlag.bin`（1503064 B）
+    - 【TTV】 AOR\( (TK_or }z%* RmNt* 9bZ+A Z.B t S}'fU< LR?e ;)vH:m JF@[b J4-+! [;rw<_ DgRkPF aB)SP =>yi efnF &=Yg^D Ec.! GwD;" n'81Ttv \Z)g 'Kh[  Z & DxAN aFWQ: GlV+2v D2h
+- `DeltaForce\Content\Movies\Main\ModeHall_ClashingForce.bin`（1520936 B）
+    - 【TTV】NL @$RSy PjXY @RtE* 0p4-o (QF$ wTJJ $cI}X3 rUWY K)`E ]Wff !Gd$ 5c}w *\?m iKdD ,1XJ SN!D O:sW? )gWj 45/. DooMN ef,% kPph tTv9 dCVAAC pp5o bPR) iS%% >2I3as iBv6l 
+- `DeltaForce\Content\Movies\Main\ModeHall_Colosseum.bin`（1406428 B）
+    - 【TTV】 &MzgT R]Sg %YT_ :jRhAa hFi::PS (T0$ 8*`jY Q/,P zN-Cf ZU#S%DA U? I P"Be-DI jUB7 I6L&) @Q H*l `H$jM2 @F]h :*eS $1.c "tjP TTVw F3HD 1()XTAP 5:(t gc]$ Ece]0 pZ{\ H
+- `DeltaForce\Content\Movies\Main\ModeHall_CrazyBox.bin`（1205700 B）
+    - 【TTV】? L(i[ RSv( {Js*B #T1%R< it`1 ++Ea IGAL ! 8Q =&cw HXF< )MAc F<_>|<$ h(k~9 $fq"} u@B~ #,#W, W3fk< UVoAT *1$( TX#Hb )h"! oTtVVBj (jjd z1Jc [2G# 1!tC -%IC H[Ab @K6
+- `DeltaForce\Content\Movies\Main\ModeHall_Manhunt.bin`（320324 B）
+    - 【TTV】4cY "%DNY  )K' "Qs#l4 PD/cQ Hcv- %IJ]P ]qPnQ Z*T  O&&" bkIB -PKo }f.m D}ue" n#pP ;+Q6]f PfSy zrK} 0km^ u9OF '_<$j j/LxA tTvt} xqWj )L d7uP ;e<, 3N4n  ty%I ?}=3 
+- `DeltaForce\Content\Movies\Main\ModeHall_Monument.bin`（600656 B）
+    - 【TTV】GVj XDZH H"T&bW:zF HilR JvG4 R"{Z etfP -4~] b$MboI hX,W PUec 'BR. XdXH &1iP R41+ q74h: |$v" 1gW0]A $^t  T4mM LJ{PD Yv[2 Ttv\ Dj,Y n*T$ VOeJ "ef3 .tgM N<.4# e3m0
+- `DeltaForce\Content\Movies\Main\ModeHall_Overload.bin`（1036664 B）
+    - 【TTV】eX1Cb TD%f7 _3BQ nFH4 l#$mc IEgG5i Kk"kX "U;B L1AY -A7b r')KOy =fA7 C8+dB %s#z [E X"Y2 )6:SR &JA9 %_rp_ 'lK< Lq?<+ FDMC TTVchS SA/# (*0*# 8QM< |yZ{ Qkm.y MZ(\ :
+- `DeltaForce\Content\Movies\Main\ModeHall_SpaceCity.bin`（633232 B）
+    - 【TTV】 D?]Km J4V& n ]Q e&m  bPTb-C ! m@ D4D# E-HQ ,m[t[0Afi[0IZ NSJ{d R+i[%hyC *@F&E B)$H }P{_ :h,S m3zfuk, Ae1E j-nh' hulk H$TTV `[:;d 18hI 1AQk EeX2 :&AJ iC Ldi >{c
+- `DeltaForce\Content\Movies\Main\ModeHall_TacticalChallengeTournament.bin`（1049748 B）
+    - 【TTV】+D\K +2!j ][S7fA @HFQ .&eZQ+)v "Q,S @}4!d IY4.f' T?nR q@Cd 2vd3 ES`%babY :A$'X D!:q :#!kI !-QFR J-D~%f :1k\J  Kw= Z'U2w Ttv, %3n%% nhcf' 7k]tv dI6EAe dM*BJ\a _U
+- `DeltaForce\Content\Movies\Main\ModeHall_TacticalFlashpoint.bin`（745260 B）
+    - 【TTV】> ;RY% `!pw| g*en ,vf%cF P^{K +vf$ un1i WeI6:1k j,(@$% ,z4k 6J#1 !PmI IbMK fZB8:w f<Nl ~YKi iaFj A@g@ B9Y! YSAb=Z Kw/n #Ttv p18> PAA-BCi F$v@/ -2"i d|MRe %mI# -
+- `DeltaForce\Content\Movies\Main\ModeHall_TDM.bin`（1520312 B）
+    - 【TTV】&- /Z~49 Tw|"= c),H  C&`"H( 4S 2 (#h[/Ih) *t#P1I* `i|-j dJItN 1miC "ht  .@6$Pq mSR0i t$#lX b%$7 &D51 A6X7:-[z u&A;N, EF"TTv prNK2 LOB4f -)&-q *v&a `Z&c ]_ TBg "
+- `DeltaForce\Content\Movies\HallSceneVideo\SkinVideos\Video_Hack_inky_loop.bin`（4173648 B）
+    - 【TTV】)^ zr]f f.gM{g ]F]X EnBF in)% 5C\m o3*3 77)U rr+" f29~ w)m] :ede Jr/E QB4S! @0Nd ! 14mX J6&IL lB-S S9s; S=4R gqH]A 0@#4 TtV& Ueqjy M`#PJL lohW Q#:C MuZu_ iTY` f
+- `DeltaForce\Content\Movies\HallSceneVideo\SkinVideos\Video_Kai_Subrosa_loop.bin`（2981152 B）
+    - 【TTV】=@(l :*Uy JwI- ;3+2c m!bm 8)i` 60F_ %m< K LkK6 qu<M (D,Y 'l4@ "c"o P-e, {~:&0 OSYrnq-( E'aF +"m~ ,$&q EILp )-%u PFGj W1[ttVkO5 \QR,m DM`a+ N:NH  \hP Hi,j 8{&Pt 
+- `DeltaForce\Content\Movies\HallSceneVideo\SkinVideos\Video_Zoya_AN252G_in.bin`（713112 B）
+    - 【TTV】l<Pi $p)nYf( (wLU 7&[)5 0*{'"etd WGMG WY$N COn( S6lCR$& "uC<HT auT& 9nNi iAU? (%+LZ %1!! dXe} <)L} jm&Hd @j/d  41W q Be ttvH; X[SA ik4mb X0YtkNF .C%J DQ/jY [[:[
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\HallDefault_CN_loop.bin`（554172 B）
+    - 【TTV】-S uJcc @5W5#, NSEPSI=j* G-hH "DB% zje= [NIR Ci-&~BD YS->i& )}v/ k,2+Rs xWWF "96V h-_@FJ TT$& ;`hL QDU@ uLEUB] L:#! P0q#TtV .`IEbP EAKE}Q bPa< bu3.V7c =~r,V b`M
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\video_CN_david_in.bin`（333296 B）
+    - 【TTV】%7n )ZB$i|\4w :>b4 K4f|I HP2z X{^KB iTZV DdJR If^*_^ P|WL L-l  XL@cO SB\$D L-Xe2z VFJK {!O2A  ChT $QA" r%MX3 *$D2 b=@! bTTVDGz "4( QaMR aU3, qVo^B X*2(v i4 =":=
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\video_CN_Martelo_in.bin`（598420 B）
+    - 【TTV】E+TP DrKZP ^P2y 1P\# NH!JM[ C`a! @U]UU -EP* Dh05E U:J$: *gnG *P@  TP & @@], (H*$~. B)HiSCX J^U0X NnBN .a(k >`.$r 3x4JY} ttv-Z} H}~\  d-) !YJ, D-LB + :Qj! Mb;X m
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\video_CN_Martelo_loop.bin`（2385864 B）
+    - 【TTV】6tK &@P"@ U J? mR&! cV0=( wR4ikzl 2fSm ]y61'}2 'Kw1o mWGm f !W 7*|t RnUm }r0g l(@J Mk$l(6 =DKj+ i"\ER `d,C eUr#U }sks1 IttVg :UfK 2,vE ffcY i@=lN |?|fX 4~z~ lC<
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\video_CN_NTwo_loop.bin`（461444 B）
+    - 【TTV】+Zb% 4a#S oV(hsv pJrs @U'QE `]?clD T.!! ~n%D,PT Q=z; )R}SP of'7 lc?c2b :kDiT@CB J!-Bt ;-AMPSe $Ss5 ='#K]%T( +vk:i qH${ +ttv TJ"P `C*k  iI+Q w7Kt; }.e0v+4 jwZA% 
+- `DeltaForce\Content\Movies\HallSceneVideo\Videos\Video_CN_rover_loop.bin`（2389500 B）
+    - 【TTV】YE )L` B )*L! 4,a8 q?!A 4E$dR )q?! nA@r n:H1: cH%+ ."I(H 3@"@ RI}Q HC6E d3mL MI%k@g Xa@+@ R$IP ]f0GdX HHB$ @\B* 5AmgJ5 BTTV TaAI @I@* @uHE iP@P  %vZX 1LZX` TPTi
+- `DeltaForce\Content\Movies_HD\HeroSkills\KaiUltimate.bin`（3940872 B）
+    - 【TTV】>~< %@kR 7C; i R$4B 0Lgc75Q YbQW Ycc` )Y25 |!I+ iEcB s^o# Q\09 Tr/b RRHX Fu,@B  D)Q: VM1` m'"4Q C3dva$ RJE[ 0+hL\ AB8i GTtVB   f6vDu Y!"a m/PwM P8M   @Fa "i)hj 
+- `DeltaForce\Content\Movies_HD\HeroSkills\MaiCommon.bin`（1710752 B）
+    - 【TTV】!F" Xzg& Dz[4X @CQE Vr=. wER& ,5YQ PD7B Dtp^ mmi[ $w"_f [_BlZ, &c=[ )&@` X8d]T @0J4@ E}<#H 7(Ic r`)9 *:}bLe H)i] 2IegD ,TtVJL h 8N0X E-9Q :%FH PbFF nq*&u' ub]j 
+- `DeltaForce\Content\Movies_HD\HeroSkills\MaiPassive.bin`（1867088 B）
+    - 【TTV】aE /*C7 B(RE BF[# 333yu KBI3TFG Rd"!RBD [2Yv #`-h $)1Q{ (@HB EFP(" ;,4(k 4 """ 5R3, 4.yj z<b{ =jXH5 4X(a &)Km 2#gNTirr VttV/ 1r): Xb,, HaX]1E 4h0T FmSSo )&0r "P
+- `DeltaForce\Content\Movies_HD\HeroSkills\SinevaItem.bin`（3892336 B）
+    - 【TTV】:- 0^;k k3MD,y6 k[PibO S&"" r]f, YF*fE Z+cv dTDyFHF {/4` VRP &X R<AL F5`f [0na PDDhJZc ""RA HDFdDEm b[AD" `Jhl9 LhVz} <7ttvLwDkk R+J_N `}QC.i h]bU PQ#6b _4-F eI
+- `DeltaForce\Content\Movies_HD\HeroSkills\WangCommon.bin`（3497896 B）
+    - 【TTV】Ej >HiMi !^$.b P"E0" jcdTD@c lUPQ ^I-& {c<2 H( ( %)7 # twG7 [?k0m !%l  AlIF2` Z@Tl .~4I `S#;t `H)w `,"R h`PPB e!*5 ]eC@ TtVO `:zV kJL\ 9Swn uped 26|6v /H]? hE+Z
+- `DeltaForce\Content\Movies_HD\Main\guide_drug.bin`（952180 B）
+    - 【TTV】 {-E$ 6'mk K!H@F MHLL !v U WodDDR= BEJJb O$CB pmZ= 0hj4 !dWz) +<A' @BM# *H+ie "iTtu0n ~/o@ 2*&^ r}GICw 7I"{ |YBLMe }dD* TTvw$AQ xg#K 31bmF d_!P >qBJ yvdM $$1zB 
+- `DeltaForce\Content\Movies_HD\Main\guide_fighting.bin`（3324648 B）
+    - 【TTV】v7Y   0SaYKS +61U 1;c@c7&DBc@ \Xh4 EkwyK cT%FE u3gB 4F(' dC*X Z;UA L\8" _%JZ3 $WA($ $Bc! AuGN  P[c S4@$/ DclW z$To 8UVt TTvU V5|P 4 @Al dD&1T XQMM RD$(R +(B`$ ^
+- `DeltaForce\Content\Movies_HD\Others\pc_sol_challenge_end_high.bin`（1719112 B）
+    - 【TTV】a{v' iLmL I~KNo QQ3P 6zDG hB#QSA !yxxx {#z=^ _Xo| Q=V#* %Nwz\KN 'r{l HYQWD @QAlD @)5v m!pN I#Yk .`LI '|,SMg Y)P@ eKww `*tTV uifg \]18 xhCb )0E= 5A0j KSg2+ 'x7v 
+- `DeltaForce\Content\Movies_HD\Others\pc_sol_challenge_end_loop.bin`（2787372 B）
+    - 【TTV】D hGtTU9j &"a< KLl| H7&d/ o9h0 T$vP @\s:m=j j+QDTD ][k_ 'v|<Q z@ \ aaTb  1DL T!@y x3qe uZQG s\K0( cv,Q QBuf zS]] 9P;4 COTTv  !E2}q,4 \;f\ hI!b ujbK PUg&"y$ BDD\
+- `DeltaForce\Content\Movies_HD\Others\pc_sol_challenge_end_low.bin`（1712360 B）
+    - 【TTV】@D=I =m&-b bMmRS YPcS LIGB` m4|X THuz ]HZ+ c6LI} x|ZL=(E6P n['5q IdhR leeb mALQaJ ?EJ=@F/ n(f* nbGr <( d e}q~ uH.8. 'DLBTtv GVLL@ I3&+Jb *D9( a\ZdG eRQ7 2n(#QT 
+- `DeltaForce\Content\Movies_HD\Others\pc_sol_challenge_fail.bin`（4087680 B）
+    - 【TTV】gD 9i_m -"tM z %E nurM !:kI H(D- 8!vPn ug$NAm; B:;n ouXa (0Mi U:\'.L[A 75%& | 73 >_4D ,NMk ]eL\ ]\tQ MSw% ,ng@ R@KkI&& ZTTv92-G   _@PQ Ip5= ckD! /re  AQ]] B6x 2
+- `DeltaForce\Content\Movies_HD\Others\pc_sol_challenge_win.bin`（4000528 B）
+    - 【TTV】@F+7 o.([ Z>nFa ^@]y #!-D TJ$& >L%d ?);" B0\Q qr@b" @0kZ <F4r bdWW "n[# o{a*  :K%u Apz" 7;p= &%cu 7<:(. l+UM I%mU f1Jc /ttvP%@ #SP! (2nk uHR" ]-}u7:2T vkrm^ ?v<
+- `DeltaForce\Content\Movies_HD\SOLRank\SOL_Rank_Gold.bin`（3138616 B）
+    - 【TTV】#YRp 15+j bE^w* *UIH NH,2RbTpM3S0 PwR'5S #"t\ 3 "&06 H((Ah c}Y7 KbJ=1 9@{3 >9"N%V FKLk qXO) [c#*X HvPt .n}q uKvj `jN"v :TTV =z5G HP+Y *F/q Pb20 [ *VlEE /-*R ph5
+- `DeltaForce\Content\Movies_HD\SOLRank\SOL_Rank_Platinum.bin`（2821844 B）
+    - 【TTV】MP 8gN] 830xC1 E&4& @:IU $ED=L Lazy cA~3 J@TB `B@tV2 @(dJ,, -t[a MZ^) FnY@q qAq4 h"r4 0Iq3 f2ml"* A]}P {UZ)  `G~0 "`CS! tTv(W  U!M ,p[M B@T~ %O4)@ GTbW PU\1 W:M
+- `DeltaForce\PackContent\Paks\pak-0-1-pakchunk207-WindowsClient.pak`（1725001 B）
+    - 【TTV】%.B S,b$ 8lg6 q1.Z kTU$I +F?\ 6tPe 9}wM _&*X .bpk xcf&  B$V+ ,VCJ ixR= #NqE {}XK ppeA TSBHFK[ =~PMQ +kOc r_.T _3#S =Zbd ttV$ l@@  zUFf qhW= i,wo S5H<03I5y (&j7 
+- `DeltaForce\Saved\Config\WindowsClient\Engine.ini`（23234 B）
+    - 【TTV】7g8tCwRwv/NgBKILrskjA5Faz6uyZESa/0lrbDzqnpumX+adUs7Kx+lyAfEUaR4PPx6rBx+1qZblPXTdkps2sazrVwA4j+Hmz/fP7/hsV5jJTuhjuz2jlFF1tTvLo6l/iwUZFoEJjCtdMB+59i4FfWLVTLLLv13i
+- `DeltaForce\Saved\Config\WindowsClient\LuaConfig.ini`（16228 B）
+    - 【price】FIG_KEY_PREFER_MARK_ITEM=True 5274418786527021473_CONFIG_KEY_PREFER_HIGH_VALUE_ITEM=True 5274418786527021473_CONFIG_KEY_PRICE_THRESHOLD=24262 527441878652702147
+    - 【warehouse】921 5274418786527021473_bFirstInWH=False 5274418786527021473_LAST_SELECT_INDEXS_KEY_NOT_FIRST=False 5274418786527021473_WAREHOUSE_LAST_SELECT_TABS_TO_SORT=numbe
+    - 【trade】rue 5274418786527021473_Candidate_WhyHavokProductsUseExternalSpokesperson_Confidence=True 5274418786527021473_Candidate_TradeShift_AskBenefit=True 5274418786527
+- `DeltaForce\Saved\Config\WindowsClient\UserSystemSettingHD.ini`（7012 B）
+    - 【price】deShowMPAirVehicle=True [/Script/GPGlobalDefines.ClientGameSettingHD] bShareSpoilAll=False HitEffectColor=Color1 SafeBoxPriceThreshold=24262 [/Script/GPGlobalDe
+- `DeltaForce\Saved\Dolphin\1.101.37119.18\Paks\1.101.37119.18.12_WindowsNoEditor_37131_P.pak`（2122287 B）
+    - 【TTV】Imag 4wtV2 FBlock_1^ wtV1SZ [4\4]4X4fY 4a4b ph<  =33s? %,&TRenderTransform 9*+s e`m0u} L>fff +OpacityM ls*5G pNhb LlS> HTTV #Wl>\ 87m2dB` WidgetTree.Bg Anima_Au
+    - 【order】r ximum cNam Offsets Package erToGFrame RefIm Right AreaScale H xuSK lots oft[K UnderlyingType sedLayerPolicy VectoU0l ZOrder R]bc -[6!1 `){": {y_i |tEIsL o5W| 
+- `DeltaForce\Saved\Dolphin\1.101.37119.18\Paks\1.101.37119.18.556_WindowsNoEditor_37675_P.pak`（3903 B）
+    - 【itemid】idParts_ Script/reUObject Engine GPplay Adapters 9_#S#f rrayProperty iClass Condiype Default__ EnumQ @#EWeaponModell +::ItemId Name Package RecId RowDesion Stru
+- `DeltaForce\Saved\Dolphin\1.101.37119.18\Paks\1.101.37119.18.560_WindowsNoEditor_37679_P.pak`（1164631 B）
+    - 【TTV】ice/Character_202_SkinA/InUnarmed_Dying_ pLocalized/Arabic qChinese# iEnglish spanol> CHrJa Mexican tPortugu nThai qurk TtVietnam Script/Ak CoreUObject I->AkAss
+- `DeltaForce\Saved\Dolphin\1.101.37119.18\Paks\1.101.37119.18.566_WindowsNoEditor_37685_P.pak`（661456 B）
+    - 【TTV】 (K8H>U_ 7MFQ wz:{ 4\"Jvl V031 BP : I HpOP {NL9NS _.]:r o+n? `" d7&  X!6L64 @vDv Fb%QE )/,- J*q< e{I4Y ADF;M FWRj kPQ1 3TTV H<:<>^>5K^A L @8<j  YDDDD  iIK 8"ADD
+- `DeltaForce\Saved\ElectraCache\blobs\14\149348746861328CFCA32AE147D6A8FC.bin`（1074432 B）
+    - 【TTV】-US kt\Y E/t|ST [.ZJ -Sw7 E9%l U20| <^cr EzIL xl#P *xBX hkfj t9 ? `D%< 6MO< DP>}\ aL)I ~5zrSk smU- aB92 Slr'd j}xb A!Q, TtVd oSWK *w>o 52FV "U[M\@ +AP& Pjf1 pzw

@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-11-15T13:08:04",
+ "steps": [
+  {
+   "action": "open_form",
+   "ok": true,
+   "fields": {
+    "item": "广角锁头",
+    "lowest_price": 60987,
+    "ref_price": 50930,
+    "price_input": 60987,
+    "expected_income": 52942,
+    "qty": 1,
+    "qty_max": 2,
+    "selected_all": false,
+    "slots": [
+     1,
+     11
+    ],
+    "fee_rate": 0.1319,
+    "net_per_unit": 52942.0
+   },
+   "shot": "_shots\\sell_verify\\form_open_130828.png"
+  },
+  {
+   "action": "qty_slider#1",
+   "qty": [
+    2,
+    2
+   ],
+   "shot": "_shots\\sell_verify\\qty1_130838.png"
+  },
+  {
+   "action": "price_minus",
+   "fields": {
+    "item": "广角锁头",
+    "lowest_price": 60987,
+    "ref_price": 50930,
+    "price_input": 60377,
+    "expected_income": 104925,
+    "qty": 2,
+    "qty_max": 2,
+    "selected_all": true,
+    "slots": [
+     1,
+     12
+    ],
+    "fee_rate": 0.1311,
+    "net_per_unit": 52462.5
+   },
+   "shot": "_shots\\sell_verify\\price_minus_130847.png"
+  }
+ ],
+ "before": {
+  "listed": [
+   4,
+   15
+  ],
+  "text": "上架数量4/15当前无交易收益数码相机23:20:57查看下架74,682x2单反相机23:17:24查看下架138,975x2体能强化剂23:04:02查看下架59,755高频护甲续修姐合x214:54:31查看下架509,850世界gettrred:小学生求带"
+ },
+ "locate": {
+  "score": 0.703,
+  "scale": 1.0,
+  "target": [
+   0.8698,
+   0.8593
+  ]
+ },
+ "after": {
+  "listed": [
+   4,
+   15
+  ],
+  "text": "上架数量4/15当前有1笔交易可领取广角锁头23:59:55查看下架60,377K1数码相机23:20:13查看下架74,682x2体能强化剂23:03:18查看下架59.755高级护甲续修姐合x214:53:47查看下架509,850界l藏消给我一搏发：lawguogerengwu"
+ },
+ "submitted": true,
+ "shot_after": "_shots\\sell_verify\\after_submit_130854.png",
+ "verified": false
+}

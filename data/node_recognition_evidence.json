@@ -1,0 +1,154 @@
+{
+ "frames_fingerprint": "6b4a4b5528c152a8e4154c9c21202c9dca85ab96c4f9ba3f1d8e09cd2c2bca95",
+ "generated_at": "2026-11-17T00:41:06",
+ "nodes": {
+  "lobby": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无匹配的校准 ROI 能稳定命中签名（1 帧样本）；采用整帧 signature 文本规则"
+  },
+  "mode_select": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "specops": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无匹配的校准 ROI 能稳定命中签名（3 帧样本）；采用整帧 signature 文本规则"
+  },
+  "specops_3d": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无匹配的校准 ROI 能稳定命中签名（1 帧样本）；采用整帧 signature 文本规则"
+  },
+  "tradehall_buy": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "tradehall_sell": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "sell.left_panel"
+   ],
+   "evidence": "sell.left_panel 在回放帧真实 OCR 出 1 个 token=['上架数量']（≥min_hits=1）"
+  },
+  "tradehall_history": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "tradehall_ammo": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无匹配的校准 ROI 能稳定命中签名（3 帧样本）；采用整帧 signature 文本规则"
+  },
+  "market_item_detail": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "market_sell_dialog": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "sell.form"
+   ],
+   "evidence": "sell.form 在回放帧真实 OCR 出 3 个 token=['出售数量', '预期收入', '使用售位']（≥min_hits=2）"
+  },
+  "facility_bullets": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "facility_detail.make_btn",
+    "facility_detail.title"
+   ],
+   "evidence": "facility_detail.make_btn+facility_detail.title 组合在回放帧 OCR 出 2 个 token（≥min_hits=2）"
+  },
+  "facility_pharma": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "facility_detail.make_btn",
+    "facility_detail.title"
+   ],
+   "evidence": "facility_detail.make_btn+facility_detail.title 组合在回放帧 OCR 出 2 个 token（≥min_hits=2）"
+  },
+  "facility_armor": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "facility_detail.make_btn",
+    "facility_detail.title"
+   ],
+   "evidence": "facility_detail.make_btn+facility_detail.title 组合在回放帧 OCR 出 2 个 token（≥min_hits=2）"
+  },
+  "craft_bullets": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "production.detail_body"
+   ],
+   "evidence": "production.detail_body 在回放帧真实 OCR 出 2 个 token=['参考价格', '仓库数量']（≥min_hits=2）"
+  },
+  "craft_pharma": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "craft_armor": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "autofill_dialog": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "reward_popup": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "dept_hub": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "exchange_hub": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无匹配的校准 ROI 能稳定命中签名（3 帧样本）；采用整帧 signature 文本规则"
+  },
+  "exchange_collect": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "esc_menu": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "nav_仓库": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "nav_特战干员": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "nav_改枪台": {
+   "algorithm": "signature",
+   "rois": [],
+   "evidence": "无实机回放帧样本（UNKNOWN），仅 signature 文本规则"
+  },
+  "facility_tech": {
+   "algorithm": "ocr_roi",
+   "rois": [
+    "facility_detail.make_btn",
+    "facility_detail.title"
+   ],
+   "evidence": "facility_detail.make_btn+facility_detail.title 组合在回放帧 OCR 出 2 个 token（≥min_hits=2）"
+  }
+ }
+}

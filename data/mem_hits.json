@@ -1,0 +1,3609 @@
+{
+ "pid": 107088,
+ "scanned_mb": 540.1,
+ "regions": 4522,
+ "elapsed_s": 10.4,
+ "hits": [
+  {
+   "pattern": "300 BLK TTV",
+   "encoding": "utf16",
+   "address": "0x25765fc",
+   "region_base": "0x2570000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "B 5 ]       p··      ·M[     ·My    xDJ\\    · . 3 0 0   B L K   T T V               ·!f             ·- O    ··X     ··M["
+  },
+  {
+   "pattern": "300 BLK TTV",
+   "encoding": "utf16",
+   "address": "0x257e81c",
+   "region_base": "0x2570000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "1 1 ]                ·M[     ···    xDJ\\    · . 3 0 0   B L K   T T V                                                ·M["
+  },
+  {
+   "pattern": "300 BLK TTV",
+   "encoding": "utf16",
+   "address": "0x3de8a5c",
+   "region_base": "0x3de0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "9 0000000188533A60   ·M[     H ··   xDJ\\    B . 3 0 0   B L K   T T V   *   1 2 0   · ···                     ·B  ·B ·M["
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x8006b8e",
+   "region_base": "0x8000000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "C    ·    @·                  R C L··RI{·~3 ·· ··N fL··Q.U           ·    ·N                  R C    ·    @·            "
+  },
+  {
+   "pattern": "300 BLK TTV",
+   "encoding": "utf16",
+   "address": "0x8126f42",
+   "region_base": "0x8120000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     ?  t s     ···     ···   · ···   D       . 3 0 0   B L K   T T V            ·    ··                      X··U      "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x8211680",
+   "region_base": "0x8210000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  ·?            ··P·        z\\·^D       SourcingAuctionProvider:QueryQuotes fallback to AuctionServer cache     ·2!     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x82116a8",
+   "region_base": "0x8210000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "SourcingAuctionProvider:QueryQuotes fallback to AuctionServer cache     ·2!         z\\·^9       DFM.Business.Module.Comp"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x8218460",
+   "region_base": "0x8210000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "··?··   p·?··   · ·p        z\\·^;       SourcingAuctionProvider:RefreshData need to fetch type list     6       ····    "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x82e00cc",
+   "region_base": "0x82e0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    `  ·     [.     8       DFM.Business.Module.AuctionModule.UI.Buy.AuctionBarChart ·R     ····     ·M[      ·h    xDJ\\"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x82e00e1",
+   "region_base": "0x82e0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "       DFM.Business.Module.AuctionModule.UI.Buy.AuctionBarChart ·R     ····     ·M[      ·h    xDJ\\      c k g @·cr    d"
+  },
+  {
+   "pattern": "300 BLK TTV",
+   "encoding": "utf16",
+   "address": "0x8a835c2",
+   "region_base": "0x8a80000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "          R C    ·    ···                 R C . 3 0 0   B L K   T T V         ·  V            ·)t             p··U      "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0xa6095ee",
+   "region_base": "0xa49a000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " U    Microsoft Corporation1'0%  U    Microsoft MarketPlace PCA 20110· \"0   *·H··       ·   0·   ·   ·· K ·V·70 ·~···H@ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0xe67adaa",
+   "region_base": "0xe670000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·<    ····        ·#·j        _StartExtArrangeInAuction ··············0·M[              ··      ··    ·m··            0·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0xe67e6eb",
+   "region_base": "0xe670000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·    ··g          >· PD4     _CancelExtArrangeInAuction ·············`#··        ···· ···    GetItemShowDoubleClickHint "
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0xecdbda6",
+   "region_base": "0xecd0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ons       ··O·          ··        Lua_Inventory_SellPriceText r y         0·M[              ··      ··     ··           "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x119853a0",
+   "region_base": "0x11980000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "pterFailedTips  ·R·         Y·d         FindAmmoAuctionTab      ·S·         OE b        bulletItems             ····    "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x18a23c59",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " l V i e w           ·?@····       · M·@ @·    @AuctionRecordCell.lua  ····    ··(W    @···    ··(W    ··(W     ,·T    ·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x18a255c4",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "1 6 0 0 0 0 0 2 0 _ N a m e   N a m e       WBP_AuctionTransaction_out_Scale                1 4 0 3 0 0 0 0 0 0 2 _ D e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x18a2a3a9",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "%h·              ·>  ·?`i··         R·         @AuctionRecordView.lua  0  ·    ···       *?     ·6     ·_e     ····    W"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x18a2bf54",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    · ·       ·     ·$      ··UV            WBP_AuctionTransactionElement_in  X     a s s   0  ·     M·             ·CF·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x18a2eaa4",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     ·   '  p |k    `···    %·X             WBP_AuctionTransactionElement_out HC            ·· ·            ·D@·     ·1y"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x18a24998",
+   "region_base": "0x18a20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "B4  #   ··SF    h e r s ··w     t _ C   W B P _ A u c t i o n S a l e s L i s t _ i n   ·T·[    ··  :&  ·[ ·      ·@  ·@"
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1dd2a020",
+   "region_base": "0x1dd20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "                C o m m a - s e p a r a t e d   I t e m I d s   w h o s e   s k i l l s   s h o u l d   b e   r e - a p "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1dd682d8",
+   "region_base": "0x1dd60000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "a p o n S k i n S u p p o r t F i x e d M e s h I t e m I d F o r M e r g e M e s h     M o d u l a r W e a p o n . E n "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1dd93730",
+   "region_base": "0x1dd90000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t e r s .   1 :   M a t c h   e q u i p p e d   I t e m I d s   r e g a r d l e s s   o f   v i s i b i l i t y   o r   "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1ddab2da",
+   "region_base": "0x1dda0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "o d e l . I g n o r e A p p e a r a n c e F o r I t e m I d C o n d i t i o n         W e a p o n . O p t i m i z e . C "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1ddac238",
+   "region_base": "0x1dda0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "a p o n S k i n S u p p o r t F i x e d M e s h I t e m I d             w e a p o n . a s s e t . W e a p o n M e s h G "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1dfc3340",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I n v a l i d P r o p e r t y P a t h     w     AuctionAutoRackStrategyTriggerFlow Res          I n v a l i d P r o p e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1dfc33a0",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I n v a l i d P r o p e r t y P a t h   r e a   AuctionRackDynamicGuidanceNumFlow q             I n v a l i d P r o p e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1dfce292",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ArmedForceReportQuickLoadoutOpLockRes         CSAuctionGetGameItemSellPriceReq                CSAuctionGetGameItemSellPr"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1dfce2c2",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "AuctionGetGameItemSellPriceReq                CSAuctionGetGameItemSellPriceRes                CSBattlePassReceiveClueRew"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfb22",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MallGetSolChallengeUnlockExchangeIdRes        CSMarketGetAndUpdateWatchListReq                CSMarketGetAndUpdateWatchL"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfb52",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MarketGetAndUpdateWatchListReq                CSMarketGetAndUpdateWatchListRes                CSMarketGetAndUpdatePreBuy"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfb82",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MarketGetAndUpdateWatchListRes                CSMarketGetAndUpdatePreBuyOrderReq              CSMarketGetAndUpdatePreBuy"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfbb2",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MarketGetAndUpdatePreBuyOrderReq              CSMarketGetAndUpdatePreBuyOrderRes              CSMarketGetVerificationSta"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfbe2",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MarketGetAndUpdatePreBuyOrderRes              CSMarketGetVerificationStatusReq                CSMarketGetVerificationSta"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1dfcfc12",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MarketGetVerificationStatusReq                CSMarketGetVerificationStatusRes                CSMatchDataSetPlayerMatchA"
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0x1dfce2a4",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ickLoadoutOpLockRes         CSAuctionGetGameItemSellPriceReq                CSAuctionGetGameItemSellPriceRes            "
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0x1dfce2d4",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "SellPriceReq                CSAuctionGetGameItemSellPriceRes                CSBattlePassReceiveClueRewardReq            "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x1dfc8eb0",
+   "region_base": "0x1dfc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "a t h     es    f a s h i o n . S h o w H e r o I t e m I d     C h e c k D a n g e r L e v e l   o g   kReq    ··n >f:y"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x1e228628",
+   "region_base": "0x1e220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t n _ Q u i t G a m e _ N a m e   k     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x1e22863e",
+   "region_base": "0x1e220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "_ N a m e   k     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l     L u a _ A u c t i o n "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x1e228678",
+   "region_base": "0x1e220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "o n S u c c e s s S e c t i o n a l     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x1e22868e",
+   "region_base": "0x1e220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "c t i o n a l     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l     L u a _ S e t t l e m "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2dc2a2",
+   "region_base": "0x1e2d0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " G            ·/-     @·-     ·/-             CSAuctionGMNtf                  ·· G    ·· G    ·· G            `·-     ··"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1900",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "teFlow eq       SafehouseClickEventFlow q       AuctionSellPropFlow omRes       AuctionNotAllowUnderBuyFlow     AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1920",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "entFlow q       AuctionSellPropFlow omRes       AuctionNotAllowUnderBuyFlow     AuctionPropDepositChangeFlow    AuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1940",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low omRes       AuctionNotAllowUnderBuyFlow     AuctionPropDepositChangeFlow    AuctionGuidePriceChangeFlow     AuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1960",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nderBuyFlow     AuctionPropDepositChangeFlow    AuctionGuidePriceChangeFlow     AuctionGMOrderOptFlow 26Res     AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1980",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "itChangeFlow    AuctionGuidePriceChangeFlow     AuctionGMOrderOptFlow 26Res     AuctionAveragePriceChangeFlow   AuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f19a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eChangeFlow     AuctionGMOrderOptFlow 26Res     AuctionAveragePriceChangeFlow   AuctionBuyPropFlow onRackReq    AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f19c0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tFlow 26Res     AuctionAveragePriceChangeFlow   AuctionBuyPropFlow onRackReq    AuctionPulloffPropFlow ckReq    AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f19e0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "iceChangeFlow   AuctionBuyPropFlow onRackReq    AuctionPulloffPropFlow ckReq    AuctionPlayerOrderFlow ckRes    AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1a00",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ow onRackReq    AuctionPulloffPropFlow ckReq    AuctionPlayerOrderFlow ckRes    AuctionPropStatFlow nRackRes    AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1a20",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "opFlow ckReq    AuctionPlayerOrderFlow ckRes    AuctionPropStatFlow nRackRes    AuctionAutoBuyFlow aponRackReq  AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1a40",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "erFlow ckRes    AuctionPropStatFlow nRackRes    AuctionAutoBuyFlow aponRackReq  AuctionAutoFillFlow ponRackReq  AuctionW"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1a60",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low nRackRes    AuctionAutoBuyFlow aponRackReq  AuctionAutoFillFlow ponRackReq  AuctionWithdrawFlow ponRackRes  AuctionE"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1a80",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ow aponRackReq  AuctionAutoFillFlow ponRackReq  AuctionWithdrawFlow ponRackRes  AuctionErrorFlow WeaponRackRes  AuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1aa0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low ponRackReq  AuctionWithdrawFlow ponRackRes  AuctionErrorFlow WeaponRackRes  AuctionBuyLimitFlow ackReq      AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1ac0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low ponRackRes  AuctionErrorFlow WeaponRackRes  AuctionBuyLimitFlow ackReq      AuctionPlayerSearchPropFlow     AuctionE"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1ae0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " WeaponRackRes  AuctionBuyLimitFlow ackReq      AuctionPlayerSearchPropFlow     AuctionEnterCountFlow kRes      FriendRe"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f1b00",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low ackReq      AuctionPlayerSearchPropFlow     AuctionEnterCountFlow kRes      FriendRespondApplyFlow Res      FriendDe"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3620",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "0003 lMatchRes  LOGIDAILABRECMD10003DEV tf      AuctionPeriodStablePriceFlow    AuctionAutoRackTaskPublishFlow  AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3640",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "0003DEV tf      AuctionPeriodStablePriceFlow    AuctionAutoRackTaskPublishFlow  AuctionAutoRackTaskPickUpFlow   AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3660",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "blePriceFlow    AuctionAutoRackTaskPublishFlow  AuctionAutoRackTaskPickUpFlow   AuctionAutoRackTaskCompleteFlow AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3680",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askPublishFlow  AuctionAutoRackTaskPickUpFlow   AuctionAutoRackTaskCompleteFlow AuctionAutoRackTaskDetailFlow   AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f36a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askPickUpFlow   AuctionAutoRackTaskCompleteFlow AuctionAutoRackTaskDetailFlow   AuctionAutoRackTaskListingFlow  AuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f36c0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askCompleteFlow AuctionAutoRackTaskDetailFlow   AuctionAutoRackTaskListingFlow  AuctionAutoRackTaskV2DetailFlow AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f36e0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askDetailFlow   AuctionAutoRackTaskListingFlow  AuctionAutoRackTaskV2DetailFlow AuctionPlayerBuyFailedFlow es   AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3700",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askListingFlow  AuctionAutoRackTaskV2DetailFlow AuctionPlayerBuyFailedFlow es   AuctionPlayerSellFailedFlow s   AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3720",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "askV2DetailFlow AuctionPlayerBuyFailedFlow es   AuctionPlayerSellFailedFlow s   AuctionPurchaseBatchFlow tchReq AuctionL"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3740",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "FailedFlow es   AuctionPlayerSellFailedFlow s   AuctionPurchaseBatchFlow tchReq AuctionListingCacheSoldOutFlow  AuctionS"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3760",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "lFailedFlow s   AuctionPurchaseBatchFlow tchReq AuctionListingCacheSoldOutFlow  AuctionSaleListingCacheFlow Res AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3780",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "atchFlow tchReq AuctionListingCacheSoldOutFlow  AuctionSaleListingCacheFlow Res AuctionPlayerQuerySaleListFlow  MapBoard"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f37a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "cheSoldOutFlow  AuctionSaleListingCacheFlow Res AuctionPlayerQuerySaleListFlow  MapBoardEasterEggFlow           DsConnec"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3847",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "         DynamicGuidePriceCalcFlow       DynamicAuctionOptPriceCalcFlow  DynamicPriceReleaseFlow         DynamicGuidePri"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f38a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "aseFlow         DynamicGuidePriceEffectFlow     AuctionPickRateCalcFlow         AuctionPickRateReleaseFlow      AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f38c0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eEffectFlow     AuctionPickRateCalcFlow         AuctionPickRateReleaseFlow      AuctionPickRateEffectFlow       AuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f38e0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "alcFlow         AuctionPickRateReleaseFlow      AuctionPickRateEffectFlow       AuctionProduceReportFlow        AuctionS"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3900",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eleaseFlow      AuctionPickRateEffectFlow       AuctionProduceReportFlow        AuctionSellInconsistentStatFlow DynamicP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e2f3920",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ffectFlow       AuctionProduceReportFlow        AuctionSellInconsistentStatFlow DynamicPriceSyncFlow            DynamicP"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2e40",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nteractionFlow  ModuleUnlockFlow LikeRecordsRes MarketSellPropFlow lockNtf      MarketPropDepositChangeFlow     MarketGu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2e60",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " LikeRecordsRes MarketSellPropFlow lockNtf      MarketPropDepositChangeFlow     MarketGuidePriceChangeFlow pReq MarketAv"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2e80",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ow lockNtf      MarketPropDepositChangeFlow     MarketGuidePriceChangeFlow pReq MarketAveragePriceChangeFlow eq MarketRo"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2ea0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tChangeFlow     MarketGuidePriceChangeFlow pReq MarketAveragePriceChangeFlow eq MarketRollBackMoney imestampRes MarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2ec0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ChangeFlow pReq MarketAveragePriceChangeFlow eq MarketRollBackMoney imestampRes MarketPreBuyOrderStatis tampRes MarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2ee0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ceChangeFlow eq MarketRollBackMoney imestampRes MarketPreBuyOrderStatis tampRes MarketPreBuyOrderFlow Req       MarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2f00",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ney imestampRes MarketPreBuyOrderStatis tampRes MarketPreBuyOrderFlow Req       MarketPreBuySummaryOrderFlow    MarketBu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2f20",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "rStatis tampRes MarketPreBuyOrderFlow Req       MarketPreBuySummaryOrderFlow    MarketBuyPropFlow roupRes       MarketPu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2f40",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "rFlow Req       MarketPreBuySummaryOrderFlow    MarketBuyPropFlow roupRes       MarketPulloffPropFlow Res       MarketDe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2f60",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "aryOrderFlow    MarketBuyPropFlow roupRes       MarketPulloffPropFlow Res       MarketDestroyPropFlow Req       MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2f80",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "w roupRes       MarketPulloffPropFlow Res       MarketDestroyPropFlow Req       MarketPlayerOrderFlow Req       MarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2fa0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "pFlow Res       MarketDestroyPropFlow Req       MarketPlayerOrderFlow Req       MarketPropStatFlow URLRes       MarketWi"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2fc0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "pFlow Req       MarketPlayerOrderFlow Req       MarketPropStatFlow URLRes       MarketWithdrawFlow URLRes       MarketSh"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f2fe0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "rFlow Req       MarketPropStatFlow URLRes       MarketWithdrawFlow URLRes       MarketShadowPriceChangeFlow     MarketOr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3000",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ow URLRes       MarketWithdrawFlow URLRes       MarketShadowPriceChangeFlow     MarketOrderShadowFlow           MarketBu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3020",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ow URLRes       MarketShadowPriceChangeFlow     MarketOrderShadowFlow           MarketBuyFailedFlow oReq        MarketRP"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3040",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eChangeFlow     MarketOrderShadowFlow           MarketBuyFailedFlow oReq        MarketRPCResultStaticFlow       MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3060",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "wFlow           MarketBuyFailedFlow oReq        MarketRPCResultStaticFlow       MarketPlayerRollRequestFlow     MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3080",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "low oReq        MarketRPCResultStaticFlow       MarketPlayerRollRequestFlow     MarketPlayerRollBuyFlow         MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f30a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "taticFlow       MarketPlayerRollRequestFlow     MarketPlayerRollBuyFlow         MarketPlayerRollResultFlow      MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f30c0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "RequestFlow     MarketPlayerRollBuyFlow         MarketPlayerRollResultFlow      MarketPlayerSellFailedFlow      MarketSe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f30e0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "BuyFlow         MarketPlayerRollResultFlow      MarketPlayerSellFailedFlow      MarketSellInconsistentStatFlow  MarketRo"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3100",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ResultFlow      MarketPlayerSellFailedFlow      MarketSellInconsistentStatFlow  MarketRollResultFlow            MarketAg"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3120",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "FailedFlow      MarketSellInconsistentStatFlow  MarketRollResultFlow            MarketAggregationParameterFlow  MarketCl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3140",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "istentStatFlow  MarketRollResultFlow            MarketAggregationParameterFlow  MarketClientActionFlow          MarketCl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3160",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "Flow            MarketAggregationParameterFlow  MarketClientActionFlow          MarketClientSkinFilterFlow      MarketAu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f3180",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nParameterFlow  MarketClientActionFlow          MarketClientSkinFilterFlow      MarketAuditResultFlow           MarketPl"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f31a0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "onFlow          MarketClientSkinFilterFlow      MarketAuditResultFlow           MarketPlayerSearchPropFlow      MarketEn"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f31c0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "FilterFlow      MarketAuditResultFlow           MarketPlayerSearchPropFlow      MarketEnterCountFlow Req        ShopSetM"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e2f31e0",
+   "region_base": "0x1e2f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tFlow           MarketPlayerSearchPropFlow      MarketEnterCountFlow Req        ShopSetMandelBoxUpUIFlow        ShopEnte"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304f02",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nfigReq       CSGetRoleQualityConfigRes       CSAuctionGetSaleListReq         CSAuctionGetSaleListRes         CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304f22",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nfigRes       CSAuctionGetSaleListReq         CSAuctionGetSaleListRes         CSAuctionGetSaleListBatchReq    CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304f42",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stReq         CSAuctionGetSaleListRes         CSAuctionGetSaleListBatchReq    CSAuctionGetSaleListBatchRes    CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304f62",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stRes         CSAuctionGetSaleListBatchReq    CSAuctionGetSaleListBatchRes    CSAuctionGetTypeListReq         CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304f82",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stBatchReq    CSAuctionGetSaleListBatchRes    CSAuctionGetTypeListReq         CSAuctionGetTypeListRes         CSAuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304fa2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stBatchRes    CSAuctionGetTypeListReq         CSAuctionGetTypeListRes         CSAuctionBuyTReq                CSAuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304fc2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stReq         CSAuctionGetTypeListRes         CSAuctionBuyTReq                CSAuctionBuyTRes                CSAuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e304fe2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "stRes         CSAuctionBuyTReq                CSAuctionBuyTRes                CSAuctionBatchBuyReq            CSAuctionB"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305002",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionBuyTRes                CSAuctionBatchBuyReq            CSAuctionBatchBuyRes            CSAuctionS"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305022",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionBatchBuyReq            CSAuctionBatchBuyRes            CSAuctionSellReq                CSAuctionS"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305042",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eq            CSAuctionBatchBuyRes            CSAuctionSellReq                CSAuctionSellRes                CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305062",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "es            CSAuctionSellReq                CSAuctionSellRes                CSAuctionGetPlayerInfoReq       CSAuctionG"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305082",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionSellRes                CSAuctionGetPlayerInfoReq       CSAuctionGetPlayerInfoRes       CSAuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3050a2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionGetPlayerInfoReq       CSAuctionGetPlayerInfoRes       CSAuctionPullOffReq             CSAuctionP"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3050c2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "InfoReq       CSAuctionGetPlayerInfoRes       CSAuctionPullOffReq             CSAuctionPullOffRes             CSAuctionR"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3050e2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "InfoRes       CSAuctionPullOffReq             CSAuctionPullOffRes             CSAuctionRenewReq               CSAuctionR"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305102",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "q             CSAuctionPullOffRes             CSAuctionRenewReq               CSAuctionRenewRes               CSAuctionO"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305122",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s             CSAuctionRenewReq               CSAuctionRenewRes               CSAuctionOrderChangeNtf         CSAuctionW"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305142",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionRenewRes               CSAuctionOrderChangeNtf         CSAuctionWithdrawReq            CSAuctionW"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305162",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSAuctionOrderChangeNtf         CSAuctionWithdrawReq            CSAuctionWithdrawRes            CSAuctionQ"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305182",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "geNtf         CSAuctionWithdrawReq            CSAuctionWithdrawRes            CSAuctionQueryRackSlotsInfoReq  CSAuctionQ"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3051a2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eq            CSAuctionWithdrawRes            CSAuctionQueryRackSlotsInfoReq  CSAuctionQueryRackSlotsInfoRes  CSAuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3051c2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "es            CSAuctionQueryRackSlotsInfoReq  CSAuctionQueryRackSlotsInfoRes  CSAuctionAutoLoadGuidePriceReq  CSAuctionA"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3051e2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "SlotsInfoReq  CSAuctionQueryRackSlotsInfoRes  CSAuctionAutoLoadGuidePriceReq  CSAuctionAutoLoadGuidePriceRes  CSBattlePa"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e305202",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "SlotsInfoRes  CSAuctionAutoLoadGuidePriceReq  CSAuctionAutoLoadGuidePriceRes  CSBattlePassGetInfoReq          CSBattlePa"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308c82",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "onfigReq      CSMallGetLabelNo1ConfigRes      CSMarketGetSaleListReq          CSMarketGetSaleListRes          CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308ca2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "onfigRes      CSMarketGetSaleListReq          CSMarketGetSaleListRes          CSMarketGetSaleListBatchReq     CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308cc2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tReq          CSMarketGetSaleListRes          CSMarketGetSaleListBatchReq     CSMarketGetSaleListBatchRes     CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308ce2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tRes          CSMarketGetSaleListBatchReq     CSMarketGetSaleListBatchRes     CSMarketGetTypeListReq          CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308d02",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tBatchReq     CSMarketGetSaleListBatchRes     CSMarketGetTypeListReq          CSMarketGetTypeListRes          CSMarketBa"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308d22",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tBatchRes     CSMarketGetTypeListReq          CSMarketGetTypeListRes          CSMarketBatchBuyReq             CSMarketBa"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308d42",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tReq          CSMarketGetTypeListRes          CSMarketBatchBuyReq             CSMarketBatchBuyRes             CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308d62",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "tRes          CSMarketBatchBuyReq             CSMarketBatchBuyRes             CSMarketGetPlayerInfoReq        CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308d82",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "q             CSMarketBatchBuyRes             CSMarketGetPlayerInfoReq        CSMarketGetPlayerInfoRes        CSMarketPu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308da2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s             CSMarketGetPlayerInfoReq        CSMarketGetPlayerInfoRes        CSMarketPullOffReq              CSMarketPu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308dc2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nfoReq        CSMarketGetPlayerInfoRes        CSMarketPullOffReq              CSMarketPullOffRes              CSMarketRe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308de2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nfoRes        CSMarketPullOffReq              CSMarketPullOffRes              CSMarketRenewReq                CSMarketRe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308e02",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketPullOffRes              CSMarketRenewReq                CSMarketRenewRes                CSMarketOr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308e22",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketRenewReq                CSMarketRenewRes                CSMarketOrderChangeNtf          CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308e42",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketRenewRes                CSMarketOrderChangeNtf          CSMarketGetSaleHistoryReq       CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308e62",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketOrderChangeNtf          CSMarketGetSaleHistoryReq       CSMarketGetSaleHistoryRes       CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308e82",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eNtf          CSMarketGetSaleHistoryReq       CSMarketGetSaleHistoryRes       CSMarketGetGameItemSellPriceReq CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308ea2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "toryReq       CSMarketGetSaleHistoryRes       CSMarketGetGameItemSellPriceReq CSMarketGetGameItemSellPriceRes CSMarketWi"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308ec2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "toryRes       CSMarketGetGameItemSellPriceReq CSMarketGetGameItemSellPriceRes CSMarketWithdrawReq             CSMarketWi"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308ee2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "mSellPriceReq CSMarketGetGameItemSellPriceRes CSMarketWithdrawReq             CSMarketWithdrawRes             CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308f02",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "mSellPriceRes CSMarketWithdrawReq             CSMarketWithdrawRes             CSMarketGetEventReq             CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308f22",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "q             CSMarketWithdrawRes             CSMarketGetEventReq             CSMarketGetEventRes             CSMarketWa"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308f42",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s             CSMarketGetEventReq             CSMarketGetEventRes             CSMarketWatchReq                CSMarketWa"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308f62",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "q             CSMarketGetEventRes             CSMarketWatchReq                CSMarketWatchRes                CSMarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308f82",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s             CSMarketWatchReq                CSMarketWatchRes                CSMarketPreBuyReq               CSMarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308fa2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketWatchRes                CSMarketPreBuyReq               CSMarketPreBuyRes               CSMarketPu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308fc2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketPreBuyReq               CSMarketPreBuyRes               CSMarketPullOffPreBuyReq        CSMarketPu"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e308fe2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketPreBuyRes               CSMarketPullOffPreBuyReq        CSMarketPullOffPreBuyRes        CSMarketPr"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309002",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketPullOffPreBuyReq        CSMarketPullOffPreBuyRes        CSMarketPreBuyNtf               CSMarketSk"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309022",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "BuyReq        CSMarketPullOffPreBuyRes        CSMarketPreBuyNtf               CSMarketSkinRollPointNtf        CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309042",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "BuyRes        CSMarketPreBuyNtf               CSMarketSkinRollPointNtf        CSMarketGetRollResultDetailReq  CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309062",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "              CSMarketSkinRollPointNtf        CSMarketGetRollResultDetailReq  CSMarketGetRollResultDetailRes  CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309082",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "intNtf        CSMarketGetRollResultDetailReq  CSMarketGetRollResultDetailRes  CSMarketGetRollResultListReq    CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e3090a2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ultDetailReq  CSMarketGetRollResultDetailRes  CSMarketGetRollResultListReq    CSMarketGetRollResultListRes    CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e3090c2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ultDetailRes  CSMarketGetRollResultListReq    CSMarketGetRollResultListRes    CSMarketGetSkinRankReq          CSMarketGe"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e3090e2",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ultListReq    CSMarketGetRollResultListRes    CSMarketGetSkinRankReq          CSMarketGetSkinRankRes          CSMarketKi"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309102",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ultListRes    CSMarketGetSkinRankReq          CSMarketGetSkinRankRes          CSMarketKickOutNtf              CSMatchWai"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e309122",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "kReq          CSMarketGetSkinRankRes          CSMarketKickOutNtf              CSMatchWaitDSNtf                CSRoomMatc"
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0x1e308eb3",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "arketGetSaleHistoryRes       CSMarketGetGameItemSellPriceReq CSMarketGetGameItemSellPriceRes CSMarketWithdrawReq        "
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0x1e308ed3",
+   "region_base": "0x1e300000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "arketGetGameItemSellPriceReq CSMarketGetGameItemSellPriceRes CSMarketWithdrawReq             CSMarketWithdrawRes        "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e31b402",
+   "region_base": "0x1e310000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·F            ··1     `·1     ··1             CSMarketBuyTReq                          · G    ···F            ·/-     @·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e31b462",
+   "region_base": "0x1e310000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·F            ·/-     @·1     ·/-             CSMarketBuyTRes                 0X G             ··F            ··3     ··"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e31b582",
+   "region_base": "0x1e310000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·F            ··1     ··1      ·1             CSMarketSellReq                         0· G    p ·F            ·/-      ·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e31b5e2",
+   "region_base": "0x1e310000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·F            ·/-      ·1     @·1             CSMarketSellRes                 `· G            · ·F            ··1     ··"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e31ba62",
+   "region_base": "0x1e310000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " G            @·1     ··1      ·1             CSMarketGMNtf                   @Z G    ·· G    @  G            `·1     ··"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e3209de",
+   "region_base": "0x1e320000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eiveAllLoopProduceRes             CSSafehouseGetAuctionTaxDiscountReq             CSSafehouseGetAuctionTaxDiscountRes   "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e320a0e",
+   "region_base": "0x1e320000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "AuctionTaxDiscountReq             CSSafehouseGetAuctionTaxDiscountRes             CSSafehouseLeaderDeviceChangeNtf      "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x1e349180",
+   "region_base": "0x1e340000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "···F            ·Q4     ··4     ·Q4             AuctionSoldFlow                          ·.G    0··F            ··4     "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e34e460",
+   "region_base": "0x1e340000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·?·F            ··4     ··4     · Z(            MarketSoldFlow                          ··:G    0L·F            ··4     "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x1e34eb80",
+   "region_base": "0x1e340000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·@·F            ·Q4     @·4     ··4             MarketAuditFlow                         ··9G    ·=·F            ·Q4     "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x285c7c60",
+   "region_base": "0x285c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "··*Y    ·       D e f a u l t   I t e m I D     I t e m I d                                     <F  BF          D e f a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x299edc9c",
+   "region_base": "0x299e0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I R % C o n t e n t / L o c a l i z a t i o n / A u c t i o n e e r s   s e t   p   % G A M E D I R % C o n t e n t / L "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x29a3ed66",
+   "region_base": "0x29a30000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "sQ···O Y  D F M . I n v e n t o r y . S k i l l I t e m I d s             ··L[    `\"2                                   "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x29b16506",
+   "region_base": "0x29b10000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  G u n s m i t h I t e m   D e t a i l   B y   I t e m I d .             d f . A r t V i d e o B o x V i e w F r u s t "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x29b2bfda",
+   "region_base": "0x29b20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e   T a r g e t   I t e m   D e t a i l   B y   I t e m I d .         S h o w   T a r g e t   S h o p I t e m   D e t a "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x29b2c02e",
+   "region_base": "0x29b20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "r g e t   S h o p I t e m   D e t a i l   B y   I t e m I d .     r . L o a d i n g . E n a b l e S O L M a p E n t r y "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x332f325c",
+   "region_base": "0x332f0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I R % C o n t e n t / L o c a l i z a t i o n / A u c t i o n e e r s   n _ 0 2 *   % G A M E D I R % C o n t e n t / L "
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x337c0060",
+   "region_base": "0x337c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "····            S E C T I O N   S E C T I O N   ·N fL·          ·N fL·          Y o u           Y o u           ·g w···`"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x337c0070",
+   "region_base": "0x337c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "S E C T I O N   S E C T I O N   ·N fL·          ·N fL·          Y o u           Y o u           ·g w···`        ·g w···`"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x337c8560",
+   "region_base": "0x337c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "····            ( @  @·   ·         ·m·!F·d··j· ·N fL·          · |3                ·m·!             )  ····    : ·'    "
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x337cb080",
+   "region_base": "0x337c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " Y·L    0P·V                     N·S Y6R        ·N fL·                                          ··                |3    "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3387a290",
+   "region_base": "0x33870000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ckBox #@··U%·······3        ····        shopItemAuctionPrice i·····3        u···· ··    auctionMainItemEnough _··`[·    "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3387ace0",
+   "region_base": "0x33870000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ll_Channel   D ····3        _···        costItemAuctionPrice · ·····        d}@e        sItemInfoList e·p5P ·8·u ·d·    "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3387c9ea",
+   "region_base": "0x33870000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "7 7 7 7 7 : · I···n~·· ··3        ········    isAuctionResourceEnough @ ··        ·3··· X·    isCostItemEnough ? \"· } z "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x38099e60",
+   "region_base": "0x38090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e p l a y . R e p l a c e C o m p S p e c i a l I t e m I d s \" , N e w N a m e = \" / S c r i p t / S O L . R e p l a c "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x38099ec0",
+   "region_base": "0x38090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t / S O L . R e p l a c e C o m p S p e c i a l I t e m I d s \" )   a p t u r   ·· 8            l a s s e s / C l a s s "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x39ed466e",
+   "region_base": "0x39ed0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "Ev ~·K    eventArg        \",\\\"even···U    \\\"WBP_AuctionMain\\\",\\\"ev·}·K    \":\\\"Stac        ,\\\"appId···U    57\\\"}\"} \"}  i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3b22f8b0",
+   "region_base": "0x3b220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "B D M a j o r R a n k . u a s s e t             A u c t i o n P r o p . u e x p                 A u c t i o n P r o p . "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3b22f8e0",
+   "region_base": "0x3b220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "A u c t i o n P r o p . u e x p                 A u c t i o n P r o p . u a s s e t             A u c t i o n P a g e . "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3b22f910",
+   "region_base": "0x3b220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "A u c t i o n P r o p . u a s s e t             A u c t i o n P a g e . u e x p                 A u c t i o n P a g e . "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3b22f940",
+   "region_base": "0x3b220000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "A u c t i o n P a g e . u e x p                 A u c t i o n P a g e . u a s s e t             A s s e m b l y P r e s "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3c008ffc",
+   "region_base": "0x3c000000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    ··HW        · B·/       DFM.Business.Module.AuctionModule.AuctionModule p   l   ·· <        ·>··4       DFM.Business"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3c00900a",
+   "region_base": "0x3c000000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  · B·/       DFM.Business.Module.AuctionModule.AuctionModule p   l   ·· <        ·>··4       DFM.Business.Module.Auctio"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3c00904c",
+   "region_base": "0x3c000000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "l   ·· <        ·>··4       DFM.Business.Module.AuctionModule.Logic.AuctionLogic    · @ ·@@ ·    · ···@ ·A· ··· ·    @ ·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x3c009060",
+   "region_base": "0x3c000000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "4       DFM.Business.Module.AuctionModule.Logic.AuctionLogic    · @ ·@@ ·    · ···@ ·A· ··· ·    @ ···@ ·A· ···  @·    ·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x3d41f8ce",
+   "region_base": "0x3d410000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "siness.Module.StoreModule.UI.Main.ProductPreviewMarket    l u a    ··U             ··U        YxFr                    ··"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x3d41f98c",
+   "region_base": "0x3d410000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "Business.Module.StoreModule.UI.Main.RecommendBuyMarket  ) /   · ·   @···        z\\·^9       DFM.Business.Module.StoreMod"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x3d41fa4e",
+   "region_base": "0x3d410000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "siness.Module.StoreModule.UI.Main.StoreTimeLimitMarket  . l u a    ··\"        z\\·^>       DFM.Business.Module.StoreModul"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3d4ae280",
+   "region_base": "0x3d4a0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "r e R e w a r d s . u a s s e t                 A u c t i o n R e l a t e d S e a r c h . u e x p               A u c t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x3d4ae2c0",
+   "region_base": "0x3d4a0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l a t e d S e a r c h . u e x p               A u c t i o n R e l a t e d S e a r c h . u a s s e t           A s s e "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x3d74d413",
+   "region_base": "0x3d740000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "{     \"Name\": \"DLSS\",     \"Enabled\": true,     \"MarketplaceURL\": \"https://www.unrealengine.com/marketplace/en-US/product"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4552d874",
+   "region_base": "0x45520000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "yr·R Y·^Q{I{·~ ··S·N·cGS·~ T···R 0 S·b·N·^·[·· ··N fL· cUSpe ·SO·R·cGS · ····cGSI{ 0  /     ·cGSyr·R Y·v2·wQ·S 06Ro··S 0"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4552ded4",
+   "region_base": "0x45520000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "yr·R Y·^Q{I{·~ ··S·N·cGS·~ T···R 0 S·b·N·^·[·· ··N fL· cUSpe ·SO·R·cGS · ····cGSI{ 0        2u·W·vGS·~Hr ·2··b·cGS0R·V·~"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x47a30ca2",
+   "region_base": "0x47a30000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "c e / C o n t e n t / L o c a l i z a t i o n / A u c t i o n e e r s   e m   . . / . . / . . / D e l t a F o r c e / C "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x47a35c42",
+   "region_base": "0x47a30000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "c e / C o n t e n t / L o c a l i z a t i o n / A u c t i o n e e r s         . . / . . / . . / D e l t a F o r c e / C "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x4830af34",
+   "region_base": "0x4827b000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "doraGameEvent\",\"eventArgs2\":\"\",\"eventArgs\":\"WBP_AuctionMain\",\"eventName\":\"StackUIChange\",\"appId\":\"12039\"}            9··"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x4830afe4",
+   "region_base": "0x4827b000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "doraGameEvent\",\"eventArgs2\":\"\",\"eventArgs\":\"WBP_AuctionMain\",\"eventName\":\"StackUIPop\",\"appId\":\"12039\"} }       4    ·8··"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4bcc50c0",
+   "region_base": "0x4bcc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·S gyr·[{|·W·v4Y·v·b g NSO S Y···N·· Y ··S·N ····N fL·-·pN 0 T·R····QQbc···_·W@x2··bHr·v Y···N4Y·v 0  L         F G P L "
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4bccc910",
+   "region_base": "0x4bcc0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·S gyr·[{|·W·v4Y·v·b g NSO S Y···N·· Y ··S·N ····N fL·-·pN 0 T·R····QQbc···_·W@x2··bHr·v Y···N4Y·v 0            F G P L "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4eba7b5c",
+   "region_base": "0x4eba0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n _ T e x t     s e t   L u a _ C o m m o n B a r _ A v a l "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4eba7bdc",
+   "region_base": "0x4eba0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n _ T e x t     t   /   ·z·N            @···            @·J·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4eba7cdc",
+   "region_base": "0x4eba0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n _ T e x t   t   ··    X··U             ··             ··5·"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4eba7ddc",
+   "region_base": "0x4eba0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n _ T e x t   x p       X··U             ··             ·   "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4eba805c",
+   "region_base": "0x4eba0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n _ T e x t     D   ····X··U            p··             / M "
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4ee13d5a",
+   "region_base": "0x4ee10000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "Bl N·gir·T · b ··[~b T ··vir·T·b N 0  ~· T `IN ··N fL··S·N·O b·N··1u·N f ·9hnc ·Bl N·gir·T · b ··[~b T ··vir·T·b N 0  ~·"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4ee13daa",
+   "region_base": "0x4ee10000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "Bl N·gir·T · b ··[~b T ··vir·T·b N 0  ~· T `IN ··N fL··S·N·O b·N··1u·N f ·9hnc ·Bl N·gir·T · b ··[~b T ··vir·T·b N 0  [ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4ee30a7c",
+   "region_base": "0x4ee30000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e F o r A l l T r a n s a c t i o n E x c e p t A u c t i o n       ···[     ·#E      |h         x      r·    |h     .·h"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4f075410",
+   "region_base": "0x4f070000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": " N^\\  ·S        ·w5··]JW···~    ·w5··]JW···~    ·N fL····S      ·N fL····S      ·g w···`        ·g w···`        ·mpl··pe"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4f075420",
+   "region_base": "0x4f070000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "·w5··]JW···~    ·w5··]JW···~    ·N fL····S      ·N fL····S      ·g w···`        ·g w···`        ·mpl··pe        ·mpl··pe"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4f076010",
+   "region_base": "0x4f070000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "··n ···· cp·    xQ···]JW        xQ···]JW        ·N fL·          ·N fL·          ·g w···`        ·g w···`        ·g w···`"
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4f076020",
+   "region_base": "0x4f070000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "xQ···]JW        xQ···]JW        ·N fL·          ·N fL·          ·g w···`        ·g w···`        ·g w···`        ·g w···`"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c4995",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "DocsURL\": \"http://maksmaisak.github.io/htn\",   \"MarketplaceURL\": \"com.epicgames.launcher://ue/marketplace/product/29560d"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c511d",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "hao\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c5411",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "eng\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c5925",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "zhu\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c5be9",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": ": \"\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": false,  "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c6948",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "cks\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c8124",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "hou\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c8385",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": ": \"\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0c8949",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": ": \"\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0cb10c",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "nhe\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0cb596",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ong\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0cb920",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "\",    \"CreatedByURL\": \"\",    \"DocsURL\": \"\",    \"MarketplaceURL\": \"\",    \"SupportURL\": \"\",    \"CanContainContent\": true, "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4f0cbb92",
+   "region_base": "0x4f0c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "zlp\",   \"CreatedByURL\": \"\",   \"DocsURL\": \"\",   \"MarketplaceURL\": \"\",   \"SupportURL\": \"\",   \"CanContainContent\": true,   "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f68954a",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d _ T e x t   { f i r s t N a m "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f68964a",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d   t   ··    L u a _ S e r v e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f68974a",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d _ T e x t   L u a _ A c u t i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f6897ca",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d _ T e x t   ·e··    D        H"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f68d64a",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d _ T e x t   L u a _ A c u t i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x4f68d6ca",
+   "region_base": "0x4f680000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e l l N o t A v a i l a b l e F o r S a l e A t A u c t i o n I t e m N o t A l l o w e d _ T e x t                  ·0·"
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x4fab0460",
+   "region_base": "0x4fab0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e p l a y . R e p l a c e C o m p S p e c i a l I t e m I d s \" , N e w N a m e = \" / S c r i p t / S O L . R e p l a c "
+  },
+  {
+   "pattern": "ItemId",
+   "encoding": "utf16",
+   "address": "0x4fab04c0",
+   "region_base": "0x4fab0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t / S O L . R e p l a c e C o m p S p e c i a l I t e m I d s \" )   S p e c i   ( O l d N a m e = \" / S c r i p t / D F "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x4fd2fecd",
+   "region_base": "0x4fd20000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "   ··O     #   ;   ····        z\\·^N       NightMarketList:Update(dt), Server.StoreServer:SendShopGetLuckyNestConfigReq("
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4fe4c46a",
+   "region_base": "0x4fe40000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "_ H i g h l i g h t 0 1 \" >  ·(u b/g·· c< / > (W·N fL··v·S ··N<h·fNO  W B P _ A c t i v i t y M a p I n f o r m a t i o "
+  },
+  {
+   "pattern": "交易行",
+   "encoding": "utf16",
+   "address": "0x4fe4c56a",
+   "region_base": "0x4fe40000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "_ H i g h l i g h t 0 1 \" >  ·(u b/g·· c< / > (W·N fL··v·S ··N<h·fNO  W B P _ C o n t e n t B u l l e t _ W B P _ I t e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5004adfa",
+   "region_base": "0x50040000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "x p   L u a _ I t e m D e t a i l _ s o u r c e A u c t i o n D e s c _ T e x t   z   L u a _ I t e m D e t a i l _ i t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5004ae9a",
+   "region_base": "0x50040000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s e   L u a _ I t e m D e t a i l _ s o u r c e A u c t i o n D e s c _ T e x t   z   L u a _ I t e m D e t a i l _ s o "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5004aeea",
+   "region_base": "0x50040000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  z   L u a _ I t e m D e t a i l _ s o u r c e A u c t i o n D e s c   . 0 0 G H z   ·· P        }·-U)       WBP_ItemDe"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5004e31a",
+   "region_base": "0x50040000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "z     L u a _ I t e m D e t a i l _ s o u r c e A u c t i o n _ T e x t   3 G H z     L u a _ I t e m D e t a i l _ s o "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5004e45a",
+   "region_base": "0x50040000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      L u a _ I t e m D e t a i l _ s o u r c e A u c t i o n _ T e x t   x t   s e   L u a _ I t e m D e t a i l _ n o "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51091a7c",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    @ z·        z\\·^O       DFM.Business.Module.MarketModule.UI.MysticalSkin.MysticalPendantRarityScreening n 3567) · z·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51091aec",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "67) · z·        z\\·^N       DFM.Business.Module.MarketModule.UI.MysticalSkin.MysticalSkinSimilarSkinSearch on 3627)   ·C"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510930b8",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "D   o g ····    D       ·}z·        z\\·^I       MarketLogic.MarketExternalLockedProcess blocked: verify request in fligh"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510930c4",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    D       ·}z·        z\\·^I       MarketLogic.MarketExternalLockedProcess blocked: verify request in flight c   l u a "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093128",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "in flight c   l u a     @i··        z\\·^J       MarketLogic.MarketExternalLockedProcess callback dropped: not in front e"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093134",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  l u a     @i··        z\\·^J       MarketLogic.MarketExternalLockedProcess callback dropped: not in front end  . l u a "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093c37",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^U       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_FilterPop.WBP_Market_FilterPop_C   ·) ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093c46",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_FilterPop.WBP_Market_FilterPop_C   ·) ·        z\\·^Q       /Game/"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093c5b",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/UMG/System/Market/Pop/WBP_Market_FilterPop.WBP_Market_FilterPop_C   ·) ·        z\\·^Q       /Game/BluePrints/UI/UMG/Sys"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093ca7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^Q       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_Recommend.WBP_Market_Recommend_C r     ·k ·       Qz\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093cb2",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_Recommend.WBP_Market_Recommend_C r     ·k ·       Qz\\·^S       /G"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093cc7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s/UI/UMG/System/Market/WBP_Market_Recommend.WBP_Market_Recommend_C r     ·k ·       Qz\\·^S       /Game/BluePrints/UI/UMG"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093d17",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    Qz\\·^S       /Game/BluePrints/UI/UMG/System/Market/WBP_MarketSkinBuyMain.WBP_MarketSkinBuyMain_C     L u a _ M a r k"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093d22",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_MarketSkinBuyMain.WBP_MarketSkinBuyMain_C     L u a _ M a r k e t _ M y "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51093d38",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/UI/UMG/System/Market/WBP_MarketSkinBuyMain.WBP_MarketSkinBuyMain_C     L u a _ M a r k e t _ M y s t i c a l S k i n R "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51094ee8",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    #         · n 3216)  ;··        z\\·^J       MarketLogic.SearchSimilarMysticalSkin mysticalSkinItem is not mysticalSk"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51094fdc",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "47) · z·        z\\·^K       DFM.Business.Module.MarketModule.UI.MandelBrick.MandelBrickTradeDetailPanel ition 3281)   z·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109504c",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "81)   z·        z\\·^N       DFM.Business.Module.MarketModule.UI.MysticalSkin.MysticalSkinHomepageScreening on 3320) ·V··"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510950bc",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "20) ·V··        z\\·^H       DFM.Business.Module.MarketModule.UI.MysticalSkin.MarketRecommendThemeBig position 3359) · z·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510950d9",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "FM.Business.Module.MarketModule.UI.MysticalSkin.MarketRecommendThemeBig position 3359) · z·        z\\·^J       DFM.Busin"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109512c",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "59) · z·        z\\·^J       DFM.Business.Module.MarketModule.UI.MysticalSkin.MarketRecommendThemeSmall sition 3422)   z·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51095149",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "FM.Business.Module.MarketModule.UI.MysticalSkin.MarketRecommendThemeSmall sition 3422)   z·        z\\·^N       DFM.Busin"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109519c",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "22)   z·        z\\·^N       DFM.Business.Module.MarketModule.UI.MysticalSkin.MysticalSkinPurchaseScreening on 3430) @ z·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109520c",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "30) @ z·        z\\·^H       DFM.Business.Module.MarketModule.UI.MysticalSkin.MysticalSkinConfirmSell position 3495) L u "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510973c7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^S       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_SkinSell.WBP_Market_SkinSell_C     @S ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510973d6",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_SkinSell.WBP_Market_SkinSell_C     @S ·        z\\·^S       /Game/"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x510973ea",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I/UMG/System/Market/Pop/WBP_Market_SkinSell.WBP_Market_SkinSell_C     @S ·        z\\·^S       /Game/BluePrints/UI/UMG/Sy"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51097437",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^S       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_BuyingTips.WBP_Market_BuyingTips_C     L u a _ M a r k"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51097442",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_BuyingTips.WBP_Market_BuyingTips_C     L u a _ M a r k e t _ M a "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x51097458",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/UI/UMG/System/Market/WBP_Market_BuyingTips.WBP_Market_BuyingTips_C     L u a _ M a r k e t _ M a n d e r B r i c k P r "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a297",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^Q       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_SkinBuy.WBP_Market_SkinBuy_C 76)   L u a _ M a r k"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a2a6",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_SkinBuy.WBP_Market_SkinBuy_C 76)   L u a _ M a r k e t _ Z o o m "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a2b9",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "UI/UMG/System/Market/Pop/WBP_Market_SkinBuy.WBP_Market_SkinBuy_C 76)   L u a _ M a r k e t _ Z o o m R a t e D r o D o w"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a4c7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^U       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C ) L u a _ M a r k"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a4d2",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C ) L u a _ M a r k e t _ Z o "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109a4e9",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C ) L u a _ M a r k e t _ Z o o m R a t e D r o D o w"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109c818",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    h   ····        h   ·;··       Qz\\·^T       MarketLogic.DoPreorderBuyProcess buyPrice or buyNum is nil saleInfo.aver"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cad7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^W       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C ·· ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cae2",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C ·· ·        z\\·^U       /G"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cafa",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C ·· ·        z\\·^U       /Game/BluePrints/UI/UMG/Sy"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cb47",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^U       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C   0· ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cb52",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C   0· ·        z\\·^T       /G"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cb69",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "UI/UMG/System/Market/WBP_Market_MandelBrick.WBP_Market_MandelBrick_C   0· ·        z\\·^T       /Game/BluePrints/UI/UMG/S"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cbb7",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^T       /Game/BluePrints/UI/UMG/System/Market/Subclass/WBP_Market_Banner.WBP_Market_Banner_C     · ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cbcb",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "me/BluePrints/UI/UMG/System/Market/Subclass/WBP_Market_Banner.WBP_Market_Banner_C     · ·        z\\·^U       /Game/BlueP"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cbdd",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "MG/System/Market/Subclass/WBP_Market_Banner.WBP_Market_Banner_C     · ·        z\\·^U       /Game/BluePrints/UI/UMG/Syste"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cc27",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^U       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelPop.WBP_Market_MandelPop_C   ·· ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cc36",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelPop.WBP_Market_MandelPop_C   ·· ·        z\\·^W       /Game/"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cc4b",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/UMG/System/Market/Pop/WBP_Market_MandelPop.WBP_Market_MandelPop_C   ·· ·        z\\·^W       /Game/BluePrints/UI/UMG/Sys"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cc97",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^W       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelSell.WBP_Market_MandelSell_C ·· ·        z\\·"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cca6",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelSell.WBP_Market_MandelSell_C ·· ·        z\\·^U       /Game/"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109ccbc",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "UMG/System/Market/Pop/WBP_Market_MandelSell.WBP_Market_MandelSell_C ·· ·        z\\·^U       /Game/BluePrints/UI/UMG/Syst"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cd07",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^U       /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelBuy.WBP_Market_MandelBuy_C ) L u a _ L o b b"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cd16",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  /Game/BluePrints/UI/UMG/System/Market/Pop/WBP_Market_MandelBuy.WBP_Market_MandelBuy_C ) L u a _ L o b b y B H D M o d "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109cd2b",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/UMG/System/Market/Pop/WBP_Market_MandelBuy.WBP_Market_MandelBuy_C ) L u a _ L o b b y B H D M o d u l e _ x t u D o w n"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109d717",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "     z\\·^W       /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C L u a _ M a r k"
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109d722",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      /Game/BluePrints/UI/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C L u a _ M a r k e t _ M y "
+  },
+  {
+   "pattern": "Market",
+   "encoding": "utf8",
+   "address": "0x5109d73a",
+   "region_base": "0x51090000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "I/UMG/System/Market/WBP_Market_MysticalSkin.WBP_Market_MysticalSkin_C L u a _ M a r k e t _ M y s t i c a l P e n d a n "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x52125c34",
+   "region_base": "0x52120000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/ C o m m o n / B a s e / D a t a T a b l e s / A u c t i o n R e l a t e d S e a r c h   a V V V V V W Z Z [ [ [ [ [ [ "
+  },
+  {
+   "pattern": "SellPrice",
+   "encoding": "utf8",
+   "address": "0x5463acc8",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "ule.CommonWidgetModule.UI.ItemView.Components.IVSellPriceComponent  t   ··p·        · · Q       DFM.Business.Module.Comm"
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54632b68",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "_ M a s k . u a s s e t   s e t         L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54632ba0",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d _ T e x t   u e x p    N·g b·R ·< I t e m H i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638eb8",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "D D E E E F F F F @ @ ? ? I s e t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638ece",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "? ? I s e t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638f28",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "u g h t B y O t h e r s _ T e x t   p   L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638f3e",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s _ T e x t   p   L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638f98",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "u g h t B y O t h e r s _ T e x t   p   L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54638fd0",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d _ T e x t   u e x p   L u a _ A u c t i o n _ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639008",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n F a i l e d _ T e x t   u e x p   L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639040",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d _ T e x t   u e x p   L u a _ S e r v e r T i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639158",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "v a l i d M o v e _ T e x t             L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639190",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d _ T e x t             L u a _ R e w a r d O p "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639318",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "n d B o x T i m e o u t _ T e x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5463932e",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t _ T e x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s   T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x546393f8",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "n d B o x T i m e o u t _ T e x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5463940e",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t _ T e x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x546394d8",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "A l l o w e d _ T e x t   e   x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x546394ee",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t   e   x t       L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639548",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "u g h t B y O t h e r s _ T e x t       L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x54639580",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d _ T e x t             L u a _ A c u t i o n _ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5463fb38",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "          ·?                    ··@··   L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x5463fb4e",
+   "region_base": "0x54630000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "          ··@··   L u a _ A u c t i o n _ B u y A u c t i o n F a i l d A l r e a d y B o u g h t B y O t h e r s _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x54755462",
+   "region_base": "0x54750000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      CommonWidgetConfig.Events.evtItemClickedByAuction t     ` a b b b b b c c c c c c d d d d d d e e g g g g h h h i "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf8",
+   "address": "0x559c0a3d",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "··P:       Lua_Acution_SellNotAvailableForSaleAtAuctionItemNotAllowed    t   e t   ( ·V                    ·$·3     Q   "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c2c28",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "o s i t S u c c e s s _ T e x t         L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c2c42",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e x t         L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T e x t     x p   L u a _ A "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c3048",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t e m N o t A l l o w e d _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c305e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e d _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h _ T e x t     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c30a8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i l e d N o t E n o u g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c30be",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h _ T e x t     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c31d8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t e m _ T e x t         L u a _ A c u t i o n _ A u c t i o n D a t a R e q u e s t I s E m p t y _ T e x t   u l k     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c4fc8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    l l  O·U    *   0       l k         L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c4fe2",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "  l k         L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T e x t   l k     L u a _ A "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5028",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "M a i l F a i l e d _ T e x t   l k     L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5042",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "x t   l k     L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T e x t   t   t    ··U      "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5458",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e d _ T e x t           L u a _ A c u t i o n _ A u c t i o n B u y e r L e v e l I n s u f f i c i e n t _ T e x t     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c54b8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "c i e n t _ T e x t     L u a _ A c u t i o n _ A u c t i o n B u y e r L e v e l I n s u f f i c i e n t _ T e x t     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5578",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "/   0       T e x t     L u a _ A c u t i o n _ A u c t i o n B u y e r L e v e l I n s u f f i c i e n t   a s s e t   "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5f28",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    t E  _·U    +   0         s s e t   L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d N o t E n o u g h _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5f3e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "        s s e t   L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d N o t E n o u g h _ T e x t   u e x p   L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5f88",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "N o t E n o u g h _ T e x t   u e x p   L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d N o t E n o u g h _ T e "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c5f9e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "e x t   u e x p   L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d N o t E n o u g h _ T e x t   x p        ··U  "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c6048",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    w e ·a·U    -   0       x t   k     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c605e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      x t   k     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h   a s s e t    ··U  "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c6108",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    e d  a·U    /   0       T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c611e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h _ T e x t     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c6168",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i l e d N o t E n o u g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c617e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h _ T e x t     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c61c8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i l e d N o t E n o u g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d L o w e s t P r i c e _ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c61de",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "g h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d L o w e s t P r i c e _ T e x t   k     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c6228",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "L o w e s t P r i c e _ T e x t   k     L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d L o w e s t P r i c e _ "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c623e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "_ T e x t   k     L u a _ A u c t i o n _ B u y A u c t i o n F a i l e d L o w e s t P r i c e _ T e x t   e t    ··U  "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7498",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "+   0                   L u a _ A c u t i o n _ A u c t i o n D a t a R e q u e s t I s E m p t y _ T e x t             "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c75a8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    r v ·\"·Y    &   (       l e d       L u a _ A u c t i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c75e0",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "i o n _ C u r r e n c y N o t E n o u g h B u y A u c t i o n F a i l e d        ··U             ··U        i p         "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7728",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    e c  w·U    ,   0       t           L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c773e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      t           L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l _ T e x t            ··U  "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c78a8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    r v P$·Y    (   (       e t   /     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c78be",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "      e t   /     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s S e c t i o n a l _ T e x t   x p     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7908",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s S e c t i o n a l _ T e x t   x p     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s F a i l e d _ T e x t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c791e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "T e x t   x p     L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s F a i l e d _ T e x t     s e t       L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7968",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s F a i l e d _ T e x t     s e t       L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s F a i l e d _ T e x t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c797e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t     s e t       L u a _ A u c t i o n _ B u y A u c t i o n S u c c e s s F a i l e d _ T e x t   . u e x p     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c79c8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "s F a i l e d _ T e x t   . u e x p     L u a _ A u c t i o n _ A u c t i o n T r a d i n g i s B o o m i n g _ T e x t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c79d8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "T e x t   . u e x p     L u a _ A u c t i o n _ A u c t i o n T r a d i n g i s B o o m i n g _ T e x t     u e x p     "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7ae8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "    r v @ ·Y    '   (       u l k   p   L u a _ A u c t i o n _ A u c t i o n T r a d i n g i s B o o m i n g _ T e x t "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7af8",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "'   (       u l k   p   L u a _ A u c t i o n _ A u c t i o n T r a d i n g i s B o o m i n g _ T e x t   e x p         "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7c68",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t w o r k M i s m a t c h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c7c7e",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "c h _ T e x t     L u a _ A u c t i o n _ B u y A u c t i o n P a r t F a i l e d N o t E n o u g h _ T e x t     L u a "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c8928",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "N o t U n l o c k _ T e x t   s e t     L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c8942",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t   s e t     L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T e x t           L u a _ A "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c8988",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "M a i l F a i l e d _ T e x t           L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c89a2",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "x t           L u a _ A u c t i o n _ F e t c h A u c t i o n S a l e M a i l F a i l e d _ T e x t   e t     L u a _ A "
+  },
+  {
+   "pattern": "Auction",
+   "encoding": "utf16",
+   "address": "0x559c8b08",
+   "region_base": "0x559c0000",
+   "region_type": "private",
+   "protect": "0x4",
+   "context": "t F a i l e d _ T e x t     e t         L u a _ A u c t i o n _ P u l l O f f G o o d S u c c e s s _ M a i l _ T e x t "
+  }
+ ],
+ "count": 400
+}
