@@ -29,7 +29,8 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 | 4 | 业务层收敛（L3） | ✅ 离线完成并验收（真实提交 BLOCKED） | buy/sell/craft/exchange 各只保留 1 份实现 | services 四业务单入口、SubmitGate、前后验证、dry-run；证据 `docs/tasks/PHASE_4_PROGRESS.md`、`tests/test_services_*.py` |
 | 5 | 监督层（L5） | 🟢 5A-5E 离线完成（真实执行 BLOCKED） | 任务队列/检查点/看门狗/资产对账 | kill 后恢复且不重复提交、失败自停、对账 0 差异 |
 | 6 | 真实运行能力验证（Runtime Validation） | 🟢 6A/6B/6D/6E/6F/6G PASS；6H PASS_WITH_WARNINGS；6I 制药台/防具台 REAL_GAME_PASS | 真实 Windows 启动/感知/受控导航/设施只读验证/页面识别收敛 | 技术中心、制药台、防具台真实验证；网络 26/51；6I 测试 44/44；全量 tests 37/37；0 资产/0 对局 |
-| 6（原经济层） | 经济层（L4）纯化 + 调度 | ✅ 离线完成并验收（真实行情/真实执行未验证） | planner 去 I/O、行情唯一入口、独立 scheduler、fixed-quote 确定性 | `economy.market.fetch_market` 统一入口；`generate_plan(market_loader=...)`/`window_client=...` 可注入；`dfauto.scheduler` + `TaskBatch`；`test_economy_scheduler` 21/21；`test_gui_debug_entry` 13/13 |
+| 6（原经济层） | 经济层（L4）纯化 + 调度 | ✅ 离线完成并验收（真实行情/真实执行未验证） | planner 去 I/O、行情唯一入口、独立 scheduler、fixed-quote 确定性 | `economy.market.fetch_market` 统一入口；`generate_plan(market_loader=...)`/`window_client=...` 可注入；`dfauto.scheduler` + `TaskBatch`；`test_economy_scheduler` 23/23；`test_gui_debug_entry` 13/13 |
+| 7 | 整机集成与真实闭环验证 | 🟢 真实 dry-run 闭环 PASS；真实资产提交 BLOCKED | Planner→Scheduler→Supervisor→TaskQueue→ServiceAdapter→Service→Controller→Perception→State→Checkpoint | 真实 960×540 15/15、1920×1080 16/16；真实 craft dry-run 任务 blocked 于材料不足、0 提交；1920 只读 7/7；EXE v0.1.5 自检 0；全量 49/49 |
 
 ---
 

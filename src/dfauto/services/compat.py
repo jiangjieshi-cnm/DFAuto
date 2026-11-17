@@ -186,8 +186,17 @@ class GameFlowsCraftBackend:
     def read_state(self) -> dict:
         f = self.flows
         kind, _ = f.action_kind()
+        # 生产页未选配方时主按钮 OCR 可能为 unknown；此时页面仍是生产页，
+        # 应按 idle 继续「选配方」，不能直接判 UNKNOWN 卡死（真实链路实测）。
+        if kind == "unknown":
+            try:
+                if f.s.classify() == "production":
+                    kind = "idle"
+            except Exception:  # noqa: BLE001
+                pass
         mapping = {"abort": "crafting", "claim": "claimable",
-                   "replenish": "idle", "craft": "idle", "fixed": "idle"}
+                   "replenish": "idle", "craft": "idle", "fixed": "idle",
+                   "idle": "idle"}
         return {"state": mapping.get(kind, "unknown"), "kind": kind,
                 "timer": f._read_timer()}
 
