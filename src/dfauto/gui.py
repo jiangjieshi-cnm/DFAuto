@@ -759,8 +759,10 @@ class DFAutoApp(tk.Tk):
         self.btn_probe.grid(row=0, column=1, sticky="e", padx=(0, 6))
         self.btn_record = self._header_button(header, "录制界面样本(120s)", self.on_record_screens)
         self.btn_record.grid(row=0, column=2, sticky="e", padx=(0, 6))
+        self.btn_debug = self._header_button(header, "打开调试窗口", self.on_open_debug_console)
+        self.btn_debug.grid(row=0, column=3, sticky="e", padx=(0, 6))
         self.btn_clear_log = self._header_button(header, "清空", self.on_clear_log)
-        self.btn_clear_log.grid(row=0, column=3, sticky="e")
+        self.btn_clear_log.grid(row=0, column=4, sticky="e")
 
         holder = tk.Frame(parent, bg=COLORS["panel"])
         holder.grid(row=1, column=0, sticky="nsew", padx=(8, 6), pady=(0, 10))
@@ -1202,6 +1204,26 @@ class DFAutoApp(tk.Tk):
         threading.Thread(target=work, name="dfauto-warmup", daemon=True).start()
 
     # ================================================================ 调试探针
+    def on_open_debug_console(self) -> None:
+        """启动只读 Debug Console（独立进程；不点击、不按键、不写生产 ROI）。"""
+        if getattr(sys, "frozen", False):
+            self._log("EXE 模式请使用安装目录下的“启动DebugConsole.bat”打开只读调试窗口。", "warn")
+            return
+        try:
+            env = dict(os.environ)
+            src = str(config_mod.ROOT / "src")
+            env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
+            env["PYTHONUTF8"] = "1"
+            env["PYTHONIOENCODING"] = "utf-8"
+            subprocess.Popen(
+                [sys.executable, "-m", "dfauto.debug_console"],
+                cwd=str(config_mod.ROOT), env=env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            self._log("已启动只读调试窗口（独立进程，仅截图/OCR/ROI 预览，不操作游戏）。", "ok")
+        except Exception as exc:  # noqa: BLE001
+            self._log(f"打开调试窗口失败：{type(exc).__name__}: {exc}", "error")
+
     def on_probe_screen(self) -> None:
         """「识别当前界面」：截图 + OCR + 分类，把结果写进日志（后台线程，不点击）。"""
         if self._busy.get("probe"):

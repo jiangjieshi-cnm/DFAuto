@@ -23,6 +23,7 @@
 cd /d D:\DELL\Documents\DFAuto
 启动DebugConsole.bat
 :: 等价：.venv\Scripts\python.exe -m dfauto.debug_console
+:: 主 GUI 日志栏也可点「打开调试窗口」（源码模式）
 ```
 
 - 实时截图、OCR 框/坐标、ROI 可视化、State/evidence、UNKNOWN、日志；

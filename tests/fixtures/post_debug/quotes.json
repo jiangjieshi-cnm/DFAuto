@@ -1,0 +1,9 @@
+{
+  "meta": {"purpose": "phase 6 deterministic quote->plan fixture; synthetic, never real coverage"},
+  "items": {
+    "测试产物": {"name": "测试产物", "price": 1200, "source": "fixture", "ts": 1700000000,
+                 "change_1d": 1.0, "change_7d": 2.0, "change_30d": 3.0},
+    "测试材料": {"name": "测试材料", "price": 100, "source": "fixture", "ts": 1700000000,
+                 "change_1d": -1.0, "change_7d": -2.0, "change_30d": -3.0}
+  }
+}

@@ -117,8 +117,9 @@ def test_registry() -> None:
 def test_no_production_wiring() -> None:
     # 旧文件不得引用 supervisor/legacy_guard（5E 未接线）
     # 5E 授权后：GUI/统一守卫/Builder 是仅有的三处可引用 5E 符号的旧文件；
+    # 阶段 6 scheduler.py 是新的 Plan→Task→Runtime 编排边界，显式加入白名单；
     # 其余旧业务文件仍不得直接依赖 Supervisor（防止绕过 Services）。
-    allowed = {"gui.py", "gui_supervisor.py", "submit_guard.py"}
+    allowed = {"gui.py", "gui_supervisor.py", "submit_guard.py", "scheduler.py"}
     bad = []
     for p in (ROOT / "src").rglob("*.py"):
         if "supervisor" in p.parts or p.name in allowed:

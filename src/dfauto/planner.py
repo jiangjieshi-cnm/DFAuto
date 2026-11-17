@@ -34,14 +34,12 @@ import math
 import sys
 import time
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 from . import config as dfconfig
 from .market import PriceStore, Trend
 from .market.sources import (
     MarketUnavailable,
-    fetch_all_detailed,
-    fetch_core,
     load_quotes_json,
     lookup_item_ex,
     make_index,
@@ -649,8 +647,13 @@ def build_plan(
     cfg: dict | None = None,
     recipes: list[dict[str, Any]] | None = None,
     exchanges: dict[str, dict[str, Any]] | None = None,
+    window_client: Any | None = None,
 ) -> Plan:
-    """根据行情快照生成生产计划（纯计算，不联网）。"""
+    """根据行情快照生成生产计划（纯计算，不联网）。
+
+    ``window_client`` 可注入 zxfps 客户端，供每日窗口分析使用；不传且配置了
+    ``daily_window_targets`` 时才默认取客户端（否则完全不触网）。
+    """
     cfg = _load_cfg(cfg)
     pcfg = _cfg_planner(cfg)
     mcfg = _cfg_market(cfg)
@@ -713,7 +716,7 @@ def build_plan(
         warnings.append("没有任何候选配方通过过滤（利润>0/有售价/耗时>0/等级满足）")
         plan = Plan(generated_at=time.time(), quotes=quotes, options=[], slots={},
                     buy_list=[], report_md="", warnings=warnings)
-        _attach_daily_windows(plan, recipes, quotes, pcfg, mcfg)
+        _attach_daily_windows(plan, recipes, quotes, pcfg, mcfg, client=window_client)
         plan.report_md = render_report(plan, details, info=None, recipe_meta=recipe_meta,
                                        exchange_source=exchange_source, skip_reasons=skip_reasons,
                                        pcfg=pcfg, mcfg=mcfg)
@@ -748,7 +751,7 @@ def build_plan(
 
     plan = Plan(generated_at=time.time(), quotes=quotes, options=options,
                 slots=slots, buy_list=buy_list, report_md="", warnings=warnings)
-    _attach_daily_windows(plan, recipes, quotes, pcfg, mcfg)
+    _attach_daily_windows(plan, recipes, quotes, pcfg, mcfg, client=window_client)
     _apply_window_slots(plan, details, options, facility_slots, pcfg)
     plan.report_md = render_report(plan, details, info=None, recipe_meta=recipe_meta,
                                    exchange_source=exchange_source,
@@ -855,8 +858,11 @@ def _implied_material_total(client, recipe: dict, quotes: dict[str, ItemQuote], 
 
 
 def _attach_daily_windows(plan: Plan, recipes: list[dict], quotes: dict[str, ItemQuote],
-                          pcfg: dict, mcfg: dict) -> None:
-    """为 pcfg.daily_window_targets 里的产物做"每日最佳买卖窗口"分析（联网）。"""
+                          pcfg: dict, mcfg: dict, client: Any | None = None) -> None:
+    """为 pcfg.daily_window_targets 里的产物做"每日最佳买卖窗口"分析（默认联网）。
+
+    ``client`` 可注入，避免测试/离线运行触网；未配置 targets 时直接返回。
+    """
     targets = [str(t) for t in (pcfg.get("daily_window_targets") or []) if str(t).strip()]
     if not targets:
         return
@@ -875,7 +881,7 @@ def _attach_daily_windows(plan: Plan, recipes: list[dict], quotes: dict[str, Ite
             continue
         recipe = sorted(cands, key=lambda r: float(r.get("craft_seconds") or 0), reverse=True)[0]
         try:
-            client = zx.get_client()
+            client = client or zx.get_client()
             mats: list[dict] = []
             tradable_sum = 0.0
             untrad_qty = 0
@@ -1284,8 +1290,14 @@ def generate_plan(
     fast: bool = False,
     recipes: list[dict[str, Any]] | None = None,
     exchanges: dict[str, dict[str, Any]] | None = None,
+    market_loader: Callable | None = None,
+    window_client: Any | None = None,
 ) -> Plan:
-    """拉行情（可选）→ 存库 → 生成计划；``save=True`` 时写盘。"""
+    """拉行情（可选）→ 存库 → 生成计划；``save=True`` 时写盘。
+
+    ``market_loader`` 可注入 ``economy.market.fetch_market`` 兼容的加载器，
+    用于固定 quotes fixture/离线验收；不传时走统一 economy 入口（默认仍联网）。
+    """
     cfg = _load_cfg(cfg)
     own_store = False
     if store is None:
@@ -1298,19 +1310,19 @@ def generate_plan(
                 raise RuntimeError(f"价格库初始化失败且未提供行情: {exc!r}") from exc
     info: dict[str, Any] | None = None
     if quotes is None:
-        if fast:
-            q = fetch_core(cfg)
-            info = {"source": "moligod+kkrb(fast)", "filled": {}, "errors": {},
-                    "count": len(q), "sources": {}}
-            quotes = q
-        else:
-            quotes, info = fetch_all_detailed(cfg, force=force)
+        from .economy.market import fetch_market
+
+        loader = market_loader or fetch_market
+        snap = loader(cfg, fast=fast, force=force)
+        quotes = snap.quotes
+        info = snap.info
     if store is not None:
         try:
             store.record(quotes)
         except Exception:  # noqa: BLE001
             pass
-    plan = build_plan(quotes, store=store, cfg=cfg, recipes=recipes, exchanges=exchanges)
+    plan = build_plan(quotes, store=store, cfg=cfg, recipes=recipes, exchanges=exchanges,
+                      window_client=window_client)
     if own_store and store is not None:
         store.close()
     plan.info = info  # type: ignore[attr-defined]  # 供 CLI/报告外部使用
