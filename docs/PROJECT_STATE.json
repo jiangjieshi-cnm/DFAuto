@@ -1,11 +1,11 @@
 {
   "project": "DFAuto",
   "project_path": "D:\\DELL\\Documents\\DFAuto",
-  "updated_at": "2026-11-16 02:40:00",
-  "current_phase": "阶段 6I-Overnight（6H PASS_WITH_WARNINGS；6I 真实制药台/防具台 PASS；测试复跑 BLOCKED）",
-  "current_phase_status": "6I 真实只读验证：制药台、防具台均 REAL_GAME_PASS（标题 ROI 确认、3 帧稳定、单次 ESC 返回 specops、0 资产/0 对局/0 home/0 重试）。网络更新为 26 节点/51 边：facility_pharma/facility_armor 标题签名 fixture，E020/E023/E024/E027 fixture/retry=0。6I 测试 44/44；6H 44/44；network 19/19；nav replay 19/19；全量 tests 37/37 脚本 PASS。",
+  "updated_at": "2026-11-17 14:48:00",
+  "current_phase": "阶段 7 整机集成与真实闭环验证（真实 dry-run 全链 PASS；真实资产提交 BLOCKED）",
+  "current_phase_status": "2026-11-17 13:45：真实游戏客户端上 Planner→Scheduler→Supervisor→TaskQueue→ServiceAdapter→Service→Controller→Perception→State→Checkpoint 全链 dry-run 打通（960×540 15/15、1920×1080 16/16）；真实只读 23/23 与 7/7；唯一 craft 任务 blocked 于材料不足、submitted=false；WAL/snapshot/recovery 正确落盘；EXE v0.1.5 自检 0 失败；全量 49/49 脚本 / 1182 断言。真实购买/出售/制造提交/兑换提交计数 0。经济层纯化 + 调度同日离线完成。",
   "current_task": null,
-  "next_action": "停止，不自动开始 6J；等待人工审核 6I。制药台/防具台后续可做只读信息增强，但不得制造/领取/购买/出售/兑换/升级。",
+  "next_action": "停止，等待人工审核阶段 7；不得自行放开真实资产授权。建议下一步（需用户逐项确认）：统一发布 gate 与历史验收基线重定、定义真实试点 gate 与授权模板、补交易行结果验证原语/余额精度/ROI 校准/真实帧采样。",
   "phases": {
     "0": {
       "name": "冻结 + 基线",
@@ -49,16 +49,28 @@
       "name": "真实运行能力验证（Runtime Validation）",
       "status": "runtime_validation_6i_real_pharma_armor_pass_tests_blocked",
       "evidence": "docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md、OVERNIGHT_EVIDENCE.json、overnight_pharma_result.json、overnight_armor_result.json、data/ui_network.json"
+    },
+    "6_economy": {
+      "name": "经济层（L4）纯化 + 调度",
+      "status": "completed_offline_verified_real_market_and_execution_not_verified",
+      "evidence": "docs/audit/DFAuto_PHASE6_ECONOMY_SCHEDULER.md、docs/audit/DFAuto_POST_DEBUG_IMPLEMENTATION_REPORT.md"
+    },
+    "7": {
+      "name": "整机集成与真实闭环验证",
+      "status": "real_dry_run_full_chain_pass_real_asset_submits_blocked",
+      "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md、docs/testing/full_chain/20261117_131927/result.json、docs/testing/full_chain/20261117_132155/result.json、docs/testing/logs/offline_suite_summary.json"
     }
   },
   "last_verified": {
-    "at": "2026-11-16 02:40:00",
-    "command": "管理员 PowerShell: python tools/overnight_facility_probe.py --facility pharma/armor --execute",
-    "result": "6I 制药台/防具台 REAL_GAME_PASS；标题 ROI + 3 帧稳定；0 资产/0 对局/0 home/0 重试；网络已更新；6I 测试复跑 BLOCKED（shell EACCES）",
-    "evidence": "docs/audit/overnight_20261116/overnight_pharma_result.json、overnight_armor_result.json"
+    "at": "2026-11-17 13:45:00",
+    "command": "docs/testing/full_chain_real.py（960×540 / 1920x1080）、real_game_readonly.py、real_1920_probe.py、run_offline_suite.py、DFAuto.exe --version/--selftest",
+    "result": "真实 dry-run 全链 15/15 与 16/16；真实只读 23/23 与 7/7；全量 49/49 脚本 / 1182 断言；EXE v0.1.5 自检 0 失败；真实资产提交 0（craft 任务 blocked 于材料不足、submitted=false）。Buy/Sell/Exchange 真实端到端、真实 kill 恢复、真实资产对账、长跑稳定性均 NOT_RUN",
+    "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md、docs/testing/full_chain/20261117_131927/result.json、docs/testing/full_chain/20261117_132155/result.json、docs/testing/logs/offline_suite_summary.json"
   },
   "tests": {
-    "total_assertions": 910,
+    "total_assertions": 1182,
+    "full_suite": "49/49 scripts PASS（2026-11-17，docs/testing/logs/offline_suite_summary.json）",
+    "real_dry_run_full_chain": "960x540 15/15；1920x1080 16/16；submitted=false；0 真实提交",
     "regression_legacy": 70,
     "m1_bus_fake": 49,
     "stage1": 86,
@@ -455,19 +467,29 @@
     "phase5e_plan": "docs/tasks/PHASE_5E_INTEGRATION_PLAN.md"
   },
   "safety": {
-    "game_launched": false,
+    "game_launched": true,
     "game_operations_executed": false,
     "real_agent_commands_sent": false,
-    "real_clicks_executed": false,
-    "config_yaml_modified": false,
+    "real_clicks_executed": true,
+    "config_yaml_modified": true,
+    "dry_run_and_safety_flags_modified": false,
     "ui_network_v2_modified": false,
-    "git_initialized": false,
+    "ui_network_v3_modified": true,
+    "git_initialized": true,
     "real_submits_executed": false,
     "perf_bench_executed": false,
     "stage3_network_modified": false,
-    "supervisor_implemented": false,
-    "planning_only": true,
-    "supervisor_real_mode_wired": false
+    "supervisor_implemented": true,
+    "planning_only": false,
+    "supervisor_real_mode_wired": false,
+    "real_game_navigation_clicks": true,
+    "asset_operations_executed": false,
+    "real_kill_recovery_tested": false,
+    "real_asset_reconciliation_tested": false,
+    "current_authorization": "real_asset_operations_prohibited",
+    "dry_run": "enforced_by_code_not_config",
+    "authorization_note": "真实资产操作需用户逐项显式授权并修改 supervisor/runtime.py 等安全硬锁；修改 config.yaml 的 dry_run/safety.allow_* 无效",
+    "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md §3/§10"
   },
   "services": {
     "package": "src/dfauto/services/",

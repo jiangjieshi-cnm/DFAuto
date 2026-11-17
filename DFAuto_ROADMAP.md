@@ -1,12 +1,15 @@
 # DFAuto_ROADMAP.md — DFAuto 项目总路线图
 
-- 版本：v1.4（2026-11-15，阶段 3 完成后更新实际进度）
+- 版本：v1.5（2026-11-17，阶段 7 整机集成后同步；含状态文档纠偏）
 - 正式依据：`docs/audit/架构审计_DFAuto_2026-11-15.md` §9「渐进式改造顺序与验收标准」（阶段 0—6）
+- 当前事实源：`docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md`（2026-11-17 13:45，阶段 7）、`docs/audit/DFAuto_POST_DEBUG_IMPLEMENTATION_REPORT.md` 与 `src/dfauto/` 实际代码
 - 配套文档：`DSH_WORK_RULES.md`（长期开发规则）、`docs/audit/DFAuto_阶段0_工程冻结报告.md`、`docs/audit/DFAuto_阶段0_阶段1准入建议.md`
 - 状态图例：✅ 已完成 ｜ 🔄 进行中 ｜ ⬜ 未开始 ｜ ⚠️ 未知/待确认
 
 > 本文件只记录**路线与真实进度**。任何阶段/子任务未实际完成时，一律标 ⬜ 或 🔄，不得写成已完成；
 > 性能/测试结论必须给出证据路径。阶段 1.5、3.5 仅为**建议拆分的可选子阶段**，不是审计 §9 的正式阶段。
+> 若本文件与 `docs/audit/` 最新报告或实际代码冲突，**以报告 + 代码为准**，并及时同步本文件；
+> 不得保留与事实相矛盾的历史段落（2026-11-17 状态文档纠偏时已清理 README / 使用文档中的此类段落）。
 
 ---
 
@@ -197,6 +200,17 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 - **证据**：`docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md`、`OVERNIGHT_EVIDENCE.json`、`overnight_pharma_result.json`、`overnight_armor_result.json`、`data/ui_network.json`。
 - **本轮停止**：不自动开始 6J；制药台/防具台业务信息读取仍 UNKNOWN；不进入对局/资产操作。
 
+### 阶段 7：整机集成与真实闭环验证（2026-11-17）— 🟢 真实 dry-run 闭环 PASS；真实资产提交 BLOCKED
+
+- **目标**：把 Planner→Scheduler→Supervisor→TaskQueue→ServiceAdapter→Service→Controller→Perception→State→Checkpoint 在真实游戏客户端上串成一条链，验证「看得懂、编排得到、提交前能停」。
+- **修改范围**：`services/compat.py`（生产页未选配方时 `read_state` 按 `idle` 继续选配方，修复真实链路卡在 `unknown_hold`）、版本 0.1.4→0.1.5、EXE 重建；新增真实探针与全链脚本 `docs/testing/full_chain_real.py`、`real_1920_probe.py`。
+- **明确禁止事项**：真实购买/出售/上架/制造提交/兑换提交；进入对局；修改游戏资产；把 dry-run 结果冒充真实成交。
+- **实际完成内容**：真实 960×540 **15/15**、1920×1080 **16/16** 全链 dry-run；真实只读 **23/23** 与 **7/7**；唯一 craft 任务 `blocked`（材料不足）、`submitted=false`；WAL/snapshot/recovery 事件正确落盘；EXE v0.1.5 `--version`/`--selftest` exit 0；全量 **49/49 脚本 / 1182 断言**。
+- **测试证据**：`docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md` §2/§3/§8；`docs/testing/full_chain/20261117_131927/result.json`（960）、`20261117_132155/result.json`（1920）；`docs/testing/logs/offline_suite_summary.json`。
+- **未解决问题**：真实资产提交 **BLOCKED**；Buy/Sell/Exchange 真实端到端 **NOT_RUN**（其 dry-run 会打开确认弹窗再取消，风险高于 Craft，本轮未执行）；真实进程 kill/重启恢复、真实资产对账 **NOT_RUN**；Debug Console 任务进度页 **PARTIAL**；上架成功识别原语、产品图标名称识别、余额精度、9 个 ROI 校准、每边 ≥3 真实帧（4/51）未完成；正式发布 gate 与 Git 远端未建立。
+- **回滚方式**：Git 标签 `full-integration-20261117`；`_backups/full_integration_20261117_133837/`（17 文件 + SHA256 全匹配）。
+- **验收条件**：全链能在两种分辨率下跑到提交前且检查点正确落盘；`submitted=false` 且真实资产提交计数 0；全量离线回归全通过；EXE 自检通过。**不把「跑到提交前」写成「完成一笔制造」**。
+
 ---
 
 ## 4. 执行原则（与 DSH_WORK_RULES.md 一致）
@@ -241,6 +255,9 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 | 2026-11-16 | 6G 技术中心首次只读导航：2 点击/2 ESC；标题 ROI=技术中心；3 帧稳定；最终 lobby；0 资产/0 对局/0 home/0 重试 | `docs/audit/stage6_logs/6g_tech_readonly_result.json`、`6g_tech_02_detail_after_20261116_010306.png` |
 | 2026-11-16 | 6H 页面识别收敛：facility_tech 新增、facility_bullets 收窄、统一识别结果、设施信息 UNKNOWN 规则、真实截图 44/44、全量 tests 36/36；0 真实游戏输入 | `docs/audit/stage6_logs/6h_implementation_report.md`、`6h_offline_evidence.json`、`6h_all_tests_summary.json` |
 | 2026-11-16 | 6I 通宵设施真实验证：制药台/防具台 REAL_GAME_PASS；网络 26/51；6I 44/44；全量 tests 37/37；0 资产/0 对局 | `docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md`、`overnight_pharma_result.json`、`overnight_armor_result.json` |
+| 2026-11-17 | 经济层（L4）纯化 + 调度离线验收：`economy.market` 统一行情入口、planner 依赖注入、独立 `scheduler.TaskBatch`、fixed-quote 确定性；真实行情/真实执行未验证 | `docs/audit/DFAuto_PHASE6_ECONOMY_SCHEDULER.md`、`docs/audit/DFAuto_POST_DEBUG_IMPLEMENTATION_REPORT.md` |
+| 2026-11-17 | 阶段 7 整机集成：真实 dry-run 全链 960 15/15、1920 16/16；真实只读 23/23 与 7/7；EXE v0.1.5；全量 49/49 脚本 / 1182 断言；真实提交 0 | `docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md`、`docs/testing/full_chain/`、`_backups/full_integration_20261117_133837/` |
+| 2026-11-17 | 状态文档纠偏（仅文档）：补齐本文件 §3 阶段 7 详情与头部版本；修正 README 阶段 5 矛盾段落与验证表、PROJECT_STATE.json 停在 6I 的状态/safety、两份使用文档「关闭干跑」过时指引、风险表头部与 R-08；不改代码/配置/闸门/历史 audit 报告 | `_backups/doc_sync_20261117_144017/`（改前副本 + SHA256SUMS.txt） |
 
 ---
 
@@ -249,3 +266,4 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 - 每完成一个阶段/子任务，更新 §2 总览状态、§3 对应阶段"实际进度"、§6 变更记录；同步更新配套实施报告。
 - 阶段 1.5、3.5 只有在用户明确同意拆分后才从"建议"转为正式子阶段；否则保持可选标注。
 - 新增验收口径必须先写入对应阶段详情并提供可复现命令；不得事后放宽验收标准。
+- 状态文档（README、`PROJECT_STATE.json`、使用文档、风险表）必须与 `docs/audit/` 最新报告同步；发现与事实矛盾的历史段落应删除或明确标注为历史状态，不得保留成当前状态。`docs/audit/` 下的历史报告是证据，**不得回改**以迎合新结论。

@@ -1,9 +1,12 @@
 # RISK_REGISTER.md — DFAuto 风险登记表
 
-- 最后更新：2026-11-15（阶段 1 收尾）
+- 最后更新：2026-11-17（阶段 7 整机集成后同步；含状态文档纠偏）
 - 状态：🟢 已缓解 ｜ 🟡 监控中 ｜ 🔴 未缓解/需授权 ｜ ⚪ 已关闭
-- 说明：本表只记录风险本身；阶段进度见 `docs/tasks/PHASE_1_PROGRESS.md`，
-  设计取舍见 `docs/decisions/`。
+- 说明：本表只记录风险本身；阶段进度见 `DFAuto_ROADMAP.md` §2 / §3 与 `docs/tasks/PHASE_N_PROGRESS.md`，
+  设计取舍见 `docs/decisions/`，当前验证状态见 `docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md`
+  与 `docs/PROJECT_STATE.json`。
+- 阅读提示：表中「应对措施」列含各历史阶段**当时**的陈述（例如「阶段 1 全程未启动游戏」），
+  **不代表项目至今的状态**；当前状态以 R-108~R-113、最新集成报告与实际代码为准。
 
 ## 1. 高风险（涉及真实资产/不可逆操作）
 
@@ -21,7 +24,7 @@
 | R-05 | 旧 GUI / flows / session 被意外改动 | 🟡 中 | legacy 栈 | 阶段 1 未修改这些模块；SHA256 前后清单显示仅 6 个计划内文件变化；导入 smoke 通过 | 🟢 已缓解 |
 | R-06 | Controller 抽象引入额外延迟 | 🟡 中 | 截图/点击链路 | 命令序列与旧 fastio 一致（不新增总线往返）；离线代理点击开销 ~2.3µs、截图 −13.6%；真实延迟未测（B3） | 🟢 离线已缓解 / ⚪ 实机待验 |
 | R-07 | 测试被删除/弱化导致"假通过" | 🟡 中 | 验收可信度 | `tools/stage1_accept.py` 对 13 个脚本设置断言数下限（205），低于下限即 FAIL；ADR-0004 记录 M1 断言替换原因 | 🟢 已缓解 |
-| R-08 | 文档重复/失真导致后续 Agent 误判 | 🟡 中 | 协作体系 | 每份文件唯一职责（见 `docs/AGENT_OPERATING_PROTOCOL.md` §6 表）；状态只维护在 PROJECT_STATE/进度表 | 🟢 已缓解 |
+| R-08 | 文档重复/失真导致后续 Agent 误判（2026-11-17 复查确认曾复发：README 阶段 5 同节自相矛盾、`PROJECT_STATE.json` 的 safety 全 false 且停在 6I、ROADMAP 头部仍 v1.4/11-15、两份使用文档仍教「关闭干跑」） | 🟡 中 | 协作体系 / 授权边界 | 2026-11-17 已完成状态文档纠偏：以 `docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md` + 实际代码为事实源，修正 README / ROADMAP / PROJECT_STATE / 两份使用文档 / 本表头部；改前副本与 SHA256 见 `_backups/doc_sync_20261117_144017/`；历史 audit 报告不回改；ROADMAP §7 新增同步规则 | 🟡 监控中（已纠偏，待下次接手复核） |
 | R-09 | 重建环境/备份缺失导致无法回滚 | 🟡 中 | 工程恢复 | 阶段 0 全量快照 + 阶段 1 前后备份 + SHA256 清单 + 单文件恢复演练记录 | 🟢 已缓解 |
 
 ## 3. 低风险 / 已知限制
