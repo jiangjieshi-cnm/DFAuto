@@ -65,11 +65,14 @@ docs/testing/debug_console_real_smoke.py
 - 隔离复跑 `tests/test_e2e_mock.py`：**15/15 PASS，168.1s**；日志 `docs/testing/logs/test_e2e_mock_isolated_after_debug.log`；
 - 有效结果：**47/47，1146 断言**（45 个原有 1110 + Debug Console 36）；
 - Debug Console 专项：模型 17/17、GUI 19/19。
+- 阶段 6 后（2026-11-17 12:45）全量更新：**49 脚本 / 49 PASS / 1182 断言**，
+  见 `docs/audit/DFAuto_POST_DEBUG_IMPLEMENTATION_REPORT.md` §9。
 
 ## 4. 已知限制
 
 1. **D5 未做**：真实单步动作/UI Network 边预览未接入；v1 严格只读。
-2. 主 GUI 尚未加“打开调试窗口”入口，当前用 `python -m dfauto.debug_console` 独立启动。
+2. 主 GUI 已加“打开调试窗口”入口（阶段 6，源码模式）；EXE 模式提示使用
+   `启动DebugConsole.bat`；仍有独立启动方式 `python -m dfauto.debug_console`。
 3. 模板扫描按单个语义扫描，不做全语义并行。
 4. 产品图标名称仍 `UNKNOWN/NOT_IMPLEMENTED`，不猜测。
 5. 真实 1920×1080、真实 Agent 动作命令等边界沿用测试收尾报告中的 BLOCKED 项。
