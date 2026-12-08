@@ -47,17 +47,38 @@ def main() -> int:
     check("ROI full 可用", p.roi("full") == (0.0, 0.0, 1.0, 1.0))
     check("ROI production.list 与 anchors.py 一致",
           p.roi("production.list") == (0.03, 0.13, 0.32, 0.96), str(p.roi("production.list")))
-    check("未校准 ROI 默认拒绝", _raises(lambda: p.roi("market.list"), P.PerceptionError))
-    check("未校准 ROI 可显式放行",
-          p.roi("market.list", allow_uncalibrated=True) == (0.04, 0.20, 0.46, 0.94))
+    check("ROI 校准报告可用",
+          isinstance(rep.get("calibrated"), list) and isinstance(rep.get("uncalibrated"), list),
+          str(rep)[:120])
+    # 2026-11-18：交易行已全部实机标定（calibrated=42 / uncalibrated=0），
+    # 「未校准拒绝」改为注入临时项验证策略本身，不再依赖某段真实数据没标定。
+    check("market.list 已校准可读",
+          p.roi("market.list") == (0.04, 0.20, 0.46, 0.94), str(p.roi("market.list")))
+    p.rois.data["__probe_uncal__"] = {"roi": [0.1, 0.1, 0.2, 0.2], "calibrated": False}
+    try:
+        check("未校准 ROI 默认拒绝",
+              _raises(lambda: p.roi("__probe_uncal__"), P.PerceptionError))
+        check("未校准 ROI 可显式放行",
+              p.roi("__probe_uncal__", allow_uncalibrated=True) == (0.1, 0.1, 0.2, 0.2))
+    finally:
+        p.rois.data.pop("__probe_uncal__", None)
     check("未知 ROI 报错", _raises(lambda: p.roi("no.such.roi"), P.PerceptionError))
     check("非法 ROI 元组报错", _raises(lambda: p.roi((0.5, 0.5, 0.2, 0.8)), P.PerceptionError))
 
     # ---------------- 锚点校准策略
     check("已校准锚点可读", p.anchor("specops_home", "tech") == (0.1435, 0.3956))
-    check("未校准锚点默认拒绝", _raises(lambda: p.anchor("market", "search"), P.PerceptionError))
-    check("未校准锚点可显式放行",
-          p.anchor("market", "search", allow_uncalibrated=True) == (0.15, 0.1))
+    # 锚点数据每次从 anchors() 取，用 monkeypatch 注入一条未校准的验证拒绝逻辑
+    _orig_anchors = p.rois.anchors
+    p.rois.anchors = lambda scene=None: {  # type: ignore[assignment]
+        "market": {"points": {"search": {"x": 0.125, "y": 0.163, "calibrated": False}}}
+    }
+    try:
+        check("未校准锚点默认拒绝",
+              _raises(lambda: p.anchor("market", "search"), P.PerceptionError))
+        check("未校准锚点可显式放行",
+              p.anchor("market", "search", allow_uncalibrated=True) == (0.125, 0.163))
+    finally:
+        p.rois.anchors = _orig_anchors  # type: ignore[assignment]
 
     # ---------------- 模板注册表
     names = p.templates.names()

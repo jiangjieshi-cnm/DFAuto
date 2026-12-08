@@ -103,15 +103,20 @@ class CraftService:
         outcome, decision = self.ctx.gate.perform(
             self.business, self.action, payload,
             submit=lambda: self._call("submit_craft"),
-            verify=lambda: self._call("verify_started", pre_timer),
+            # item 一并传下去：提交后核验失败时 backend 要用「总览槽位在做这件东西」
+            # 兜底复核（8h 长工时转场慢，生产页 OCR 会假失败）。
+            verify=lambda: self._call("verify_started", pre_timer, item),
             confirm=confirm,
         )
         submit_info = outcome.to_dict()
         steps.append({"step": "submit_gate", "decision": decision.status.value,
                       "submit": submit_info})
-        if not outcome.submitted:
+        if not outcome.submitted and not bool(getattr(self.ctx.gate, "assist", False)):
             self._close()
             steps.append({"step": "close_cleanup"})
+        elif bool(getattr(self.ctx.gate, "assist", False)):
+            steps.append({"step": "assist_hold",
+                          "note": "配方已选好，设施页保留，等待人工点击制造"})
         return self._assemble(outcome, decision, steps, start,
                               extra={"facility": facility, "item": item})
 
@@ -129,13 +134,20 @@ class CraftService:
         submit_info = outcome.to_dict()
         steps.append({"step": "claim_gate", "decision": decision.status.value,
                       "submit": submit_info})
-        if not outcome.submitted:
+        if not outcome.submitted and not bool(getattr(self.ctx.gate, "assist", False)):
             self._close()
         status = outcome.status
         if status is ServiceStatus.DRY_RUN:
             return make_result(self.business, "craft_claim", ServiceStatus.DRY_RUN,
                                "dry_run：已到领取提交点，未点击领取",
                                data={"steps": steps, "would_submit": True},
+                               evidence={"gate": submit_info}, submit=submit_info,
+                               duration_ms=ms_since(start))
+        if status is ServiceStatus.ASSIST:
+            return make_result(self.business, "craft_claim", ServiceStatus.ASSIST,
+                               "assist：已到领取提交点，设施页保留，等待人工点击收货",
+                               data={"steps": steps, "would_submit": True,
+                                     "assist": True},
                                evidence={"gate": submit_info}, submit=submit_info,
                                duration_ms=ms_since(start))
         return self._assemble(outcome, decision, steps, start,
@@ -152,6 +164,11 @@ class CraftService:
         if outcome.status is ServiceStatus.DRY_RUN:
             return make_result(self.business, action, ServiceStatus.DRY_RUN,
                                outcome.reason, data=data,
+                               evidence={"gate": submit_info},
+                               submit=submit_info, duration_ms=ms_since(start))
+        if outcome.status is ServiceStatus.ASSIST:
+            return make_result(self.business, action, ServiceStatus.ASSIST,
+                               outcome.reason, data={**data, "assist": True},
                                evidence={"gate": submit_info},
                                submit=submit_info, duration_ms=ms_since(start))
         if outcome.status is ServiceStatus.OK:

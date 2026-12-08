@@ -1,0 +1,33 @@
+{
+  "seq": {
+    "claim:workbench": 1,
+    "claim:pharmacy": 2,
+    "sell:.300 BLK TTV": 3,
+    "sell:精英防弹背心（全新）": 4,
+    "craft:精英防弹背心（全新）": 5,
+    "check:": 6,
+    "claim:armory": 7,
+    "craft:.300 BLK TTV": 8,
+    "craft:战地医疗箱": 9,
+    "craft:M2肌肉注射剂": 10,
+    "sell:战地医疗箱": 11,
+    "sell:精密护甲维修包": 12,
+    "sell:重型突击背心（全新）": 13,
+    "exchange:钛合金": 14,
+    "sell:4.6x30mm AP SX": 15,
+    "sell:精密头盔维修包": 16,
+    "craft:4.6x30mm AP SX": 17,
+    "exchange:高级燃料": 18,
+    "exchange:钛合金+高级燃料": 19,
+    "sell:5.45x39mmBS": 20,
+    "sell:5.45x39mmSPALL": 21,
+    "sell:5.45x39mmPS": 22,
+    "sell:5.45x39mmT": 23,
+    "sell:5.45x39mmPRS": 24,
+    "craft:DICH-9重型头盔（全新）": 25,
+    "exchange:机械工蜂模型+高级燃料": 26,
+    "exchange:机械工蜂模型": 27,
+    "exchange:高级燃料+钛合金": 28
+  },
+  "next": 29
+}

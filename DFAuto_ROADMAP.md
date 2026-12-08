@@ -211,6 +211,15 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 - **回滚方式**：Git 标签 `full-integration-20261117`；`_backups/full_integration_20261117_133837/`（17 文件 + SHA256 全匹配）。
 - **验收条件**：全链能在两种分辨率下跑到提交前且检查点正确落盘；`submitted=false` 且真实资产提交计数 0；全量离线回归全通过；EXE 自检通过。**不把「跑到提交前」写成「完成一笔制造」**。
 
+#### 7.1 半自动（ASSIST）模式（2026-11-18）
+
+- **动机**：GUI 的 dry-run 连 `click_norm` 都被 `session.dry_run` 拦住，等于"看得见、碰不到"；用户需要的是"程序把前期做完，最后一下自己点"，而不是全自动真实提交。
+- **设计**：`IO 放开、提交锁死`。`gui_supervisor` 在 assist 下以 `GameSession(dry_run=False)` 构造（准备动作真实执行），但 `ServiceAdapter`/`SubmitGate` 仍 `dry_run=True`，新增 `ServiceStatus.ASSIST` 分支：完整编排 → 到提交点 → **不调用 submit、不清理现场** → 返回 `ASSIST`。`executor.allow_real` 与 `SubmitAuthority.real_enabled` 保持 False。
+- **修改范围**：`services/base.py`（ASSIST 状态、`gate.assist`、`ServiceContext.build(assist=)`）、`services/{buy,sell,craft,exchange}.py`（assist 下跳过 cancel/close 清理）、`supervisor/adapter.py`、`supervisor/executor.py`（`assist → DONE`）、`supervisor/runtime.py`（`start(offset=)` 分段续跑）、`gui_supervisor.py`、`gui.py`（半自动按钮 + 单步推进 + 计划指纹游标）、`config.py`（`automation.assist`、`safety.allow_department_exchange`、`safety.allow_craft`）。
+- **顺带修复**：`SubmitGate._ALLOW_KEYS` 缺 `craft` 导致制造永远无法授权；`allow_department_exchange` 在默认配置中缺失。两者均为闸门取值恒 False 的死结，默认值仍为 `false`（不放开真实提交）。
+- **测试**：新增 `tests/test_services_assist.py`（39 断言）：assist 绝不 submit、不清理现场、默认 dry-run 行为不变、`assist` 在 `dry_run=False` 时失效、executor 状态映射、runtime offset 续跑。
+- **边界**：ASSIST 不等于实跑。真实提交仍需 5E 的 ENFORCE 链路（未开放）。
+
 ---
 
 ## 4. 执行原则（与 DSH_WORK_RULES.md 一致）
@@ -258,6 +267,10 @@ DFAuto 是面向《三角洲行动》国服特勤处的自动化智能决策与�
 | 2026-11-17 | 经济层（L4）纯化 + 调度离线验收：`economy.market` 统一行情入口、planner 依赖注入、独立 `scheduler.TaskBatch`、fixed-quote 确定性；真实行情/真实执行未验证 | `docs/audit/DFAuto_PHASE6_ECONOMY_SCHEDULER.md`、`docs/audit/DFAuto_POST_DEBUG_IMPLEMENTATION_REPORT.md` |
 | 2026-11-17 | 阶段 7 整机集成：真实 dry-run 全链 960 15/15、1920 16/16；真实只读 23/23 与 7/7；EXE v0.1.5；全量 49/49 脚本 / 1182 断言；真实提交 0 | `docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md`、`docs/testing/full_chain/`、`_backups/full_integration_20261117_133837/` |
 | 2026-11-17 | 状态文档纠偏（仅文档）：补齐本文件 §3 阶段 7 详情与头部版本；修正 README 阶段 5 矛盾段落与验证表、PROJECT_STATE.json 停在 6I 的状态/safety、两份使用文档「关闭干跑」过时指引、风险表头部与 R-08；不改代码/配置/闸门/历史 audit 报告 | `_backups/doc_sync_20261117_144017/`（改前副本 + SHA256SUMS.txt） |
+| 2026-11-18 | 新增 ASSIST 半自动：IO 放开、提交锁死（ASSIST 状态 + 保留现场 + 单步推进 + offset 续跑）；顺带修 `craft` 授权键与 `allow_department_exchange` 缺失；全量 50/50 / 1219 断言 | `tests/test_services_assist.py`、`docs/audit/assist_mode_20261118/WORK_LOG.md` |
+| 2026-11-18 | **实战调试：解除离线/否定真实提交硬锁**，改为唯一入口 `config.live_enabled(cfg)`（`safety.live_trading` + `automation.dry_run=false`）；GUI/Supervisor/TaskExecutor/SubmitGate 全跟随；真实模式强制 ENFORCE。**交易行购买实机打通并成交 3 笔**（×1 @4200、×1 @4200、×2 @8400），逐笔经交易记录增量核验 ok | `src/dfauto/config.py`、`src/dfauto/flows.py`、`src/dfauto/services/{buy,compat}.py`、`tools/live_runner.py`、`logs/market_buy_records_ok_原木木板.txt` |
+| 2026-11-18 | 实机缺陷修复 4 项：① 搜索框残留字符 → 「×」清空 + ASCII 激活 + Unicode 直输；② 数量盲点「+」被点到 23 → 读回校验 `_market_set_qty`；③ 账号「跳过购买确认」无弹窗 → 金额核对提前到点击前，点购买条才是提交；④ 交易记录数量是同物品累计值（23→24→25）→ 改为提交前后增量核验；另修金额 OCR 多尺度投票（`8,400` 在 scale=2.0 被读成 `8,480`） | `src/dfauto/flows.py`、`src/dfauto/anchors.py`（`buy_bar` ROI）、`tests/test_services_buy_sell.py`（81 断言）、`tests/test_services_compat.py`（40 断言） |
+| 2026-11-18 | **购买改为 T0/T1 记录比对 + 全屏 1920×1080 重标**：提交前拍交易记录基线（累计数量 + 整页指纹），提交一次后立刻回记录页比对增量；记录行解析改为结构化定位（以「买入」为锚取上邻名称/下邻数量），**移除硬编码像素偏移**（960 与 1080 行距差一倍，全屏必然 miss）；`_parse_money` 支持带前缀的千分位点（`平均单价：4.200`→4200，此前读成 4）；商品格同档取最左（避免点到详情面板里的同名标题）；锚点按全屏重标（出售 tab 0.131→0.169，旧值会点空）。全屏实机再成交 5 单/6 件（累计 10 单/12 件、50,400 币），记录 23→35 吻合；e2e mock 恢复 15/15，全量 50/50 | `src/dfauto/flows.py`、`src/dfauto/anchors.py`、`docs/使用说明.md` §2.5、`tests/test_e2e_mock.py` |
 
 ---
 

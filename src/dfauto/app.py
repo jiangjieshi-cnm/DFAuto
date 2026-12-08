@@ -55,6 +55,38 @@ def _harden_stdio() -> None:
             pass
 
 
+def _disable_quick_edit() -> None:
+    """关掉本控制台的「快速编辑模式」，避免鼠标一划就冻住整个程序.
+
+    2026-11-28 两次实机事故：鼠标在控制台文本区单击 → conhost 进入选择状态
+    （窗口标题前出现「选择」）→ 所有往 stdout 的写入被内核同步挂起、**没有超时**
+    → ``resident.log()`` 的 ``print`` 卡住 → 执行线程冻死，日志文件也不再增长。
+    关掉这个标志后单击不再进入选择状态，滚轮/复制仍可用（改右键菜单复制）。
+    """
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        kernel32 = ctypes.windll.kernel32
+        STD_INPUT_HANDLE = -10
+        ENABLE_QUICK_EDIT_MODE = 0x0040
+        ENABLE_EXTENDED_FLAGS = 0x0080
+
+        handle = kernel32.GetStdHandle(STD_INPUT_HANDLE)
+        if handle in (None, 0, -1):
+            return
+        mode = wintypes.DWORD()
+        if not kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            return                      # 没有控制台（pythonw / 重定向）时直接跳过
+        new_mode = (mode.value & ~ENABLE_QUICK_EDIT_MODE) | ENABLE_EXTENDED_FLAGS
+        if new_mode != mode.value:
+            kernel32.SetConsoleMode(handle, new_mode)
+    except Exception:  # noqa: BLE001 - 拿不到控制台就算了，不能影响启动
+        pass
+
+
 def _module_version(module_name: str) -> str:
     try:
         mod = __import__(module_name)
@@ -384,8 +416,38 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _install_crash_hooks(log_file) -> None:
+    """崩溃取证：原生崩溃写 faulthandler.log，线程未捕获异常写运行日志.
+
+    2026-11-30 02:31 的教训：GUI 进程在「点材料图标」后静默消失，`status.json`
+    心跳停在那一刻，`dfauto_runtime.log` 里没有任何 traceback —— 这种（ctypes/
+    numpy 访问违例一类的）原生崩溃 Python 层拦不到。开启 faulthandler 后，
+    下次同类崩溃会把当时的 C 栈写进 `logs/faulthandler.log`，能直接看出死在哪个
+    调用上。不改变任何业务行为。
+    """
+    try:
+        import faulthandler
+        path = os.path.join(os.path.dirname(str(log_file)), "faulthandler.log")
+        fh = open(path, "a", encoding="utf-8", buffering=1)  # noqa: SIM115 - 进程生命周期内常开
+        faulthandler.enable(fh, all_threads=True)
+    except Exception:  # noqa: BLE001 - 取证失败不影响启动
+        pass
+    try:
+        import threading
+
+        def _hook(args) -> None:  # noqa: ANN001 - threading.ExceptHookArgs
+            logging.getLogger("dfauto.app").error(
+                "线程未捕获异常（%s）: %r",
+                getattr(args.thread, "name", "?"), args.exc_value,
+                exc_info=(args.exc_type, args.exc_value, args.exc_traceback))
+        threading.excepthook = _hook
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main(argv: list[str] | None = None) -> int:
     _harden_stdio()
+    _disable_quick_edit()
     args = build_parser().parse_args(argv)
     try:
         config_mod.ensure_dirs()
@@ -407,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
             args.config or config_mod.CONFIG_FILE,
             bool(cfg.get("automation", {}).get("dry_run", True)))
         print(f"[i] 运行日志: {log_file}", flush=True)
+        _install_crash_hooks(log_file)
     except Exception as exc:  # noqa: BLE001
         print(f"[!] 日志初始化失败（继续运行）：{type(exc).__name__}: {exc}",
               file=sys.stderr)

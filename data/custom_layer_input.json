@@ -1,0 +1,59 @@
+{
+  "targets": [
+    {
+      "facility": "制药台",
+      "output": "战地医疗箱",
+      "qty": 1,
+      "holdings": {
+        "无菌敷料包": 0,
+        "听诊器": 0,
+        "纯净水": 0
+      }
+    },
+    {
+      "facility": "工作台",
+      "output": "4.6x30mm AP SX",
+      "qty": 1,
+      "holdings": {
+        "角磨机": 0,
+        "低级燃料": 0,
+        "高级燃料": 0,
+        "高精数显卡尺": 0
+      }
+    },
+    {
+      "facility": "防具台",
+      "output": "精英防弹背心（全新）",
+      "qty": 1,
+      "holdings": {
+        "钛合金": 0,
+        "原木木板": 0,
+        "高出力粉碎钳": 0
+      }
+    }
+  ],
+  "exchange": {
+    "高级燃料": {
+      "hold": 0,
+      "max_groups": 0,
+      "base_groups": 0,
+      "materials": {
+        "盒装挂耳咖啡": 0,
+        "海盗弯刀": 0
+      },
+      "need": 2
+    },
+    "钛合金": {
+      "hold": 0,
+      "max_groups": 0,
+      "base_groups": 0,
+      "materials": {
+        "可编程处理器": 0,
+        "清新橘味能量凝胶": 0
+      },
+      "need": 2
+    }
+  },
+  "buy_overrides": {},
+  "reserve_mult": 3
+}

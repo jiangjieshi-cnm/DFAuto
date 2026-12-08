@@ -327,6 +327,144 @@ def test_daily_window_slot_priority():
 
 
 # ---------------------------------------------------------------------------
+# 停用设施 / 设施锁 / 材料价格上限（2026-11-20 用户需求）
+# ---------------------------------------------------------------------------
+def _lock_quotes() -> dict[str, ItemQuote]:
+    return {norm_name(q.name): q for q in (
+        _q("产物甲", 100000), _q("产物乙", 120000),
+        _q("材料甲", 9000), _q("材料乙", 5000),
+        _q("技术产物", 200000), _q("技术材料", 40000),
+    )}
+
+
+def _lock_recipes() -> list[dict]:
+    return [
+        {   # 锁定标的：净收入 85,260 − 材料 18,000 = 67,260
+            "facility": "pharmacy", "output": "产物甲", "output_qty": 1,
+            "materials": [{"name": "材料甲", "qty": 2, "unit_price": 0}],
+            "craft_seconds": 28800, "required_level": 1, "confidence": 1.0,
+        },
+        {   # 评分更高（利润 97,312），但被锁定排除
+            "facility": "pharmacy", "output": "产物乙", "output_qty": 1,
+            "materials": [{"name": "材料乙", "qty": 1, "unit_price": 0}],
+            "craft_seconds": 28800, "required_level": 1, "confidence": 1.0,
+        },
+        {   # 技术中心：必须整台不排产，材料也不进采购清单
+            "facility": "tech", "output": "技术产物", "output_qty": 1,
+            "materials": [{"name": "技术材料", "qty": 3, "unit_price": 0}],
+            "craft_seconds": 3600, "required_level": 1, "confidence": 1.0,
+        },
+    ]
+
+
+def _lock_cfg() -> dict:
+    return {
+        "market": {"sell_discount": 0.98, "fee_rate": 0.13},
+        "planner": {
+            "priority_items": [], "min_profit_per_hour": 0, "max_candidates": 60,
+            "facility_slots": {"pharmacy": 1, "tech": 1},
+            "facility_levels": {"pharmacy": 3, "tech": 3},
+            "disabled_facilities": ["tech"],
+            "facility_locks": {"pharmacy": "产物甲"},
+            "min_batch_profit": 1000,
+            "material_price_caps": {"材料甲": 9500},
+            "target_margin": 0.25,
+        },
+    }
+
+
+def test_disabled_facility_lock_and_price_caps():
+    plan = build_plan(_lock_quotes(), store=None, cfg=_lock_cfg(),
+                      recipes=_lock_recipes(), exchanges={})
+    # 1) 停用设施既不排产也不进候选
+    assert "tech" not in plan.slots
+    assert all(o.facility != "tech" for o in plan.options)
+    # 2) 制药台锁定独占：只能出现锁定产物
+    assert [o.output for o in plan.slots["pharmacy"]] == ["产物甲"]
+    # 3) 采购清单只含「实际排产」的材料：技术材料消失、未排产的产物乙材料也消失
+    names = {n.name for n in plan.buy_list}
+    assert names == {"材料甲"}, plan.buy_list
+    # 4) 手工价格上限覆盖按利润率推导值
+    need = plan.buy_list[0]
+    assert need.max_unit_price == 9500
+    assert "手工设定" in need.reason
+    assert any("已停用设施" in w for w in plan.warnings)
+    assert any("设施锁定" in w for w in plan.warnings)
+
+
+def test_lock_respects_min_batch_profit():
+    cfg = _lock_cfg()
+    cfg["planner"]["min_batch_profit"] = 100000          # 高于 67,260
+    plan = build_plan(_lock_quotes(), store=None, cfg=cfg,
+                      recipes=_lock_recipes(), exchanges={})
+    assert "pharmacy" not in plan.slots, "利润低于底线时锁定标的应停工"
+    assert not plan.buy_list
+    assert any("低于底线" in w for w in plan.warnings)
+
+
+def test_over_cap_material_not_purchased():
+    """现价超过手工上限的材料：不生成采购任务（避免下单即被闸门拒、白跑交易行）."""
+    quotes = _lock_quotes()
+    quotes[norm_name("材料甲")] = _q("材料甲", 12000)      # 上限 9,500
+    plan = build_plan(quotes, store=None, cfg=_lock_cfg(),
+                      recipes=_lock_recipes(), exchanges={})
+    assert not plan.buy_list, plan.buy_list
+    assert any("本轮不生成采购任务" in w for w in plan.warnings)
+
+
+def test_converter_skips_disabled_facility():
+    from types import SimpleNamespace
+
+    from dfauto.supervisor.converter import plan_to_tasks
+
+    plan = SimpleNamespace(
+        slots={"tech": [SimpleNamespace(facility="tech", output="技术产物",
+                                       output_qty=1, materials=[])],
+               "pharmacy": []},
+        buy_list=[], sell_list=[])
+    tasks = plan_to_tasks(plan, "run_lock_test", disabled_facilities=["技术中心"])
+    assert tasks == [], "停用设施不应生成任何任务"
+
+
+def test_saved_plan_keeps_craft_materials():
+    """plan.json 的 slots 必须保留 materials/craft_seconds。
+
+    2026-11-20 14:18 实跑：slots 只写 output/facility/score，执行侧从
+    plan.json 重建任务后 materials=[]、craft_seconds=0，制造一律
+    「提交后验证失败」。这条用例锁死该回归。
+    """
+    import json
+    import tempfile
+
+    from dfauto.models import CraftOption, Material, Plan
+    from dfauto.planner import save_plan
+    from dfauto.supervisor.converter import plan_to_tasks
+
+    opt = CraftOption(
+        facility="pharmacy", output="战地医疗箱", output_qty=1,
+        materials=[Material(name="无菌敷料包", qty=2, unit_price=30000),
+                   Material(name="听诊器", qty=1, unit_price=16000)],
+        craft_seconds=28800, sell_price=178000, fee_rate=0.13,
+        profit=60000, profit_per_hour=7500.0, score=0.8, confidence=0.9,
+    )
+    plan = Plan(generated_at=1.0, quotes={}, options=[opt],
+                slots={"pharmacy": [opt]}, buy_list=[], report_md="", warnings=[])
+    with tempfile.TemporaryDirectory() as td:
+        pj = Path(td) / "plan.json"
+        save_plan(plan, pj, Path(td) / "report.md")
+        data = json.loads(pj.read_text(encoding="utf-8"))
+        slot = data["slots"]["pharmacy"][0]
+        assert slot["craft_seconds"] == 28800, slot
+        assert len(slot["materials"]) == 2, slot
+        tasks = plan_to_tasks(data, "run_reload_test")
+        craft = [t for t in tasks if t.kind.value == "craft"]
+        assert len(craft) == 1, tasks
+        p = craft[0].payload
+        assert p["craft_seconds"] == 28800, p
+        assert len(p["materials"]) == 2, p
+
+
+# ---------------------------------------------------------------------------
 # 自带 runner（无 pytest 时直接用）
 # ---------------------------------------------------------------------------
 def _run_all() -> int:

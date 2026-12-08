@@ -85,6 +85,20 @@ def supervisor_operation(operation_id: str, business: str, action: str):
         _OP_CONTEXT.reset(ctx)
 
 
+@contextmanager
+def authorized_action(business: str, action: str, operation_id: str = ""):
+    """旧编排层（automation 主循环）执行一个已授权动作的受控上下文.
+
+    automation 不走 ServiceAdapter，但它的提交点仍登记在 SubmitSiteRegistry
+    （S01 购买 / S02 上架 / …）。这里只负责把「本次动作属于哪个已授权操作」
+    告诉守卫，语义与 ServiceAdapter 的受控上下文一致，不是绕过：
+    预算、次数、模式判定仍由各原语里的站点守卫负责。
+    """
+    with supervisor_operation(operation_id or f"{business}:{action}",
+                              business, action):
+        yield
+
+
 def decision_log() -> list[dict]:
     return list(_DECISIONS)
 

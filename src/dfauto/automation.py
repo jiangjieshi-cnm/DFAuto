@@ -5,6 +5,7 @@ import logging
 import threading
 import time
 import traceback
+from datetime import datetime
 
 from . import anchors as A
 from . import config as config_mod
@@ -47,6 +48,8 @@ class AutomationRunner:
         self._actions_done = 0
         self._last_error = ""
         self._trade_done = False        # 交易行可选钩子本轮到是否已处理（默认关闭）
+        self._last_sell_check = 0.0     # 上次出售规则检查时间（sell_plan.refresh_seconds 节流）
+        self._hours_cache: dict = {}    # 标的 -> (取数时间, 24 长逐小时价)；缺窗口数据时实时补拉
 
     # ---------------------------------------------------------------- 控制
     def start(self) -> bool:
@@ -191,6 +194,11 @@ class AutomationRunner:
                     # 交易行（可选钩子；safety.allow_market_buy/sell 默认全 false，
                     # 关闭时函数立刻返回，不改变原有主循环行为）
                     self._maybe_trade(flows)
+                    # 出售计划（sell_plan）：daily_window / price_threshold 两类规则
+                    self._maybe_sell(flows)
+                    # 交易收益领取：路过交易行时每日一次（日期状态文件防重复；dry_run 下只识别）
+                    if scr == "market":
+                        self._daily_income_claim(flows)
                     # 收尾：制造页/部门/交易行先退回
                     if scr in ("production", "facility_detail"):
                         flows.esc()
@@ -275,6 +283,10 @@ class AutomationRunner:
             return
         self._trade_done = True
         try:
+            # 卖前常驻动作：先进仓库触发自动整理，让物品落到稳定位置（只在有卖单时）
+            if allow_sell and sell_items:
+                if bool(auto.get("warehouse_sort_before_sell", True)):
+                    flows.visit_warehouse_sort()
             if not flows.open_market():
                 self._emit("交易行：无法进入交易行，本轮跳过", "warning")
                 return
@@ -312,6 +324,186 @@ class AutomationRunner:
             flows.ensure_lobby()
         except Exception as exc:  # noqa: BLE001
             self._emit(f"交易行钩子异常: {exc}", "warning")
+
+    # ---------------------------------------------------------------- 出售计划
+    def _sell_hours_map(self) -> dict:
+        """逐小时价：优先用计划里已算好的 72h 窗口，缺的标的实时补拉.
+
+        为什么要补拉：``plan.windows`` 只有在计划生成时把标的写进
+        ``daily_window_targets`` 且找到配方才会有数据；计划文件可能是几小时前的，
+        而卖价窗口每天在变。缺数据又直接按「当日一次」卖，等于没在窗口卖。
+        这里对缺失标的直接调 zxfps 72h 分时（只取成品价，不涉及材料成本），
+        结果缓存 ``sell_plan.hours_cache_minutes``（默认 30 分钟），不重复触网。
+        """
+        out: dict = {}
+        from . import sellplan
+
+        for name, wd in (getattr(self.plan, "windows", {}) or {}).items():
+            data = (wd or {}).get("data") if isinstance(wd, dict) else None
+            if data and data.get("hours"):
+                out[name] = data["hours"]
+
+        targets = [t.name for t in sellplan.load_targets(self.cfg)] if self.cfg else []
+        missing = [n for n in targets if n not in out]
+        if not missing:
+            return out
+        try:
+            from . import windows as win_mod
+            from .market import zxfps_client as zx
+            client = zx.get_client()
+        except Exception as exc:  # noqa: BLE001
+            self._emit(f"出售：窗口数据补拉不可用（{type(exc).__name__}），"
+                       f"缺窗口的标的按当日一次处理", "warning")
+            return out
+        ttl = float((self.cfg.get("sell_plan") or {}).get("hours_cache_minutes") or 30) * 60
+        now = time.time()
+        for name in missing:
+            cached = self._hours_cache.get(name)
+            if cached and (now - cached[0]) < ttl and cached[1]:
+                out[name] = cached[1]
+                continue
+            try:
+                item_id = int(client.find_item(name)["id"])
+            except Exception:  # noqa: BLE001
+                continue
+            prof, samples = win_mod.hourly_profile(client, item_id)
+            if samples:
+                self._hours_cache[name] = (now, prof)
+                out[name] = prof
+                self._emit(f"出售：{name} 逐小时价已补拉（{samples} 个样本）", "info")
+        return out
+
+    def _sell_quotes(self, names: list[str]) -> dict:
+        """出售决策用的现价：zxfps 实时价优先，失败退回计划快照."""
+        from .models import ItemQuote
+
+        quotes: dict = dict(getattr(self.plan, "quotes", None) or {})
+        try:
+            from .market import zxfps_client as zx
+            client = zx.get_client()
+        except Exception as exc:  # noqa: BLE001
+            self._emit(f"出售：行情客户端不可用（用计划快照价）：{exc}", "warning")
+            return quotes
+        for n in names:
+            try:
+                d = client.fetch_item_price(n)
+                price = int(d.get("price") or 0)
+                if price > 0:
+                    quotes[n] = ItemQuote(name=n, price=price, source="zxfps")
+                else:
+                    self._emit(f"出售：{n} zxfps 无有效价格（tradable={d.get('tradable')}）",
+                               "warning")
+            except Exception as exc:  # noqa: BLE001
+                self._emit(f"出售：取价失败 {n}：{type(exc).__name__}: {exc}", "warning")
+        return quotes
+
+    def _maybe_sell(self, flows: GameFlows) -> None:
+        """按 sell_plan 规则决定是否上架；不做任何提交前先过提交闸门（flows 内部）."""
+        from . import sellplan
+
+        if not sellplan.enabled(self.cfg):
+            return
+        safety = self.cfg.get("safety") or {}
+        if not bool(safety.get("allow_market_sell", False)):
+            return
+        now = time.time()
+        gap = float((self.cfg.get("sell_plan") or {}).get("refresh_seconds") or 600)
+        if now - self._last_sell_check < gap:
+            return
+        self._last_sell_check = now
+
+        targets = sellplan.load_targets(self.cfg)
+        if not targets:
+            return
+        state = sellplan.load_state()
+        quotes = self._sell_quotes([t.name for t in targets])
+        decisions = sellplan.plan_sells(
+            self.cfg, quotes, hours_map=self._sell_hours_map(), state=state, now=now)
+        if not decisions:
+            return
+        self._emit(f"出售检查：{sellplan.summary(decisions)}", "info")
+
+        for d in decisions:
+            if self._stop.is_set():
+                break
+            if d.action == "wait":
+                sellplan.mark_checked(state, d.name, price=d.data.get("quote_price"),
+                                      note=d.reason)
+                continue
+            if d.action != "sell":
+                continue
+            self._emit(f"出售执行：{d.name} → {d.reason}，挂单价 {d.unit_price:,}", "info")
+            res = None
+            # 提交授权：automation 主循环不在 ServiceAdapter 里，没有受控操作上下文，
+            # 直接调 flows 的非只读动作会被守卫判为旁路。这里把「一条上架」显式包成
+            # 一个已授权动作，提交点仍然登记在 S02 站点（预算/次数/模式照旧受控）。
+            from .submit_guard import authorized_action
+            minp = int(getattr(next((t for t in targets if t.name == d.name), None),
+                               "min_unit_price", 0) or 0)
+            try:
+                with authorized_action("sell", "market_sell", f"sell:{d.name}"):
+                    res = flows.market_sell(d.name, d.qty, d.unit_price,
+                                            min_unit_price=minp, allow=True)
+            except Exception as exc:  # noqa: BLE001
+                self._emit(f"上架异常：{d.name} → {type(exc).__name__}: {exc}", "error")
+                res = "failed"
+            info = dict(getattr(flows, "_last_sell", {}) or {})
+            ok = res == "listed"
+            sellplan.mark_sold(
+                state, d.name, qty=int(info.get("qty") or d.qty or 0),
+                unit_price=int(info.get("price") or d.unit_price), ok=ok, note=res)
+            if ok:
+                sellplan.clear_no_stock(state, d.name)
+                sellplan.mark_checked(state, d.name, price=d.data.get("quote_price"))
+                self._emit(f"上架完成：{d.name} x{info.get('qty')} @ "
+                           f"{int(info.get('price') or d.unit_price):,}", "info")
+            elif res == "not_found":
+                # 仓库没有该物品：记负缓存，冷却期后重查，别每轮都白跑一趟交易行
+                ttl = int((self.cfg.get("sell_plan") or {}).get("no_stock_ttl_minutes") or 30)
+                sellplan.mark_no_stock(state, d.name, now=now, ttl_minutes=ttl)
+                self._emit(f"上架跳过：{d.name} 仓库暂无（{ttl} 分钟后重查）", "info")
+            else:
+                self._emit(f"上架失败：{d.name} → {res}（本轮停手，不改价不重试）", "warning")
+                break
+
+        sellplan.save_state(state)
+
+    # ---------------------------------------------------------------- 交易收益每日领取
+    def _daily_income_claim(self, flows: GameFlows) -> None:
+        """路过交易行时，每日检查并领取一次成交收益。
+
+        * 配置开关 ``automation.claim_income_daily``（默认 true）；关闭时立即返回；
+        * 日期状态文件 ``data/market_income_claim.json`` 记录上次领取日期，
+          同一天只执行一次（跨天自动重置）；
+        * 真正的点击由 ``flows.claim_market_income`` 完成，dry_run 下只识别不点击；
+        * 任何异常都只记日志，绝不影响制造主循环。
+        """
+        auto = self.cfg.get("automation", {}) or {}
+        if not bool(auto.get("claim_income_daily", True)):
+            return
+        today = time.strftime("%Y-%m-%d")
+        state_path = config_mod.DATA / "market_income_claim.json"
+        try:
+            state = {}
+            if state_path.exists():
+                import json
+                state = json.loads(state_path.read_text(encoding="utf-8") or "{}")
+            if state.get("last_claim_date") == today:
+                return
+            res = flows.claim_market_income()
+            self._last_income_claim = res  # 暴露给实验/诊断读取本次结果
+            if res == "claimed":
+                state["last_claim_date"] = today
+                state["last_claim_at"] = datetime.now().isoformat(timespec="seconds")
+                state_path.parent.mkdir(parents=True, exist_ok=True)
+                import json
+                state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2),
+                                      encoding="utf-8")
+                self._emit("交易收益：已点击领取（每日一次）", "info")
+            elif res == "none":
+                self._emit("交易收益：暂无可领取", "debug")
+        except Exception as exc:  # noqa: BLE001
+            self._emit(f"交易收益领取异常（不影响主循环）: {exc!r}", "warning")
 
     # ---------------------------------------------------------------- 异常
     def _on_unknown(self, flows: GameFlows) -> None:

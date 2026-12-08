@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import contextlib
 import ctypes
 import ctypes.wintypes as wt
 import math
@@ -49,9 +50,28 @@ MOUSEEVENTF_MIDDLEUP = 0x0040
 MOUSEEVENTF_WHEEL = 0x0800
 MOUSEEVENTF_ABSOLUTE = 0x8000
 KEYEVENTF_SCANCODE = 0x0008
+KEYEVENTF_UNICODE = 0x0004
 KEYEVENTF_KEYUP = 0x0002
+KEYEVENTF_EXTENDEDKEY = 0x0001
 INPUT_MOUSE = 0
 INPUT_KEYBOARD = 1
+
+# 需要 KEYEVENTF_EXTENDEDKEY 的键。
+# 2026-12-02 实机根因：这些小键盘有同名键的「扩展键」如果不带扩展位，
+# 系统会按小键盘那个键来解释扫描码 —— VK_DELETE 的扫描码 0x53 就是小键盘
+# 的「.」，于是程序每次「Ctrl+A 全选 → Delete 清空」都变成「用 . 替换选中
+# 内容」，搜索框里永远多一个前导句点（截图里的「.低级燃料」）。
+_EXTENDED_VKS = frozenset({
+    0x2D,  # Insert
+    0x2E,  # Delete
+    0x21, 0x22, 0x23, 0x24,  # PageUp / PageDown / End / Home
+    0x25, 0x26, 0x27, 0x28,  # ← ↑ → ↓
+    0x2C,  # PrintScreen
+    0x6F,  # 小键盘 /
+    0x90,  # NumLock
+    0xA3, 0xA5,  # Ctrl（右）/ Alt（右）
+    0x5B, 0x5C,  # Win 左右
+})
 
 # ---------------------------------------------------------------- 结构体
 PUL = ctypes.POINTER(ctypes.c_ulong)
@@ -313,8 +333,24 @@ def _key_input(vk: int, up: bool, scancode: bool = True) -> INPUT:
     if scancode:
         scan = user32.MapVirtualKeyW(vk, 0)
         flags = KEYEVENTF_SCANCODE | (KEYEVENTF_KEYUP if up else 0)
+        if int(vk) in _EXTENDED_VKS:
+            flags |= KEYEVENTF_EXTENDEDKEY
         return INPUT(type=INPUT_KEYBOARD, ki=KEYBDINPUT(0, scan, flags, 0, None))
     return INPUT(type=INPUT_KEYBOARD, ki=KEYBDINPUT(vk, 0, KEYEVENTF_KEYUP if up else 0, 0, None))
+
+
+def _key_input_unicode(ch: str, up: bool = False) -> INPUT:
+    flags = KEYEVENTF_UNICODE | (KEYEVENTF_KEYUP if up else 0)
+    return INPUT(type=INPUT_KEYBOARD, ki=KEYBDINPUT(0, ord(ch), flags, 0, None))
+
+
+def type_unicode(text: str, delay: float = 0.015) -> None:
+    """用 KEYEVENTF_UNICODE 逐字符输入（绕过输入法与键盘布局，可打中文）."""
+    for ch in text:
+        _send(_key_input_unicode(ch))
+        time.sleep(delay)
+        _send(_key_input_unicode(ch, up=True))
+        time.sleep(delay)
 
 
 def move_to(x: int, y: int) -> None:
@@ -371,8 +407,10 @@ def scroll(notches: int = -1) -> None:
 
 VK: dict[str, int] = {
     "esc": 0x1B, "enter": 0x0D, "space": 0x20, "tab": 0x09, "backspace": 0x08,
+    "delete": 0x2E,
     "shift": 0x10, "ctrl": 0x11, "alt": 0x12, "f": 0x46, "e": 0x45, "q": 0x51,
     "b": 0x42, "m": 0x4D, "i": 0x49, "c": 0x43, "h": 0x48, "r": 0x52, "t": 0x54,
+    "v": 0x56, "a": 0x41,
     "up": 0x26, "down": 0x28, "left": 0x25, "right": 0x27, "pgup": 0x21, "pgdn": 0x22,
     "1": 0x31, "2": 0x32, "3": 0x33, "4": 0x34, "5": 0x35, "6": 0x36, "7": 0x37,
     "8": 0x38, "9": 0x39, "0": 0x30, "f1": 0x70, "f5": 0x74,
@@ -403,6 +441,92 @@ def cursor_pos() -> tuple[int, int]:
     pt = POINT()
     user32.GetCursorPos(ctypes.byref(pt))
     return pt.x, pt.y
+
+
+def is_foreground(win: "WindowInfo") -> bool:
+    """窗口是否已在前台（避免重复 foreground 抢走输入框焦点）。"""
+    return user32.GetForegroundWindow() == win.hwnd
+
+
+# ----------------------------------------------------------------- 剪贴板
+_CF_UNICODETEXT = 13
+_GMEM_MOVEABLE = 0x0002
+
+
+def set_clipboard_text(text: str) -> bool:
+    """把文本写入 Windows 剪贴板（支持中文，供游戏内搜索框粘贴）。"""
+    kernel32 = ctypes.windll.kernel32
+    user32 = ctypes.windll.user32
+    kernel32.GlobalAlloc.restype = ctypes.c_void_p
+    kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
+    kernel32.GlobalLock.restype = ctypes.c_void_p
+    kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+    user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+    user32.SetClipboardData.restype = ctypes.c_void_p
+    for _ in range(5):
+        if user32.OpenClipboard(None):
+            break
+        time.sleep(0.08)
+    else:
+        return False
+    try:
+        user32.EmptyClipboard()
+        data = text.encode("utf-16-le") + b"\x00\x00"
+        h = kernel32.GlobalAlloc(_GMEM_MOVEABLE, len(data))
+        if not h:
+            return False
+        ptr = kernel32.GlobalLock(h)
+        if not ptr:
+            return False
+        ctypes.memmove(ptr, data, len(data))
+        kernel32.GlobalUnlock(h)
+        if not user32.SetClipboardData(_CF_UNICODETEXT, h):
+            return False
+        return True
+    finally:
+        user32.CloseClipboard()
+
+
+@contextlib.contextmanager
+def ime_off(win: "WindowInfo") -> Iterator[None]:
+    """临时摘掉窗口的输入法上下文（输入期间不做拼音转换），退出时还原.
+
+    为什么需要：中文输入法在中文态时会把按键先收进「拼音草稿」，游戏输入框
+    只认最终字符，草稿被鼠标点击/粘贴打断就会漏字、漏全角标点。搜索框只该
+    接收最终文本，所以输入/粘贴这几百毫秒内把 IME 摘掉；退出立刻还原，
+    不影响用户在其它窗口打字。
+    """
+    hwnd = int(getattr(win, "hwnd", 0) or 0)
+    ctx = None
+    if hwnd:
+        try:
+            imm32 = ctypes.WinDLL("imm32", use_last_error=True)
+            imm32.ImmAssociateContext.restype = ctypes.c_void_p
+            imm32.ImmAssociateContext.argtypes = [wt.HWND, ctypes.c_void_p]
+            ctx = imm32.ImmAssociateContext(hwnd, None)
+        except Exception:  # noqa: BLE001 - 没有 IME 时直接跳过
+            ctx = None
+    try:
+        yield
+    finally:
+        if hwnd and ctx:
+            try:
+                imm32 = ctypes.WinDLL("imm32", use_last_error=True)
+                imm32.ImmAssociateContext.restype = ctypes.c_void_p
+                imm32.ImmAssociateContext.argtypes = [wt.HWND, ctypes.c_void_p]
+                imm32.ImmAssociateContext(hwnd, ctx)
+            except Exception:  # noqa: BLE001
+                pass
+
+
+def paste() -> None:
+    """Ctrl+V（配合 set_clipboard_text 往输入框粘贴文本）。"""
+    key_down("ctrl")
+    time.sleep(0.03)
+    key_tap("v")
+    time.sleep(0.03)
+    key_up("ctrl")
 
 
 if __name__ == "__main__":  # 手工自检

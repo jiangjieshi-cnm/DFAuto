@@ -43,15 +43,19 @@ class _Session:
     def __init__(self):
         self.clicks = []
         self._frame = _Frame()
+        # verify_received 的弹窗兜底判据；默认「有弹窗」，负例里手动置 None
+        self.popup = "购买成功"
 
     def click_norm(self, *args, **kwargs):
-        self.clicks.append(args)
+        # 2026-12-04：带上动作名，否则断言里 c[0] 是坐标数字，
+        # 分不清是 click_text 还是 click_norm 点的。
+        self.clicks.append(("click_norm",) + args)
 
     def read(self, force=True, roi=None, scale=None):
         return [{"text": "确认 总价 200"}]
 
     def wait_for(self, pattern, timeout=0):
-        return pattern if "购买成功" in pattern else None
+        return self.popup
 
     def click_text(self, word, timeout=1.0):
         self.clicks.append(("click_text", word))
@@ -59,8 +63,12 @@ class _Session:
 
 
 class _Ocr:
+    def __init__(self):
+        # 屏幕上"有哪些按钮字"；兑换判定测试会改这个集合
+        self.present = {"确认"}
+
     def one(self, lines, pattern):
-        return pattern == "确认"
+        return pattern in self.present
 
 
 class StubGameFlows:
@@ -84,18 +92,27 @@ class StubGameFlows:
         })
         self.events = []
         self._kind = "craft"
+        # 2026-12-02：verify_bought 现在按 loop.batch_fsm.verify_buy_records 分流。
+        # 本测试要验「提交后走交易记录增量核验」这条老路径，显式把开关打开。
+        self.cfg = {"loop": {"batch_fsm": {"verify_buy_records": True}}}
         self._timer = None
         self._facility_open = True
         self._recipe_ok = True
         self._hit = object()
         self._price = 500
+        self.holds = []
 
     # --- market primitives ---
     def _market_ensure(self, tab):
         return True
 
     def market_find_item(self, name, tab="buy"):
-        return object()
+        # 2026-12-02：market_find_item 改成纯搜索后返回 SearchHit（.text 命中文本），
+        # 假件还返回裸 object() → compat 记日志 hit.text 直接 AttributeError。
+        class _Hit:
+            text = name
+
+        return _Hit()
 
     def _market_unit_price(self):
         return 100
@@ -109,6 +126,31 @@ class StubGameFlows:
 
     def _market_popup_total(self, lines):
         return 200
+
+    def _market_set_qty(self, qty):
+        self.events.append(("set_qty", qty))
+        return qty
+
+    def _market_bar_total(self, roi=None, expected=None):
+        # flows._market_bar_total 增加了 roi/expected（多尺度投票 + 预期值校验），
+        # 桩需同签名，否则 services.buy 传入 expected= 会 TypeError。
+        return 200
+
+    def _market_dialog_open(self):
+        return False
+
+    def _market_commit_buy(self, expected_total=None):
+        self.events.append(("commit_buy", expected_total))
+        return "committed"
+
+    def _market_records_snapshot(self):
+        self.events.append(("records_snapshot",))
+        return {"recs": [{"name": "x", "qty": 1, "price": 100}], "sig": "sig-before"}
+
+    def _market_verify_buy_in_records(self, name, qty=0, unit_price=None, baseline=None):
+        """实机不弹成功提示：成交判据改为「交易记录」增量核验。"""
+        self.events.append(("verify_records", name, qty))
+        return bool(getattr(self, "records_hit", True))
 
     def _market_cancel_confirm(self):
         self.events.append(("cancel",))
@@ -153,6 +195,14 @@ class StubGameFlows:
 
     def find_department_item(self, name, max_scroll=6):
         return self._hit
+
+    # 兑换详情材料栏「持有」那一列的数字（按图标从左到右）
+    def dept_hold_signature(self):
+        return tuple(self.holds)
+
+    def log(self, msg, level="info"):
+        # compat 的兑换判定会往循环日志里写结论，假件也要有个 sink
+        self.events.append(("log", str(msg)))
 
 
 class StubSellFlow:
@@ -215,13 +265,19 @@ def test_buy_backend_mapping() -> None:
     check("buy adapter 定位", found.get("found") is True and "cell" in found, str(found))
     check("buy adapter 读价", backend.quote().get("unit_price") == 100)
     order = backend.prepare_order(2)
-    check("buy adapter 准备订单", order.get("dialog_open") is True and
-          order.get("confirm_total") == 200, str(order))
+    check("buy adapter 准备订单（跳过确认路径）",
+          order.get("pending_submit") is True and order.get("bar_total") == 200
+          and order.get("qty_read") == 2, str(order))
+    check("buy adapter 准备阶段绝不点购买条",
+          not any(e[0] == "commit_buy" for e in flows.events), str(flows.events))
     backend.cancel()
-    check("buy adapter 取消", ("cancel",) in flows.events)
+    check("buy adapter 无弹窗时不误点取消", ("cancel",) not in flows.events, str(flows.events))
     backend.submit()
-    check("buy adapter 提交走原语", any(e[0] == "click" for e in flows.events))
-    check("buy adapter 验证映射", backend.verify_bought("x", 1) == "ok")
+    check("buy adapter 提交才点购买条", ("commit_buy", 200) in flows.events, str(flows.events))
+    check("buy adapter 验证走交易记录", backend.verify_bought("x", 1) == "ok"
+          and ("verify_records", "x", 1) in flows.events)
+    flows.records_hit = False
+    check("交易记录未命中→unknown（不猜测成功）", backend.verify_bought("x", 1) == "unknown")
 
 
 def test_sell_backend_and_dryrun() -> None:
@@ -246,9 +302,17 @@ def test_craft_exchange_backend_mapping() -> None:
     craft_backend = compat.GameFlowsCraftBackend(flows)
     check("craft adapter 状态映射", craft_backend.read_state()["state"] == "idle")
     check("craft adapter 制造验证", craft_backend.verify_started(None) == "ok")
+    # 2026-11-23 事故回归：空闲制造页的「08:00:00」是配方耗时，开工后只少几秒。
+    # 以前这条被当成「本来就在制造」，把真开工记成 failed（TTV / 防弹背心两批）。
     flows._timer = 10
-    check("craft adapter 倒计时未变化=already",
-          craft_backend.verify_started(10) == "already")
+    check("craft adapter 提交后计时未变化也算开工（不再误判 already）",
+          craft_backend.verify_started(10) == "ok")
+    check("craft adapter 空闲页 prepare 不把配方耗时当 pre_timer",
+          craft_backend.prepare().get("timer") is None)
+    flows._kind = "abort"
+    check("craft adapter 设施在制时才读 pre_timer",
+          craft_backend.prepare().get("timer") == 10)
+    flows._kind = "idle"
     flows._kind = "claim"
     check("craft adapter 可领取状态", craft_backend.read_state()["state"] == "claimable")
     check("craft adapter 领取映射", craft_backend.claim() is True)
@@ -258,7 +322,10 @@ def test_craft_exchange_backend_mapping() -> None:
     ex_backend.cancel()
     check("exchange adapter 取消", ("dismiss",) in flows.events)
     ex_backend.submit()
-    check("exchange adapter 提交走确认", any(c[0] == "click_text" for c in flows.s.clicks))
+    # 2026-12-04：改成在弹窗安全区里精确点「确认」（click_norm），不再全屏
+    # click_text 模糊匹配——那次点到了按钮外，材料没动却报"已点确认"。
+    check("exchange adapter 提交走弹窗确认",
+          any(c[0] in ("click_text", "click_norm") for c in flows.s.clicks))
     check("exchange adapter 验证", ex_backend.verify_received("手术刀") == "ok")
 
 
@@ -287,12 +354,76 @@ def test_import_boundary() -> None:
           proc.stdout + proc.stderr)
 
 
+def test_exchange_verify_by_holdings() -> None:
+    """2026-12-04：以物换物成交不弹任何成功提示，只能看材料栏数字变小。
+
+    事故：机械工蜂每次换完金币 4→3、咖啡豆 2→1，旧 verify_received 只等弹窗，
+    永远 unknown → 每轮重复兑换，材料被反复消耗。
+    """
+    flows = StubGameFlows()
+    ex = compat.GameFlowsExchangeBackend(flows)
+    ex.find_item("机械工蜂")
+
+    flows.holds = [4, 2]
+    ex.read_action(focus=True)                 # 提交前记下 (4, 2)
+    check("exchange 提交前记下持有指纹", ex._holds_before == (4, 2), str(ex._holds_before))
+
+    flows.holds = [3, 1]
+    check("exchange 持有数变小即判成交", ex.verify_received("机械工蜂") == "ok")
+
+    # 持有没动 → 不能报 ok，必须继续等弹窗；弹窗也没有就如实说 unknown
+    flows.holds = [3, 1]
+    ex.read_action(focus=True)
+    flows.holds = [3, 1]
+    flows.s.popup = None
+    check("exchange 材料没动且无弹窗 → unknown",
+          ex.verify_received("机械工蜂") == "unknown")
+
+
+def test_exchange_verify_by_button_flip() -> None:
+    """持有数字读不出来时，靠「兑换 → 一键补齐」翻面判成交.
+
+    2026-12-04 04:24 实跑：确认点了、材料其实扣了，但材料栏那排小字没读到，
+    持有前后都是空 → 又报 unknown_hold。游戏自己的按钮才是现成的信号：
+    料够时是「兑换」，扣完料就变「一键补齐」。
+    """
+    flows = StubGameFlows()
+    ex = compat.GameFlowsExchangeBackend(flows)
+    ex.find_item("机械工蜂模型")
+
+    flows.ocr.present = {"确认", "兑换"}
+    ex.read_action(focus=True)              # 提交前：按钮是「兑换」
+    check("exchange 提交前按钮读到「兑换」", ex._label_before == "exchange")
+
+    flows.holds = []                        # 材料栏读不出来（实跑发生过）
+    flows.ocr.present = {"确认", "一键补齐"}
+    flows.s.popup = None
+    check("exchange 按钮翻成「一键补齐」即判成交",
+          ex.verify_received("机械工蜂模型") == "ok")
+
+
+def test_exchange_flip_not_evidence_when_already_fill() -> None:
+    """提交前就是「一键补齐」（料不够）→ 之后读到补齐不算成交证据."""
+    flows = StubGameFlows()
+    ex = compat.GameFlowsExchangeBackend(flows)
+    ex.find_item("机械工蜂模型")
+    flows.ocr.present = {"确认", "一键补齐"}
+    ex.read_action(focus=True)
+    flows.holds = []
+    flows.s.popup = None
+    check("exchange 一直是一键补齐 → 不判成交",
+          ex.verify_received("机械工蜂模型") == "unknown")
+
+
 def main() -> int:
     test_legacy_entrypoints()
     test_legacy_signatures()
     test_buy_backend_mapping()
     test_sell_backend_and_dryrun()
     test_craft_exchange_backend_mapping()
+    test_exchange_verify_by_holdings()
+    test_exchange_verify_by_button_flip()
+    test_exchange_flip_not_evidence_when_already_fill()
     test_service_constructors()
     test_import_boundary()
     print(f"[test_services_compat] pass={len(PASS)} fail={len(FAIL)}")

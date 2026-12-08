@@ -4,7 +4,7 @@
   960,
   540
  ],
- "generated_at": "2026-11-15T16:35:15",
+ "generated_at": "2026-12-04T03:31:45",
  "sources": [
   "src/dfauto/anchors.py",
   "data/ui_click_map.json",
@@ -100,6 +100,17 @@
    "source": "anchors.py:52",
    "note": "production 页面实测 ROI"
   },
+  "production.material_strip": {
+   "roi": [
+    0.285,
+    0.745,
+    0.66,
+    0.93
+   ],
+   "calibrated": true,
+   "source": "anchors.py:56",
+   "note": "production 页面实测 ROI"
+  },
   "production.action_roi": {
    "roi": [
     0.7,
@@ -108,7 +119,7 @@
     0.94
    ],
    "calibrated": true,
-   "source": "anchors.py:54",
+   "source": "anchors.py:58",
    "note": "production 页面实测 ROI"
   },
   "production.action": {
@@ -130,7 +141,7 @@
     0.85
    ],
    "calibrated": true,
-   "source": "anchors.py:56",
+   "source": "anchors.py:60",
    "note": "production 页面实测 ROI"
   },
   "production.top_probe": {
@@ -141,7 +152,7 @@
     0.14
    ],
    "calibrated": true,
-   "source": "anchors.py:57",
+   "source": "anchors.py:61",
    "note": "production 页面实测 ROI"
   },
   "facility_detail.make_btn": {
@@ -152,7 +163,7 @@
     0.88
    ],
    "calibrated": true,
-   "source": "anchors.py:71",
+   "source": "anchors.py:75",
    "note": "facility_detail 页面实测 ROI"
   },
   "facility_detail.title": {
@@ -163,7 +174,7 @@
     0.26
    ],
    "calibrated": true,
-   "source": "anchors.py:72",
+   "source": "anchors.py:76",
    "note": "facility_detail 页面实测 ROI"
   },
   "replenish.price": {
@@ -174,7 +185,7 @@
     0.75
    ],
    "calibrated": true,
-   "source": "anchors.py:77",
+   "source": "anchors.py:81",
    "note": "replenish 页面实测 ROI"
   },
   "replenish.list": {
@@ -196,7 +207,7 @@
     0.75
    ],
    "calibrated": true,
-   "source": "anchors.py:110",
+   "source": "anchors.py:133",
    "note": "department 页面实测 ROI"
   },
   "department.detail": {
@@ -207,7 +218,7 @@
     0.6
    ],
    "calibrated": true,
-   "source": "anchors.py:111",
+   "source": "anchors.py:134",
    "note": "department 页面实测 ROI"
   },
   "department.price": {
@@ -218,19 +229,30 @@
     0.72
    ],
    "calibrated": true,
-   "source": "anchors.py:77",
+   "source": "anchors.py:81",
+   "note": "department 页面实测 ROI"
+  },
+  "department.material_strip": {
+   "roi": [
+    0.775,
+    0.655,
+    0.94,
+    0.735
+   ],
+   "calibrated": true,
+   "source": "anchors.py:56",
    "note": "department 页面实测 ROI"
   },
   "market.tabs": {
    "roi": [
-    0.18,
+    0.02,
     0.06,
-    0.6,
+    0.55,
     0.14
    ],
-   "calibrated": false,
-   "source": "anchors.py:92",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:115",
+   "note": "market 页面实测 ROI"
   },
   "market.list": {
    "roi": [
@@ -239,9 +261,20 @@
     0.46,
     0.94
    ],
-   "calibrated": false,
+   "calibrated": true,
    "source": "anchors.py:50",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "note": "market 页面实测 ROI"
+  },
+  "market.grid": {
+   "roi": [
+    0.21,
+    0.13,
+    0.98,
+    0.97
+   ],
+   "calibrated": true,
+   "source": "anchors.py:133",
+   "note": "market 页面实测 ROI"
   },
   "market.detail": {
    "roi": [
@@ -250,31 +283,31 @@
     0.96,
     0.94
    ],
-   "calibrated": false,
-   "source": "anchors.py:111",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:134",
+   "note": "market 页面实测 ROI"
   },
   "market.price": {
    "roi": [
     0.5,
     0.26,
-    0.95,
-    0.4
+    0.96,
+    0.88
    ],
-   "calibrated": false,
-   "source": "anchors.py:77",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:81",
+   "note": "market 页面实测 ROI"
   },
   "market.qty": {
    "roi": [
-    0.66,
-    0.42,
-    0.88,
-    0.51
+    0.74,
+    0.7,
+    0.96,
+    0.83
    ],
-   "calibrated": false,
-   "source": "anchors.py:137",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:200",
+   "note": "market 页面实测 ROI"
   },
   "market.detail_action": {
    "roi": [
@@ -283,20 +316,20 @@
     0.98,
     0.96
    ],
-   "calibrated": false,
-   "source": "anchors.py:138",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:201",
+   "note": "market 页面实测 ROI"
   },
   "market.price_input": {
    "roi": [
-    0.5,
-    0.3,
-    0.95,
-    0.39
+    0.6,
+    0.575,
+    0.77,
+    0.615
    ],
-   "calibrated": false,
-   "source": "anchors.py:130",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:169",
+   "note": "market 页面实测 ROI"
   },
   "market.confirm_popup": {
    "roi": [
@@ -305,9 +338,9 @@
     0.7,
     0.78
    ],
-   "calibrated": false,
-   "source": "anchors.py:140",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:206",
+   "note": "market 页面实测 ROI"
   },
   "market.confirm_buttons": {
    "roi": [
@@ -316,9 +349,152 @@
     0.64,
     0.78
    ],
-   "calibrated": false,
-   "source": "anchors.py:141",
-   "note": "anchors.py 注释标明为待校准占位值"
+   "calibrated": true,
+   "source": "anchors.py:207",
+   "note": "market 页面实测 ROI"
+  },
+  "market.buy_bar": {
+   "roi": [
+    0.74,
+    0.815,
+    0.91,
+    0.895
+   ],
+   "calibrated": true,
+   "source": "anchors.py:210",
+   "note": "market 页面实测 ROI"
+  },
+  "market.search_box": {
+   "roi": [
+    0.02,
+    0.12,
+    0.2,
+    0.21
+   ],
+   "calibrated": true,
+   "source": "anchors.py:215",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_grid": {
+   "roi": [
+    0.62,
+    0.135,
+    0.99,
+    0.96
+   ],
+   "calibrated": true,
+   "source": "anchors.py:219",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_slots": {
+   "roi": [
+    0.02,
+    0.12,
+    0.55,
+    0.18
+   ],
+   "calibrated": true,
+   "source": "anchors.py:220",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_form": {
+   "roi": [
+    0.19,
+    0.21,
+    0.82,
+    0.73
+   ],
+   "calibrated": true,
+   "source": "anchors.py:221",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_qty_row": {
+   "roi": [
+    0.56,
+    0.44,
+    0.83,
+    0.54
+   ],
+   "calibrated": true,
+   "source": "anchors.py:222",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_price_row": {
+   "roi": [
+    0.56,
+    0.54,
+    0.83,
+    0.63
+   ],
+   "calibrated": true,
+   "source": "anchors.py:223",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_pending": {
+   "roi": [
+    0.03,
+    0.16,
+    0.55,
+    0.75
+   ],
+   "calibrated": true,
+   "source": "anchors.py:224",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_action": {
+   "roi": [
+    0.6,
+    0.665,
+    0.78,
+    0.725
+   ],
+   "calibrated": true,
+   "source": "anchors.py:225",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_form_head": {
+   "roi": [
+    0.17,
+    0.195,
+    0.34,
+    0.27
+   ],
+   "calibrated": true,
+   "source": "anchors.py:232",
+   "note": "market 页面实测 ROI"
+  },
+  "market.sell_form_title": {
+   "roi": [
+    0.56,
+    0.275,
+    0.99,
+    0.345
+   ],
+   "calibrated": true,
+   "source": "anchors.py:235",
+   "note": "market 页面实测 ROI"
+  },
+  "market.currency_bar": {
+   "roi": [
+    0.78,
+    0.01,
+    0.96,
+    0.08
+   ],
+   "calibrated": true,
+   "source": "anchors.py:237",
+   "note": "market 页面实测 ROI"
+  },
+  "market.currency_detail": {
+   "roi": [
+    0.66,
+    0.05,
+    0.96,
+    0.3
+   ],
+   "calibrated": true,
+   "source": "anchors.py:242",
+   "note": "market 页面实测 ROI"
   },
   "sell.grid": {
    "roi": [

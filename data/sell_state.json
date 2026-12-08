@@ -1,0 +1,48 @@
+{
+  "items": {
+    "战地医疗箱": {
+      "last_attempt_ts": 1794998555.6750283,
+      "last_attempt_date": "2026-11-18",
+      "last_ok": true,
+      "last_note": "listed",
+      "last_sold_ts": 1794998555.6750283,
+      "last_sold_date": "2026-11-18",
+      "last_qty": 1,
+      "last_price": 184000,
+      "sold_total": 1,
+      "last_check_ts": 1795289922.0475438,
+      "last_check_price": 161496,
+      "last_check_note": "现价 161,496 未达触发价 200,000"
+    },
+    ".300 BLK TTV": {
+      "last_check_ts": 1795289922.0449095,
+      "last_check_price": 7027,
+      "last_check_note": "当前 14:00 不在高价时段 [2, 3, 4, 5]，等到 02:00",
+      "last_attempt_ts": 1795289922.0449095,
+      "last_attempt_date": "2026-11-22",
+      "last_ok": true,
+      "last_note": "listed",
+      "last_sold_ts": 1795289922.0449095,
+      "last_sold_date": "2026-11-22",
+      "last_qty": 480,
+      "last_price": 7027,
+      "sold_total": 1180
+    },
+    "精英防弹背心": {
+      "last_check_ts": 1795289922.0475438,
+      "last_check_price": 386610,
+      "last_check_note": "当前 03:00 不在高价时段 [4, 5, 16, 17]，等到 04:00",
+      "last_attempt_ts": 1795212289.4757802,
+      "last_attempt_date": "2026-11-21",
+      "last_ok": false,
+      "last_note": "not_found",
+      "last_sold_ts": 1795113317.448134,
+      "last_sold_date": "2026-11-20",
+      "last_qty": 2,
+      "last_price": 393770,
+      "sold_total": 2,
+      "no_stock_ts": 1795211734.7382512,
+      "no_stock_until_ts": 1795213534.7382512
+    }
+  }
+}

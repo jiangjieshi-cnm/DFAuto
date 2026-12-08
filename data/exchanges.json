@@ -87,14 +87,14 @@
    "id": "ex003",
    "output": "机械工蜂模型",
    "output_en": "Mechanical Drone Bee Model",
-   "output_qty": 1,
+   "output_qty": 4,
    "materials": [
     {
      "name": "海盗金币",
      "name_en": "Pirate Coin",
      "qty": 1,
      "market_price": null,
-     "tradeable": null
+     "tradeable": false
     },
     {
      "name": "高级咖啡豆",

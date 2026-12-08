@@ -21,6 +21,11 @@ docs/testing/logs/
 *.log
 *.tmp
 
+# 运行期状态快照 / 回放证据目录（本地产物，体积大且可重跑生成）
+data/supervisor/gui_runs/
+*.wal.jsonl
+docs/**/nav_live/
+
 # Large local research/fixture sources
 raw/
 research/
@@ -31,6 +36,14 @@ data/*.db
 data/plan.json
 data/plan_report.md
 data/quick_plan.md
+
+# 本地一次性探针脚本 / 文件备份（不属于程序本体）
+_probe_*.py
+_probe_*.pyw
+*.bak_*
+
+# WorkBuddy 本地会话数据
+.workbuddy/
 
 # OS / editor
 .DS_Store

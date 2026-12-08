@@ -124,7 +124,7 @@ class FakeCraftBackend:
         if self.submit_error is not None:
             raise self.submit_error
 
-    def verify_started(self, pre_timer):
+    def verify_started(self, pre_timer, item=""):
         self.calls.append(("verify_started", pre_timer))
         return self.verify_result
 

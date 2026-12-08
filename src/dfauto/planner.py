@@ -97,9 +97,23 @@ def _cfg_planner(cfg: dict | None) -> dict[str, Any]:
         "priority_boost": 1.35,
         "min_profit_per_hour": 3000,
         "max_candidates": 60,
-        "facility_slots": {"workbench": 2, "pharmacy": 2, "armory": 2, "tech": 2},
+        # 实测结论（2026-11-20）：工作台/制药台/防具台都只有 **1 个**生产槽，
+        # 旧配置里的「第二生产槽」在游戏里不存在（每次第二轮都被判
+        # 「设施正在制造中」）。这里默认全部 1 槽，不再保留第二槽概念。
+        "facility_slots": {"workbench": 1, "pharmacy": 1, "armory": 1, "tech": 1},
         "facility_levels": {"workbench": 3, "pharmacy": 3, "armory": 3, "tech": 3},
         "target_margin": 0.25,
+        # 永久停用的设施（技术中心：配方未解锁，整夜空转 + 白买材料）
+        "disabled_facilities": [],
+        # 设施锁：{pharmacy: 战地医疗箱, armory: 精英防弹背心} = 该设施只做这一种，
+        # 不做其它候选。精英防弹背心为实测最稳定防具，默认制造。
+        "facility_locks": {"pharmacy": "战地医疗箱", "armory": "精英防弹背心"},
+        # 锁定标的单批利润底线（低于此值宁可不排产，避免亏钱开工）
+        "min_batch_profit": 0,
+        # 手工设定的材料可接受最高单价（覆盖按目标利润率推导的上限）
+        "material_price_caps": {},
+        # 需要分析「低价买入窗口」的材料（用 zxfps 近 72h 逐小时价，仅提示不拦单）
+        "material_window_targets": [],
     }
     for k, v in defaults.items():
         if k not in p:
@@ -118,6 +132,72 @@ def _cfg_market(cfg: dict | None) -> dict[str, Any]:
 def _norm_facility(value: Any) -> str:
     s = str(value or "").strip()
     return FACILITY_ALIASES.get(s.lower(), FACILITY_ALIASES.get(s, s.lower()))
+
+
+def _cfg_disabled(pcfg: dict[str, Any]) -> set[str]:
+    """停用设施集合（``["tech"]`` 或 ``["技术中心"]`` 都认）。"""
+    return {_norm_facility(x) for x in (pcfg.get("disabled_facilities") or [])
+            if str(x).strip()}
+
+
+def _cfg_locks(pcfg: dict[str, Any]) -> dict[str, str]:
+    """设施锁 → ``{设施 key: 规范产物名}``；值为空/设施非法时忽略。"""
+    out: dict[str, str] = {}
+    for fac, output in (pcfg.get("facility_locks") or {}).items():
+        f = _norm_facility(fac)
+        name = norm_name(str(output or ""))
+        if f and name:
+            out[f] = name
+    return out
+
+
+def _cfg_price_caps(pcfg: dict[str, Any]) -> dict[str, int]:
+    """材料手工价格上限 → ``{规范材料名: 最高单价}``；非正数忽略。"""
+    out: dict[str, int] = {}
+    for name, cap in (pcfg.get("material_price_caps") or {}).items():
+        try:
+            value = int(cap)
+        except (TypeError, ValueError):
+            continue
+        key = norm_name(str(name))
+        if key and value > 0:
+            out[key] = value
+    return out
+
+
+# ---- 超价暂缓冷却（data/price_cap_cooldown.json）----
+# 材料因超上限被拒后记时间戳；冷却期内即使回落也不买，避免临界抖动反复下单。
+_CAP_COOLDOWN_FILE = "price_cap_cooldown.json"
+
+
+def _load_cap_cooldown() -> dict[str, float]:
+    p = dfconfig.DATA / _CAP_COOLDOWN_FILE
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        return {str(k): float(v) for k, v in (raw or {}).items()
+                if isinstance(v, (int, float))}
+    except Exception:
+        return {}
+
+
+def _save_cap_cooldown(state: dict[str, float]) -> None:
+    try:
+        p = dfconfig.DATA / _CAP_COOLDOWN_FILE
+        p.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass  # 冷却状态是优化项，写失败不影响主流程
+
+
+def _cooldown_remaining(key: str, state: dict[str, float], minutes: float,
+                        now: float | None = None) -> float:
+    """返回该材料冷却剩余分钟（≤0 表示不在冷却）。"""
+    if minutes <= 0:
+        return 0.0
+    ts = state.get(key)
+    if ts is None:
+        return 0.0
+    now = time.time() if now is None else now
+    return max(0.0, minutes - (now - ts) / 60.0)
 
 
 def _conf(recipe: dict[str, Any]) -> float:
@@ -547,18 +627,55 @@ def _build_buy_list(
     slots: dict[str, list[CraftOption]],
     details: dict[int, dict[str, Any]],
     target_margin: float,
+    price_caps: dict[str, int] | None = None,
+    skipped_out: list[dict[str, Any]] | None = None,
+    cooldown_minutes: float = 0.0,
+    cooldown_state: dict[str, float] | None = None,
+    cooldown_log: list[str] | None = None,
 ) -> list[MaterialNeed]:
-    """汇总生产槽材料 → 采购清单（含可接受最高单价的可解释算法）。"""
+    """汇总生产槽材料 → 采购清单（含可接受最高单价的可解释算法）。
+
+    ``price_caps``（config ``planner.material_price_caps``）用于手工钉死某些材料的
+    可接受最高单价：按目标利润率推导出的上限在薄利标的上会低于现价（实跑证据：
+    战地医疗箱按 25% 利润率算出的敷料包上限 47,900 < 现价 48,885，闸门直接拒买），
+    因此这类材料改用手工上限，宁可等到降价也不追高。
+    """
+    caps = price_caps or {}
+    skipped: list[dict[str, Any]] = []
+    # 齐套检查：某个产物的**交易行买入材料**任一超上限 → 该产物的 market 材料都不买。
+    # 只买半批（例如买了听诊器/纯净水却等不到敷料包）等于把钱包住又开不了工。
+    # 2026-11-21 用户明确：**兑换品（exchange）不参与齐套**——即使背心因粉碎钳超价
+    # 暂缓，只要兑换原料够，钛合金/高级燃料的兑换照常执行，不受牵连。
+    blocked: set[int] = set()
+    for opts in slots.values():
+        for opt in opts:
+            det = details.get(id(opt)) or {}
+            for d in det.get("materials") or []:
+                if d.get("obtain") == "exchange":
+                    continue  # 兑换品不触发产物齐套暂缓
+                cap = caps.get(norm_name(d["name"]))
+                if cap and int(d.get("unit_price") or 0) > cap:
+                    # 记录超价时间，启动冷却
+                    if cooldown_minutes > 0 and cooldown_state is not None:
+                        cooldown_state[norm_name(d["name"])] = time.time()
+                    blocked.add(id(opt))
+                    skipped.append({"name": d["name"], "price": int(d["unit_price"]),
+                                    "cap": int(cap), "output": opt.output})
+                    break
     agg: dict[str, dict[str, Any]] = {}
     for opts in slots.values():
         for opt in opts:
             det = details.get(id(opt))
             if not det:
                 continue
+            is_blocked = id(opt) in blocked
             total_cost = det["material_cost"]
             net = det["net"]
             for d in det["materials"]:
                 if d["qty"] <= 0:
+                    continue
+                # 产物被齐套暂缓时：跳过 market 材料，但保留 exchange 兑换品。
+                if is_blocked and d.get("obtain") != "exchange":
                     continue
                 key = norm_name(d["name"])
                 share = (d["unit_price"] * d["qty"] / total_cost) if total_cost > 0 else 0.0
@@ -571,6 +688,7 @@ def _build_buy_list(
                 a["qty"] += int(d["qty"])
                 a["alloc"] += alloc
                 a["rows"] += 1
+                a["unit"] = max(int(a.get("unit") or 0), int(d["unit_price"]))
                 if d["obtain"] == "exchange":
                     a["obtain"] = "exchange"
                     a["via"] = d["via"]
@@ -583,10 +701,39 @@ def _build_buy_list(
         qty = int(a["qty"])
         if qty <= 0:
             continue
-        max_unit = int(round(a["alloc"] / qty * (1.0 - target_margin))) if a["qty"] else 0
+        derived = int(round(a["alloc"] / qty * (1.0 - target_margin))) if a["qty"] else 0
+        cap = caps.get(norm_name(a["name"]))
+        key = norm_name(a["name"])
         exch = a.get("exchange") or {}
-        reason = (f"计划内分摊净收入 {_fmt(a['alloc'])} ÷ 需求 {qty} × (1−目标利润率 "
-                  f"{target_margin:.0%}) = 可接受最高单价 {_fmt(max_unit)}")
+        unit_now = int(a.get("unit") or 0)
+        if cap and unit_now > cap:
+            # 现价已超手工上限：不生成采购任务（下单也会被闸门拒，白跑交易行），
+            # 记录超价时间启动冷却。
+            if cooldown_minutes > 0 and cooldown_state is not None:
+                cooldown_state[key] = time.time()
+            skipped.append({"name": a["name"], "price": unit_now, "cap": int(cap)})
+            continue
+        # 冷却期：之前超价被拒，30 分钟内即便价格回落到上限内也不买，
+        # 避免价格在临界反复横跳导致反复下单。到期自动解除。
+        if cap and cooldown_state is not None:
+            rem = _cooldown_remaining(key, cooldown_state, cooldown_minutes)
+            if rem > 0:
+                if cooldown_log is not None:
+                    cooldown_log.append(
+                        f"「{a['name']}」超价冷却中，剩余 {rem:.0f} 分钟"
+                        f"（现价 {_fmt(unit_now)} 已回落到上限 {_fmt(int(cap))} 内，暂不买入）")
+                continue
+            # 冷却期满，清掉状态
+            cooldown_state.pop(key, None)
+        if cap:
+            max_unit = int(cap)
+            reason = (f"手工设定的可接受最高单价 {_fmt(max_unit)}（超过则不买，等价格回落）；"
+                      f"按目标利润率 {target_margin:.0%} 推导值 {_fmt(derived)}")
+        else:
+            max_unit = derived
+            reason = (f"计划内分摊净收入 {_fmt(a['alloc'])} ÷ 需求 {qty} × (1−目标利润率 "
+                      f"{target_margin:.0%}) = 可接受最高单价 {_fmt(max_unit)}")
+        exch_materials: list[dict[str, Any]] = []
         if a["obtain"] == "exchange" and exch:
             per_batch = int(exch.get("output_qty") or 1)
             batches = int(math.ceil(qty / per_batch)) if per_batch else 0
@@ -594,12 +741,86 @@ def _build_buy_list(
                        f"共需 {batches} 份（限购未确认）")
             if a["missing"]:
                 reason += "；含缺失价格，结果不可靠"
+            # 展开兑换原料（×批数），供下游生成交易行买入任务。
+            # 哈夫币直购是「花钱」不是「买材料」，跳过（它本身是货币）。
+            for ing in (exch.get("materials") or []):
+                ing_name = str(ing.get("name") or "").strip()
+                if not ing_name or norm_name(ing_name) == norm_name("哈夫币"):
+                    continue
+                if not ing.get("tradeable", True):
+                    continue
+                exch_materials.append({
+                    "name": ing_name,
+                    "qty": int(ing.get("qty") or 1) * max(1, batches),
+                    "for_exchange": a["name"],
+                })
         needs.append(MaterialNeed(
             name=a["name"], qty=qty, max_unit_price=max_unit,
             obtain=a["obtain"], via=list(a["via"]), reason=reason,
+            exchange_materials=exch_materials,
         ))
     needs.sort(key=lambda n: (-(n.qty * n.max_unit_price), n.name))
+    if skipped_out is not None:
+        skipped_out.extend(skipped)
     return needs
+
+
+def _finalize_buy_list(
+    needs: list[MaterialNeed],
+    quotes: dict[str, ItemQuote],
+    pcfg: dict[str, Any],
+    warnings: list[str],
+) -> list[MaterialNeed]:
+    """固定买入范围 + 展开兑换原料。
+
+    1) ``planner.buy_whitelist``（非空时）过滤：只保留白名单内的材料，防止未来
+       配方/窗口变化把「不做的道具」的材料带进采购（用户 2026-11-21 要求固定）。
+    2) 对 ``obtain=exchange`` 的材料，把它的兑换原料（如换高级燃料要的咖啡+弯刀）
+       展开成交易行买入任务，否则开了兑换开关也会因仓库缺原料而换不出来。
+       兑换原料的单价上限取 ``material_price_caps``，没有则用现价留 10% 余量。
+    """
+    caps = _cfg_price_caps(pcfg)
+    whitelist = {norm_name(str(x)) for x in (pcfg.get("buy_whitelist") or []) if str(x).strip()}
+
+    kept: list[MaterialNeed] = []
+    for n in needs:
+        if whitelist and norm_name(n.name) not in whitelist:
+            warnings.append(f"买入白名单过滤：「{n.name}」不在固定清单，跳过")
+            continue
+        kept.append(n)
+
+    # 收集已经作为独立 need 出现的名字（避免重复生成兑换原料）
+    existing = {norm_name(n.name) for n in kept}
+    extras: list[MaterialNeed] = []
+    for n in kept:
+        if n.obtain != "exchange" or not n.exchange_materials:
+            continue
+        for ing in n.exchange_materials:
+            key = norm_name(ing["name"])
+            if key in existing:
+                continue
+            existing.add(key)
+            q = quotes.get(ing["name"])
+            unit_now = int(getattr(q, "price", 0) or 0)
+            cap = caps.get(key)
+            if cap:
+                max_unit = int(cap)
+                reason = (f"兑换「{n.name}」的原料（手工上限 {_fmt(max_unit)}）")
+            elif unit_now > 0:
+                max_unit = int(round(unit_now * 1.10))
+                reason = (f"兑换「{n.name}」的原料（现价 {_fmt(unit_now)} 留 10% 余量）")
+            else:
+                # 无现价也无上限：不猜价，交给价格闸门判定（max_unit=0 会拦下）
+                max_unit = 0
+                reason = f"兑换「{n.name}」的原料（无现价/上限，不猜价）"
+            extras.append(MaterialNeed(
+                name=ing["name"], qty=int(ing["qty"]), max_unit_price=max_unit,
+                obtain="market", via=[], reason=reason,
+            ))
+
+    out = kept + extras
+    out.sort(key=lambda n: (n.obtain != "exchange", -(n.qty * n.max_unit_price), n.name))
+    return out
 
 
 def _assign_slots(
@@ -607,9 +828,18 @@ def _assign_slots(
     details: dict[int, dict[str, Any]],
     facility_slots: dict[str, int],
     min_profit_per_hour: float,
+    locks: dict[str, str] | None = None,
+    min_batch_profit: float = 0.0,
 ) -> tuple[dict[str, list[CraftOption]], list[str]]:
+    """分配生产槽。
+
+    ``locks`` = ``{设施: 产物}``：该设施**只做这一种**，不参评其它候选
+    （用户指定：制药台锁定战地医疗箱）。锁定标的不可用/亏钱时整台停工并写警告，
+    不允许悄悄回落到别的产物。
+    """
     slots: dict[str, list[CraftOption]] = {}
     warnings: list[str] = []
+    locks = locks or {}
     for fac, count in facility_slots.items():
         try:
             n = int(count)
@@ -618,6 +848,25 @@ def _assign_slots(
         if n <= 0:
             continue
         cands = [o for o in options if o.facility == fac]
+        locked = locks.get(fac)
+        if locked:
+            opt = next((o for o in cands if norm_name(o.output) == locked), None)
+            cn = FACILITY_CN.get(fac, fac)
+            if opt is None:
+                warnings.append(f"{cn} 锁定的「{locked}」不在候选（利润≤0/无售价/缺价/等级不足），"
+                                f"本设施本次不排产")
+                continue
+            det = details.get(id(opt), {})
+            if det.get("unknown_cost"):
+                warnings.append(f"{cn} 锁定的「{locked}」含价格缺失材料，成本不可靠，本设施本次不排产")
+                continue
+            profit = float(det.get("profit") or opt.profit or 0)
+            if min_batch_profit and profit < float(min_batch_profit):
+                warnings.append(f"{cn} 锁定的「{locked}」单批利润 {_fmt(profit)} 低于底线 "
+                                f"{_fmt(min_batch_profit)}，本设施本次不排产")
+                continue
+            slots[fac] = [opt]
+            continue
         # 优先分配给置信度足够（不含未知成本）且达到最低小时利润的候选
         good = [o for o in cands
                 if o.confidence >= 0.35
@@ -669,6 +918,10 @@ def build_plan(
     min_pph = float(pcfg.get("min_profit_per_hour") or 0)
     max_candidates = int(pcfg.get("max_candidates") or 60)
     target_margin = float(pcfg.get("target_margin") or 0.25)
+    disabled = _cfg_disabled(pcfg)
+    locks = _cfg_locks(pcfg)
+    price_caps = _cfg_price_caps(pcfg)
+    min_batch_profit = float(pcfg.get("min_batch_profit") or 0)
 
     warnings: list[str] = []
     if recipes is None:
@@ -701,6 +954,10 @@ def build_plan(
     skip_reasons: dict[str, int] = {}
     for recipe in recipes:
         fac = recipe["facility"]
+        if fac in disabled:
+            # 停用设施：连候选都不进（技术中心配方未解锁，进了也是白买材料）
+            skip_reasons["设施停用"] = skip_reasons.get("设施停用", 0) + 1
+            continue
         ev, reason = _eval_recipe(
             recipe, quotes, index, exchanges, store, sell_discount, fee_rate,
             int(facility_levels.get(fac, 0)), priority_hits, priority_boost,
@@ -711,6 +968,12 @@ def build_plan(
         opt = ev["option"]
         details[id(opt)] = ev
         options.append(opt)
+    if disabled:
+        warnings.append("已停用设施：" + "、".join(FACILITY_CN.get(f, f) for f in sorted(disabled))
+                        + "（不排产、不买相关材料）")
+    if locks:
+        warnings.append("设施锁定：" + "；".join(
+            f"{FACILITY_CN.get(f, f)} 只做 `{o}`" for f, o in locks.items()))
 
     if not options:
         warnings.append("没有任何候选配方通过过滤（利润>0/有售价/耗时>0/等级满足）")
@@ -744,15 +1007,52 @@ def build_plan(
     if options and details[id(options[0])]["priority"] is not None:
         options[0].notes.append("priority 强制置顶（仅供关注，不代表收益第一）")
 
-    options = options[:max(1, max_candidates)]
-    slots, slot_warnings = _assign_slots(options, details, facility_slots, min_pph)
+    # 截断保护：锁定标的 / 每日窗口标的即使评分排在 max_candidates 之外也必须保留，
+    # 否则「制药台锁定医疗箱」会被 60 条截断悄悄丢掉（医疗箱小时利润很低）。
+    keep_outputs = set(locks.values()) | {
+        norm_name(str(t)) for t in (pcfg.get("daily_window_targets") or []) if str(t).strip()}
+    if keep_outputs:
+        head = options[:max(1, max_candidates)]
+        head_ids = {id(o) for o in head}
+        pinned = [o for o in options if norm_name(o.output) in keep_outputs
+                  and id(o) not in head_ids]
+        options = head + pinned
+    else:
+        options = options[:max(1, max_candidates)]
+    slots, slot_warnings = _assign_slots(options, details, facility_slots, min_pph,
+                                         locks=locks, min_batch_profit=min_batch_profit)
     warnings.extend(slot_warnings)
-    buy_list = _build_buy_list(slots, details, target_margin)
 
     plan = Plan(generated_at=time.time(), quotes=quotes, options=options,
-                slots=slots, buy_list=buy_list, report_md="", warnings=warnings)
+                slots=slots, buy_list=[], report_md="", warnings=warnings)
     _attach_daily_windows(plan, recipes, quotes, pcfg, mcfg, client=window_client)
+    # 顺序很重要：窗口置顶会改写 slots（单槽设施是「替换」），
+    # 采购清单必须按**最终** slots 汇总，否则被挤掉的产物材料仍会下单，
+    # 变成「买了不做的道具的材料」（2026-11-20 用户明确要求删掉这类采购）。
     _apply_window_slots(plan, details, options, facility_slots, pcfg)
+    over_cap: list[dict[str, Any]] = []
+    # 超价冷却：读上次状态，本轮超价会更新它，冷却期内回落到上限内也不买。
+    cap_cooldown_min = float(pcfg.get("cap_cooldown_minutes") or 0)
+    cd_state = _load_cap_cooldown() if cap_cooldown_min > 0 else {}
+    cd_log: list[str] = []
+    raw_buy = _build_buy_list(plan.slots, details, target_margin,
+                              price_caps=price_caps, skipped_out=over_cap,
+                              cooldown_minutes=cap_cooldown_min,
+                              cooldown_state=cd_state, cooldown_log=cd_log)
+    if cap_cooldown_min > 0:
+        _save_cap_cooldown(cd_state)
+        warnings.extend(cd_log)
+    # 固定买入范围 + 展开兑换原料：白名单过滤必须早于窗口分析，
+    # 这样材料窗口只分析最终要买的材料（含兑换原料）。
+    plan.buy_list = _finalize_buy_list(raw_buy, quotes, pcfg, warnings)
+    # 材料低价窗口必须在 buy_list 之后：它会自动把「计划内所有交易行买入项」
+    # 一并纳入分析（不用为每个新材料改配置）。
+    _attach_material_windows(plan, quotes, pcfg, client=window_client)
+    for skip in over_cap:
+        warnings.append(
+            f"「{skip['name']}」现价 {_fmt(skip['price'])} 高于上限 {_fmt(skip['cap'])}，"
+            f"本轮不生成采购任务（{skip.get('output') or '相关产物'}整批材料暂缓，等回落）；"
+            f"若仓库无料，相关制造会报材料不足")
     plan.report_md = render_report(plan, details, info=None, recipe_meta=recipe_meta,
                                    exchange_source=exchange_source,
                                    skip_reasons=skip_reasons, pcfg=pcfg, mcfg=mcfg)
@@ -925,8 +1225,60 @@ def _attach_daily_windows(plan: Plan, recipes: list[dict], quotes: dict[str, Ite
             plan.warnings.append(f"每日窗口分析失败（{target}）：{type(exc).__name__}: {exc}")
 
 
-def _apply_window_slots(plan: Plan, details: dict[int, dict[str, Any]],
-                        options: list[CraftOption], facility_slots: dict[str, int],
+def _attach_material_windows(plan: Plan, quotes: dict[str, ItemQuote],
+                             pcfg: dict, client: Any | None = None) -> None:
+    """为 ``planner.material_window_targets`` 分析「材料低价买入窗口」（默认联网）。
+
+    只做提示（advise）：真正的买入闸门是 ``material_price_caps`` 里的硬上限，
+    时段仅用于报告与人工择时，不会因为不在时段就拒单（避免停工一天）。
+    """
+    targets = [str(t) for t in (pcfg.get("material_window_targets") or []) if str(t).strip()]
+    # 计划内所有「交易行买入」材料也自动纳入同一套窗口分析：
+    # 用户要的是「每个要买的材料都知道低价时段」，不想每加一个材料就改配置。
+    # 兑换品（obtain=exchange）没有币价，跳过；总量封顶避免逐小时查询拖慢计划生成。
+    for need in (getattr(plan, "buy_list", []) or []):
+        name = str(getattr(need, "name", "") or "").strip()
+        obtain = str(getattr(need, "obtain", "market") or "market")
+        if name and obtain == "market" and name not in targets:
+            targets.append(name)
+    # 被价格上限拦掉的材料**也必须**有窗口：正因为这轮不买，
+    # 才更需要知道它什么时候回落到上限以内（否则永远等不到依据）。
+    for opts in (getattr(plan, "slots", {}) or {}).values():
+        for opt in (opts or []):
+            for m in (getattr(opt, "materials", []) or []):
+                name = str(getattr(m, "name", "") or "").strip()
+                obtain = str(getattr(m, "obtain", "market") or "market")
+                if name and obtain == "market" and name not in targets:
+                    targets.append(name)
+    targets = targets[:10]
+    if not targets:
+        return
+    from . import windows as win_mod
+    try:
+        client = client or zx.get_client()
+        data = win_mod.material_buy_windows(client, targets)
+    except Exception as exc:  # noqa: BLE001
+        plan.warnings.append(f"材料低价窗口分析失败：{type(exc).__name__}: {exc}")
+        return
+    plan.material_windows = data  # type: ignore[attr-defined]
+    for name, d in (data or {}).items():
+        if not d.get("available"):
+            plan.warnings.append(f"材料低价窗口：`{name}` 逐小时数据不足，按现价+价格上限判定")
+            continue
+        q = quotes.get(norm_name(name))
+        cur = int(round(float(getattr(q, "price", 0) or 0)))
+        d["current_price"] = cur
+        median = float(d.get("median") or 0)
+        hours = "、".join(f"{h:02d}:00" for h in (d.get("cheapest_hours") or []))
+        if cur > 0 and median > 0 and cur > median * 1.02:
+            plan.warnings.append(
+                f"「{name}」现价 {cur:,} 高于 72h 中位 {int(median):,}，"
+                f"建议等到 {hours or '低价时段'} 再买")
+        elif hours:
+            plan.warnings.append(f"「{name}」现价 {cur:,}，低价时段 {hours}")
+
+
+def _apply_window_slots(plan: Plan, details: dict[int, dict[str, Any]],                        options: list[CraftOption], facility_slots: dict[str, int],
                         pcfg: dict) -> None:
     """把「每日窗口标的」排到对应设施的第一个生产槽（用户指定：防具台按窗口做精英防弹背心）.
 
@@ -1171,6 +1523,24 @@ def render_report(
             add(f"| {need.name} | {need.qty} | {_fmt(need.max_unit_price)} | {obtain_cn} | "
                 f"{need.reason} |")
     add("")
+    # 材料低价买入窗口（只提示，不拦单）
+    mw = getattr(plan, "material_windows", None) or {}
+    if mw:
+        add("## 5.1 材料低价买入窗口（近 72h 逐小时价）")
+        add("")
+        add("| 材料 | 现价 | 72h 中位 | 72h 最低 | 建议买入时段 | 最低相对中位可省 |")
+        add("|---|---:|---:|---:|---|---:|")
+        for name, d in mw.items():
+            if not d.get("available"):
+                add(f"| {name} | {_fmt(d.get('current_price'))} | — | — | 逐小时数据不足 | — |")
+                continue
+            hours = "、".join(f"{h:02d}:00" for h in (d.get("cheapest_hours") or [])) or "—"
+            add(f"| {name} | {_fmt(d.get('current_price'))} | {_fmt(d.get('median'))} | "
+                f"{_fmt(d.get('min'))} | {hours} | {float(d.get('save_pct') or 0):.1%} |")
+        add("")
+        add("> 时段仅作择时提示（advise）；真正的硬闸门是 `planner.material_price_caps` 里的单价上限，"
+            "现价超过上限就不买、等回落。")
+        add("")
 
     # risk
     add("## 6. 风险提示")
@@ -1259,18 +1629,25 @@ def save_plan(
         "warnings": plan.warnings,
         "options": [o.to_dict() for o in plan.options],
         "slots": {
-            fac: [{"output": o.output, "facility": o.facility,
-                   "profit_per_hour": round(o.profit_per_hour, 2), "score": round(o.score, 4)}
-                  for o in opts]
+            # 必须写完整 option（materials / craft_seconds / sell_price …）：
+            # 执行侧（Supervisor 的 plan_to_tasks）是从 plan.json 重建任务的，
+            # 早先只写 output/facility/score，导致制造任务 materials=[]、
+            # craft_seconds=0，提交后无法核对材料也判不出工时 → 一律
+            # 「提交后验证失败」（2026-11-20 14:18 实跑 2 个制造任务即如此）。
+            fac: [o.to_dict() for o in opts]
             for fac, opts in plan.slots.items()
         },
         "buy_list": [
             {"name": n.name, "qty": n.qty, "max_unit_price": n.max_unit_price,
-             "obtain": n.obtain, "via": n.via, "reason": n.reason}
+             "obtain": n.obtain, "via": n.via, "reason": n.reason,
+             "exchange_materials": getattr(n, "exchange_materials", []) or []}
             for n in plan.buy_list
         ],
         "quotes": {k: q.to_dict() for k, q in plan.quotes.items()},
         "windows": getattr(plan, "windows", {}) or {},
+        # 材料低价买入窗口（与 products 的 windows 同源：zxfps 近 72h 逐小时均价）。
+        # 必须落盘：GUI/控制器/采购任务都从这里读择时信息，否则只剩报告里有。
+        "material_windows": getattr(plan, "material_windows", {}) or {},
     }
     pj.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     pm.write_text(plan.report_md or "", encoding="utf-8")

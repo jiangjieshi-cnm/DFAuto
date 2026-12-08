@@ -118,8 +118,16 @@ def test_no_production_wiring() -> None:
     # 旧文件不得引用 supervisor/legacy_guard（5E 未接线）
     # 5E 授权后：GUI/统一守卫/Builder 是仅有的三处可引用 5E 符号的旧文件；
     # 阶段 6 scheduler.py 是新的 Plan→Task→Runtime 编排边界，显式加入白名单；
+    # 2026-11-22 custom_exec.py 是「自定义决策层清单 → Task」的同类编排边界
+    #   （只读 data/custom_layer_plan.json 调 converter.plan_to_tasks，
+    #     不点界面、不碰提交点，真正执行仍走 adapter→Services）；
     # 其余旧业务文件仍不得直接依赖 Supervisor（防止绕过 Services）。
-    allowed = {"gui.py", "gui_supervisor.py", "submit_guard.py", "scheduler.py"}
+    # 2026-11-23 resident.py：常驻循环本体（原 tools/custom_loop.py 搬进包内，
+    #   GUI「常驻循环」按钮与命令行共用）。它开工走的是 gui_supervisor.
+    #   build_gui_supervisor 这条已授权入口，不自己拼 Task/Runtime；
+    #   搬家前它在 tools/ 下，扫描范围外，所以一直没被列入白名单。
+    allowed = {"gui.py", "gui_supervisor.py", "submit_guard.py", "scheduler.py",
+               "custom_exec.py", "resident.py"}
     bad = []
     for p in (ROOT / "src").rglob("*.py"):
         if "supervisor" in p.parts or p.name in allowed:

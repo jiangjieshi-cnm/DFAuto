@@ -1,9 +1,9 @@
 {
- "mode": "off",
+ "mode": "enforce",
  "dirty_shutdown": false,
  "needs_unlock": false,
  "operator": "",
  "reason": "startup_effective",
- "changed_at": 1794754034.5445127,
- "last_clean_at": null
+ "changed_at": 1796672097.5982802,
+ "last_clean_at": 1796522986.2874851
 }

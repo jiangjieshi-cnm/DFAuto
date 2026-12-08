@@ -94,6 +94,14 @@ _KNOWN_VARIANTS = sorted({v.variant for v in AMMO_VARIANTS} | {
     "M995", "M855A1", "M856A1", "M193", "M62", "M80", "LS", "BS", "BT", "BP", "PP",
     "AP SX", "AP ST", "AP", "FMJ SX", "SS190", "SS193", "HT+", "R37.F", "RIP",
     "DVC12", "DBP10", "DVC12", "PS12B", "M903 SLAP", "PAB", "龙息弹", "鹿弹",
+} | {
+    # OCR 常把弹种里的空格吃掉（实机 "4.6x30mmAPSX*150"）：紧凑写法也必须是已知后缀，
+    # 否则 parse_ammo_name 会把后缀读成空 -> strict_match 一律 ambiguous/unknown_target。
+    re.sub(r"[\s\-_]", "", v).upper()
+    for v in {
+        "TAC-TX", "V-MAX", "SUB_3", "SUB_4", "AP SX", "AP ST", "FMJ SX",
+        "SS190", "SS193", "HT+", "R37.F", "M903 SLAP",
+    }
 }, key=len, reverse=True)
 
 _CALIBER_RE = re.compile(
@@ -109,6 +117,9 @@ _PUNCT = str.maketrans({"，": ",", "（": "(", "）": ")", "　": " ", "*": " "
 def _clean(text: str) -> str:
     s = unicodedata.normalize("NFKC", str(text or "")).translate(_PUNCT).upper()
     s = re.sub(r"\s+", " ", s).strip()
+    # 实机 OCR 把标题 "4.6x30mm AP SX" 读成 "AP 9 SX"（多读一个 9）。
+    # 只修这一个固定字形：不碰 TTV / TAC-TX 等任何弹种，避免放宽防混淆口径。
+    s = re.sub(r"\bAP\s*9\s*(SX|ST)\b", r"AP \1", s)
     return s
 
 
@@ -149,6 +160,8 @@ def parse_ammo_name(text: str) -> tuple[str, str] | None:
     # 弹种后缀：口径之后的部分，从已知后缀里找
     rest = s[m.end():]
     rest = _MM_BLK.sub("", rest)
+    # OCR 把 "4.6x30mmAPSX" 连成一个词；去掉单位 MM 才能让紧凑后缀 APSX 命中边界。
+    rest = rest.replace("MM", "")
     rest = re.sub(r"[^A-Z0-9+\-_. ]", " ", rest).strip()
     var = ""
     for known in _KNOWN_VARIANTS:
@@ -183,6 +196,20 @@ def by_canonical(name: str) -> AmmoVariant | None:
     return None
 
 
+def _exact_key(text: str) -> str:
+    """精确同名归一：仅用于 strict_match 的「完全同名直接放行」分支.
+
+    去掉品级/全新括号、标点、空格，保留中英文数字与 '+'（HT+ 等后缀需要）。
+    列表行 OCR 会把图标上的数量粘成 ``4.6x30mmAPSX*150``，*150 是数量不是弹种，
+    只在末尾出现时剥掉。除此之外**不做任何模糊/包含判断**，因此不会把
+    TTV 与 TAC-TX、HT 与 HT+ 归为同一个。
+    """
+    s = unicodedata.normalize("NFKC", str(text or ""))
+    s = re.sub(r"[\(（].*?[\)）]", "", s)
+    s = re.sub(r"\*\s*\d+\s*$", "", s.strip())
+    return re.sub(r"[^0-9a-zA-Z\u4e00-\u9fff+]", "", s).lower()
+
+
 def strict_match(target: str, candidate: str) -> tuple[bool, str]:
     """严格判断 candidate 是否就是要的 target 弹种.
 
@@ -191,26 +218,29 @@ def strict_match(target: str, candidate: str) -> tuple[bool, str]:
       reason  : matched / caliber_mismatch / variant_mismatch / ambiguous(候选缺后缀)
                 / unknown_target / not_ammo
     """
+    # 规范化后完全同名：直接放行。原实现要求目标必须先在 AMMO_VARIANTS 的
+    # 7 个 .300 BLK 变体里反查成功，导致 5.56/9x39/7.62 等全部口径即使与
+    # OCR 文本一字不差也返回 unknown_target（74 条工作台配方中 69 条选不中）。
+    # 这里只放行「字面完全等价」，防混淆语义仍由后续分支保证。
+    kt, kc = _exact_key(target), _exact_key(candidate)
+    if kt and kt == kc:
+        return True, "matched"
+
+    # 目标不必存在于 AMMO_VARIANTS：该表只登记了 .300 BLK 家族，旧实现把
+    # "4.6x30mm AP SX" 这类目标一律判成 unknown_target（即使口径+后缀都解析得出来）。
+    # 只要目标能解析出「口径 + 明确后缀」，就按口径/后缀严格比对。
     tgt_canon = canonical_name(target)
-    if tgt_canon is None:
-        # 兼容计划/任务里写成紧凑形式（如 "300BLKTTV"）的目标名：解析出 口径+后缀 后反查规范名
-        tp0 = parse_ammo_name(target)
-        if tp0 is None:
-            return False, "unknown_target"
-        cal0, var0 = tp0
-        for v in AMMO_VARIANTS:
-            if v.caliber == cal0 and v.variant.upper() == (var0 or "").upper():
-                tgt_canon = v.canonical
-                break
-        if tgt_canon is None:
-            return False, "unknown_target"
-    tp = parse_ammo_name(tgt_canon) or parse_ammo_name(target)
+    tp = parse_ammo_name(tgt_canon) if tgt_canon else None
     if tp is None:
-        return False, "not_ammo"
+        tp = parse_ammo_name(target)
+    if tp is None or not tp[1]:
+        return False, "unknown_target"
     t_cal, t_var = tp
     # 候选先做精确别名归一（例如 金.300BLK -> .300 BLK TAC-TX），再解析口径/弹种
     cand_canon = canonical_name(candidate)
-    cp = parse_ammo_name(cand_canon or candidate)
+    cp = parse_ammo_name(cand_canon) if cand_canon else None
+    if cp is None:
+        cp = parse_ammo_name(candidate)
     if cp is None:
         return False, "not_ammo"
     c_cal, c_var = cp
@@ -218,7 +248,12 @@ def strict_match(target: str, candidate: str) -> tuple[bool, str]:
         return False, "caliber_mismatch"
     if not c_var:
         return False, "ambiguous"
-    if c_var == t_var:
+    # OCR 对同一弹种可能给出 "AP SX" / "APSX" / "V-MAX" / "VMAX" 两种写法；
+    # 只统一空格/连字符/下划线，保留字母数字本身，TTV/TAC-TX/HT+/HT 仍严格区分。
+    def _variant_key(v: str) -> str:
+        return re.sub(r"[\s\-_]", "", v).upper()
+
+    if _variant_key(c_var) == _variant_key(t_var):
         return True, "matched"
     # 防止 TTV vs TAC-TX 这类"包含关系"误判
     return False, "variant_mismatch"

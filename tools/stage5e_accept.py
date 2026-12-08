@@ -312,7 +312,7 @@ def test_rollback_and_manifest() -> None:
         "tools/buy_coolant.py", "tools/sell_ttv.py", "tools/sell_verify_one.py",
         "tools/live_agent.py", "tools/live_cli.py", "tools/live_drive.py",
         "tools/screen_click.py", "tools/stage3_accept.py", "tools/stage4_accept.py",
-        "tools/stage5_accept.py", "tests/test_e2e_mock.py",
+        "tools/stage5_accept.py",
         "tests/test_supervisor_legacy_guard.py",
         # 阶段 6A：运行期日志初始化
         "src/dfauto/app.py",

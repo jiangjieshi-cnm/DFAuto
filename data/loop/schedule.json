@@ -1,0 +1,1797 @@
+{
+  "items": [
+    {
+      "id": "s1796308022461333_57",
+      "at": 1796307978.3965328,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "done",
+      "created_at": 1796308022.4613333,
+      "note": "工作台 完工领取",
+      "ticket": 1,
+      "done_at": 1796308176.8468869
+    },
+    {
+      "id": "s1796308022461333_58",
+      "at": 1796307978.3965328,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "done",
+      "created_at": 1796308022.4613333,
+      "note": "制药台 完工领取",
+      "ticket": 2,
+      "done_at": 1796308176.8468869
+    },
+    {
+      "id": "s1796308022461333_59",
+      "at": 1796307978.3965328,
+      "action": "claim",
+      "params": {
+        "facility": "armory"
+      },
+      "state": "done",
+      "created_at": 1796308022.4613333,
+      "note": "防具台 完工领取",
+      "ticket": 7,
+      "done_at": 1796308176.8468869
+    },
+    {
+      "id": "s1796308177393219_60",
+      "at": 1796308176.8570082,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 6,
+            "reason": "备料 6（3×2）− 有 0"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796308177.3932192,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796308533.4352403
+    },
+    {
+      "id": "s1796308177393219_61",
+      "at": 1796308176.8570082,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "高精数显卡尺",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796308177.3932192,
+      "note": "工作台 开工 4.6x30mm AP SX（含 3 项买入）",
+      "ticket": 17,
+      "done_at": 1796308907.3309515
+    },
+    {
+      "id": "s1796308177393219_62",
+      "at": 1796308176.8570082,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）",
+        "qty": 1,
+        "craft_seconds": 43200,
+        "buy": [
+          {
+            "name": "电子干扰器",
+            "qty": 3,
+            "reason": "备料 3（3×1）− 有 0"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796308177.3932192,
+      "note": "防具台 开工 DICH-9重型头盔（全新）（含 1 项买入）",
+      "ticket": 25,
+      "done_at": 1796309132.4008024
+    },
+    {
+      "id": "s1796318014414702_63",
+      "at": 1796317973.4676578,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型+高级燃料",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          },
+          {
+            "item": "高级燃料",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "海盗金币",
+            "qty": 1,
+            "reason": "兑换 机械工蜂模型 1 组要 1 − 有 0"
+          },
+          {
+            "name": "高级咖啡豆",
+            "qty": 1,
+            "reason": "兑换 机械工蜂模型 1 组要 1 − 有 0"
+          },
+          {
+            "name": "盒装挂耳咖啡",
+            "qty": 1,
+            "reason": "兑换 高级燃料 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796318014.414702,
+      "note": "兑换 机械工蜂模型×1组、高级燃料×1组（含 3 项买入）",
+      "ticket": 26,
+      "done_at": 1796318427.9306307
+    },
+    {
+      "id": "s1796319028206261_64",
+      "at": 1796319028.1747892,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型+高级燃料",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          },
+          {
+            "item": "高级燃料",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "海盗金币",
+            "qty": 1,
+            "reason": "兑换 机械工蜂模型 1 组要 1 − 有 0"
+          },
+          {
+            "name": "高级咖啡豆",
+            "qty": 1,
+            "reason": "兑换 机械工蜂模型 1 组要 1 − 有 0"
+          },
+          {
+            "name": "盒装挂耳咖啡",
+            "qty": 1,
+            "reason": "兑换 高级燃料 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796319028.2062612,
+      "note": "兑换 机械工蜂模型×1组、高级燃料×1组（含 3 项买入）",
+      "retry": true,
+      "ticket": 26,
+      "done_at": 1796319512.2889116
+    },
+    {
+      "id": "s1796322016580774_65",
+      "at": 1796321974.519332,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型+高级燃料",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          },
+          {
+            "item": "高级燃料",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "done",
+      "created_at": 1796322016.5807745,
+      "note": "兑换 机械工蜂模型×1组、高级燃料×1组",
+      "retry": true,
+      "ticket": 26,
+      "done_at": 1796322238.6182542
+    },
+    {
+      "id": "s1796324877055483_66",
+      "at": 1796324833.8256617,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "done",
+      "created_at": 1796324877.055483,
+      "note": "兑换 机械工蜂模型×1组",
+      "ticket": 27,
+      "done_at": 1796325028.4033403
+    },
+    {
+      "id": "s1796324877055483_67",
+      "at": 1796324833.8256617,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796324877.055483,
+      "note": "在卖窗内，立即上架",
+      "ticket": 4,
+      "done_at": 1796326368.0483723
+    },
+    {
+      "id": "s1796324877055483_68",
+      "at": 1796324833.8256617,
+      "action": "sell",
+      "params": {
+        "name": "4.6x30mm AP SX",
+        "category": "子弹",
+        "container": "拓展箱1",
+        "node": 1,
+        "row": 1,
+        "col": 0,
+        "横排": 1,
+        "竖排": 2,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "done",
+      "created_at": 1796324877.055483,
+      "note": "在卖窗内，立即上架",
+      "ticket": 15,
+      "done_at": 1796328609.1926363
+    },
+    {
+      "id": "s1796329419430063_69",
+      "at": 1796329379.4772584,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "done",
+      "created_at": 1796329419.430063,
+      "note": "兑换 机械工蜂模型×1组",
+      "ticket": 27,
+      "done_at": 1796329470.184391
+    },
+    {
+      "id": "s1796329419430063_70",
+      "at": 1796329379.4772584,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796329419.430063,
+      "note": "在卖窗内，立即上架；连败 1 次，0 分钟后重试",
+      "retry": true,
+      "ticket": 4,
+      "done_at": 1796329700.238286
+    },
+    {
+      "id": "s1796330300278396_71",
+      "at": 1796330300.2537377,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "done",
+      "created_at": 1796330300.2783964,
+      "note": "兑换 机械工蜂模型×1组",
+      "ticket": 27,
+      "done_at": 1796330364.3156793
+    },
+    {
+      "id": "s1796330300278396_72",
+      "at": 1796330300.2537377,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796330300.2783964,
+      "note": "在卖窗内，立即上架；连败 2 次，0 分钟后重试",
+      "retry": true,
+      "ticket": 4,
+      "done_at": 1796330646.2128243
+    },
+    {
+      "id": "s1796331288351563_73",
+      "at": 1796331246.227607,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "done",
+      "created_at": 1796331288.3515635,
+      "note": "兑换 机械工蜂模型×1组",
+      "ticket": 27,
+      "done_at": 1796331352.4681232
+    },
+    {
+      "id": "s1796332669218431_74",
+      "at": 1796332629.0066805,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "failed",
+      "created_at": 1796332669.218431,
+      "note": "兑换 机械工蜂模型×1组",
+      "ticket": 27,
+      "done_at": 1796332744.6931398
+    },
+    {
+      "id": "s1796332669218930_75",
+      "at": 1796332629.0066805,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796332669.2189307,
+      "note": "在卖窗内，立即上架；连败 3 次，0 分钟后重试",
+      "retry": true,
+      "ticket": 4,
+      "done_at": 1796333047.8052826
+    },
+    {
+      "id": "s1796334532056044_76",
+      "at": 1796334490.053906,
+      "action": "exchange",
+      "params": {
+        "item": "机械工蜂模型",
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ],
+        "buy": []
+      },
+      "state": "failed",
+      "created_at": 1796334532.056044,
+      "note": "兑换 机械工蜂模型×1组",
+      "retry": true,
+      "ticket": 27,
+      "done_at": 1796334621.9044504
+    },
+    {
+      "id": "s1796369217329319_71",
+      "at": 1796369174.2098272,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "高精数显卡尺",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796369217.3293195,
+      "note": "工作台 开工 4.6x30mm AP SX（含 3 项买入）",
+      "ticket": 17,
+      "done_at": 1796370129.8992088
+    },
+    {
+      "id": "s1796370661205394_73",
+      "at": 1796370619.8053453,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）",
+        "qty": 1,
+        "craft_seconds": 43200,
+        "buy": [
+          {
+            "name": "电子干扰器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "机械工蜂模型",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "done",
+      "created_at": 1796370661.205394,
+      "note": "防具台 开工 DICH-9重型头盔（全新）（含 1 项买入）（含兑换 1 项）",
+      "ticket": 25,
+      "done_at": 1796371388.4934347
+    },
+    {
+      "id": "s1796382065799525_71",
+      "at": 1796382019.4427667,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796382065.7995257,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796382482.4182966
+    },
+    {
+      "id": "s1796402615309945_72",
+      "at": 1796402570.6754756,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "done",
+      "created_at": 1796402615.3099458,
+      "note": "工作台 完工领取",
+      "ticket": 1,
+      "done_at": 1796402710.4211109
+    },
+    {
+      "id": "s1796402615309945_73",
+      "at": 1796402570.6754756,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796402615.3099458,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "ticket": 14,
+      "done_at": 1796403067.778469
+    },
+    {
+      "id": "s1796403068035873_63",
+      "at": 1796403068.0020602,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "高精数显卡尺",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796403068.035873,
+      "note": "工作台 开工 4.6x30mm AP SX（含 3 项买入）",
+      "ticket": 17,
+      "done_at": 1796403482.4931207
+    },
+    {
+      "id": "s1796403667801092_64",
+      "at": 1796403667.7834857,
+      "action": "exchange",
+      "params": {
+        "item": "高级燃料+钛合金",
+        "exchange": [
+          {
+            "item": "高级燃料",
+            "groups": 1
+          },
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "盒装挂耳咖啡",
+            "qty": 1,
+            "reason": "兑换 高级燃料 1 组要 1 − 有 0"
+          },
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796403667.8010921,
+      "note": "兑换 高级燃料×1组、钛合金×1组（含 3 项买入）",
+      "ticket": 28,
+      "done_at": 1796403954.621201
+    },
+    {
+      "id": "s1796404595039684_63",
+      "at": 1796404554.9520679,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796404595.0396845,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "retry": true,
+      "ticket": 14,
+      "done_at": 1796404876.983774
+    },
+    {
+      "id": "s1796406077003983_64",
+      "at": 1796406076.987712,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796406077.003983,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "retry": true,
+      "ticket": 14,
+      "done_at": 1796406406.4758978
+    },
+    {
+      "id": "s1796407045204894_65",
+      "at": 1796407006.723926,
+      "action": "sell",
+      "params": {
+        "name": "4.6x30mm AP SX",
+        "category": "子弹",
+        "container": "拓展箱1",
+        "node": 1,
+        "row": 1,
+        "col": 0,
+        "横排": 1,
+        "竖排": 2,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "done",
+      "created_at": 1796407045.2048943,
+      "note": "在卖窗内，立即上架",
+      "ticket": 15,
+      "done_at": 1796407384.5297887
+    },
+    {
+      "id": "s1796408206499148_66",
+      "at": 1796408206.4848535,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796408206.499148,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "retry": true,
+      "ticket": 14,
+      "done_at": 1796408482.026883
+    },
+    {
+      "id": "s1796410882052214_67",
+      "at": 1796410882.0382998,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796410882.0522144,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "retry": true,
+      "ticket": 14,
+      "done_at": 1796411223.3472602
+    },
+    {
+      "id": "s1796411443839087_68",
+      "at": 1796411402.5159826,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "done",
+      "created_at": 1796411443.839087,
+      "note": "制药台 完工领取",
+      "ticket": 2,
+      "done_at": 1796411870.835502
+    },
+    {
+      "id": "s1796411443839087_69",
+      "at": 1796411402.5159826,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796411443.839087,
+      "note": "在卖窗内，立即上架",
+      "ticket": 4,
+      "done_at": 1796412122.97375
+    },
+    {
+      "id": "s1796412161435819_70",
+      "at": 1796412122.9814932,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796412161.4358199,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796412664.0112264
+    },
+    {
+      "id": "s1796412722993711_71",
+      "at": 1796412722.9802108,
+      "action": "sell",
+      "params": {
+        "name": "精英防弹背心（全新）",
+        "category": "护甲",
+        "container": "主仓库",
+        "node": 0,
+        "row": 0,
+        "col": 0,
+        "横排": 1,
+        "竖排": 1,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "failed",
+      "created_at": 1796412722.9937115,
+      "note": "在卖窗内，立即上架；连败 1 次，0 分钟后重试",
+      "retry": true,
+      "ticket": 4,
+      "done_at": 1796412928.1948707
+    },
+    {
+      "id": "s1796414264461194_72",
+      "at": 1796414223.3540485,
+      "action": "exchange",
+      "params": {
+        "item": "钛合金",
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796414264.4611945,
+      "note": "兑换 钛合金×1组（含 2 项买入）",
+      "retry": true,
+      "ticket": 14,
+      "done_at": 1796414541.766355
+    },
+    {
+      "id": "s1796415100026657_73",
+      "at": 1796415100.0102282,
+      "action": "claim",
+      "params": {
+        "facility": "armory"
+      },
+      "state": "done",
+      "created_at": 1796415100.026657,
+      "note": "防具台 完工领取",
+      "ticket": 7,
+      "done_at": 1796415519.277745
+    },
+    {
+      "id": "s1796415766532874_74",
+      "at": 1796415766.5030298,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796415766.5328746,
+      "note": "防具台 开工 精英防弹背心（全新）（含 2 项买入）（含兑换 1 项）",
+      "ticket": 5,
+      "done_at": 1796416172.706696
+    },
+    {
+      "id": "s1796416772893671_75",
+      "at": 1796416772.8715253,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "高出力粉碎钳",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796416772.8936718,
+      "note": "防具台 开工 精英防弹背心（全新）（含 3 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796417365.0509772
+    },
+    {
+      "id": "s1796420672590335_76",
+      "at": 1796420617.963058,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796420672.590335,
+      "note": "防具台 开工 精英防弹背心（全新）（含 2 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796421287.131404
+    },
+    {
+      "id": "s1796424209681082_71",
+      "at": 1796424170.6767347,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          },
+          {
+            "name": "清新橘味能量凝胶",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796424209.681082,
+      "note": "防具台 开工 精英防弹背心（全新）（含 2 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796424628.9648254
+    },
+    {
+      "id": "s1796424209681082_72",
+      "at": 1796424170.6767347,
+      "action": "check",
+      "params": {},
+      "state": "done",
+      "created_at": 1796424209.681082,
+      "note": "交易行挂单/余额核对",
+      "ticket": 6,
+      "done_at": 1796424841.325704
+    },
+    {
+      "id": "s1796432444959188_71",
+      "at": 1796432402.5032716,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "done",
+      "created_at": 1796432444.9591887,
+      "note": "工作台 完工领取",
+      "ticket": 1,
+      "done_at": 1796432868.0433612
+    },
+    {
+      "id": "s1796432444959188_72",
+      "at": 1796432402.5032716,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796432444.9591887,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796433126.4524868
+    },
+    {
+      "id": "s1796433126797064_71",
+      "at": 1796433126.4552724,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "高精数显卡尺",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796433126.7970648,
+      "note": "工作台 开工 4.6x30mm AP SX（含 3 项买入）",
+      "ticket": 17,
+      "done_at": 1796433476.3626585
+    },
+    {
+      "id": "s1796436167933575_72",
+      "at": 1796436126.4671168,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796436167.9335752,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796436346.9598486
+    },
+    {
+      "id": "s1796440024342499_73",
+      "at": 1796439971.3017592,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796440024.3424993,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796440158.555948
+    },
+    {
+      "id": "s1796441584037593_74",
+      "at": 1796441584.0207758,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "done",
+      "created_at": 1796441584.0375931,
+      "note": "制药台 完工领取",
+      "ticket": 2,
+      "done_at": 1796441623.9723864
+    },
+    {
+      "id": "s1796441680261242_75",
+      "at": 1796441623.9757016,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796441680.2612426,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796441888.4981852
+    },
+    {
+      "id": "s1796443201800647_76",
+      "at": 1796443158.5668194,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796443201.8006477,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796443573.3923326
+    },
+    {
+      "id": "s1796446481412557_77",
+      "at": 1796446441.3471563,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796446481.4125578,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796446813.7731123
+    },
+    {
+      "id": "s1796446481412557_78",
+      "at": 1796446441.3471563,
+      "action": "check",
+      "params": {},
+      "state": "done",
+      "created_at": 1796446481.4125578,
+      "note": "交易行挂单/余额核对",
+      "ticket": 6,
+      "done_at": 1796447062.9649935
+    },
+    {
+      "id": "s1796449852649054_79",
+      "at": 1796449813.7884278,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "failed",
+      "created_at": 1796449852.6490543,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "retry": true,
+      "ticket": 5,
+      "done_at": 1796450217.059529
+    },
+    {
+      "id": "s1796491481516985_77",
+      "at": 1796491442.2397637,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "done",
+      "created_at": 1796491481.5169854,
+      "note": "工作台 完工领取",
+      "ticket": 1,
+      "done_at": 1796491637.0479424
+    },
+    {
+      "id": "s1796491481516985_78",
+      "at": 1796491442.2397637,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "done",
+      "created_at": 1796491481.5169854,
+      "note": "制药台 完工领取",
+      "ticket": 2,
+      "done_at": 1796491637.0479424
+    },
+    {
+      "id": "s1796491481516985_79",
+      "at": 1796491442.2397637,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "可编程处理器",
+            "qty": 1,
+            "reason": "兑换 钛合金 1 组要 1 − 有 0"
+          }
+        ],
+        "exchange": [
+          {
+            "item": "钛合金",
+            "groups": 1
+          }
+        ]
+      },
+      "state": "done",
+      "created_at": 1796491481.5169854,
+      "note": "防具台 开工 精英防弹背心（全新）（含 1 项买入）（含兑换 1 项）",
+      "ticket": 5,
+      "done_at": 1796492092.1651752
+    },
+    {
+      "id": "s1796492129516780_63",
+      "at": 1796492092.1701756,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796492129.5167804,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796492708.9198456
+    },
+    {
+      "id": "s1796492129516780_64",
+      "at": 1796492092.1701756,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "高精数显卡尺",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796492129.5167804,
+      "note": "工作台 开工 4.6x30mm AP SX（含 3 项买入）",
+      "ticket": 17,
+      "done_at": 1796493108.8522189
+    },
+    {
+      "id": "s1796495731813426_65",
+      "at": 1796495692.1741068,
+      "action": "exchange",
+      "params": {
+        "item": "高级燃料",
+        "exchange": [
+          {
+            "item": "高级燃料",
+            "groups": 1
+          }
+        ],
+        "buy": [
+          {
+            "name": "盒装挂耳咖啡",
+            "qty": 1,
+            "reason": "兑换 高级燃料 1 组要 1 − 有 0"
+          }
+        ]
+      },
+      "state": "done",
+      "created_at": 1796495731.8134267,
+      "note": "兑换 高级燃料×1组（含 1 项买入）",
+      "ticket": 18,
+      "done_at": 1796495894.1842098
+    },
+    {
+      "id": "s1796495731813426_66",
+      "at": 1796495692.1741068,
+      "action": "sell",
+      "params": {
+        "name": "4.6x30mm AP SX",
+        "category": "子弹",
+        "container": "拓展箱1",
+        "node": 1,
+        "row": 1,
+        "col": 0,
+        "横排": 1,
+        "竖排": 2,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "done",
+      "created_at": 1796495731.8134267,
+      "note": "在卖窗内，立即上架",
+      "ticket": 15,
+      "done_at": 1796496196.5215726
+    },
+    {
+      "id": "s1796513042269038_67",
+      "at": 1796513042.2420378,
+      "action": "check",
+      "params": {},
+      "state": "done",
+      "created_at": 1796513042.2690387,
+      "note": "交易行挂单/余额核对",
+      "ticket": 6,
+      "done_at": 1796513382.5210223
+    },
+    {
+      "id": "s1796521012186722_66",
+      "at": 1796521012.1657226,
+      "action": "claim",
+      "params": {
+        "facility": "armory"
+      },
+      "state": "done",
+      "created_at": 1796521012.1867225,
+      "note": "防具台 完工领取",
+      "ticket": 7,
+      "done_at": 1796521478.3910131
+    },
+    {
+      "id": "s1796521520720606_63",
+      "at": 1796521478.4040565,
+      "action": "craft",
+      "params": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796521520.7206068,
+      "note": "防具台 开工 精英防弹背心（全新）",
+      "ticket": 5,
+      "done_at": 1796521767.3230138
+    },
+    {
+      "id": "s1796522067358455_64",
+      "at": 1796522067.3469565,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "done",
+      "created_at": 1796522067.358455,
+      "note": "工作台 完工领取",
+      "ticket": 1,
+      "done_at": 1796522171.2484877
+    },
+    {
+      "id": "s1796522067358455_65",
+      "at": 1796522067.3469565,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "done",
+      "created_at": 1796522067.358455,
+      "note": "制药台 完工领取",
+      "ticket": 2,
+      "done_at": 1796522171.2484877
+    },
+    {
+      "id": "s1796522214271471_66",
+      "at": 1796522171.2584877,
+      "action": "craft",
+      "params": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "无菌敷料包",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "听诊器",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          },
+          {
+            "name": "纯净水",
+            "qty": 1,
+            "reason": "备料 3（3×1）− 有 2"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796522214.2714713,
+      "note": "制药台 开工 战地医疗箱（含 3 项买入）",
+      "ticket": 9,
+      "done_at": 1796522614.4218209
+    },
+    {
+      "id": "s1796522214271971_67",
+      "at": 1796522171.2584877,
+      "action": "craft",
+      "params": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX",
+        "qty": 1,
+        "craft_seconds": 28800,
+        "buy": [
+          {
+            "name": "角磨机",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          },
+          {
+            "name": "低级燃料",
+            "qty": 2,
+            "reason": "备料 6（3×2）− 有 4"
+          }
+        ],
+        "exchange": []
+      },
+      "state": "done",
+      "created_at": 1796522214.271971,
+      "note": "工作台 开工 4.6x30mm AP SX（含 2 项买入）",
+      "ticket": 17,
+      "done_at": 1796522986.5770683
+    },
+    {
+      "id": "s1796535025074603_68",
+      "at": 1796534982.5482085,
+      "action": "check",
+      "params": {},
+      "state": "done",
+      "created_at": 1796535025.0746033,
+      "note": "交易行挂单/余额核对",
+      "ticket": 6,
+      "done_at": 1796535186.303473
+    },
+    {
+      "id": "s1796535025074603_69",
+      "at": 1796542182.5482085,
+      "action": "sell",
+      "params": {
+        "name": "4.6x30mm AP SX",
+        "category": "子弹",
+        "container": "拓展箱1",
+        "node": 1,
+        "row": 1,
+        "col": 0,
+        "横排": 1,
+        "竖排": 2,
+        "qty": 0,
+        "unit_price": 0,
+        "note": ""
+      },
+      "state": "pending",
+      "created_at": 1796535025.0746033,
+      "note": "等到 15:29 卖窗",
+      "ticket": 15
+    },
+    {
+      "id": "s1796535025074603_70",
+      "at": 1796550687.3200145,
+      "action": "claim",
+      "params": {
+        "facility": "armory"
+      },
+      "state": "pending",
+      "created_at": 1796535025.0746033,
+      "note": "防具台 完工领取",
+      "ticket": 7
+    },
+    {
+      "id": "s1796535025074603_71",
+      "at": 1796551534.4178207,
+      "action": "claim",
+      "params": {
+        "facility": "pharmacy"
+      },
+      "state": "pending",
+      "created_at": 1796535025.0746033,
+      "note": "制药台 完工领取",
+      "ticket": 2
+    },
+    {
+      "id": "s1796535025074603_72",
+      "at": 1796551906.5745685,
+      "action": "claim",
+      "params": {
+        "facility": "workbench"
+      },
+      "state": "pending",
+      "created_at": 1796535025.0746033,
+      "note": "工作台 完工领取",
+      "ticket": 1
+    }
+  ]
+}

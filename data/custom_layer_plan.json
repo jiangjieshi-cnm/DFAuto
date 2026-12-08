@@ -1,0 +1,142 @@
+{
+  "generated_at": 1796672152.8347557,
+  "reserve_mult": 3,
+  "buy": [
+    {
+      "name": "低级燃料",
+      "qty": 6,
+      "reason": "备料 6（3×2）− 持有 0"
+    },
+    {
+      "name": "原木木板",
+      "qty": 3,
+      "reason": "备料 3（3×1）− 持有 0"
+    },
+    {
+      "name": "可编程处理器",
+      "qty": 1,
+      "reason": "兑换 1 组要用 1 − 持有 0"
+    },
+    {
+      "name": "听诊器",
+      "qty": 3,
+      "reason": "备料 3（3×1）− 持有 0"
+    },
+    {
+      "name": "无菌敷料包",
+      "qty": 6,
+      "reason": "备料 6（3×2）− 持有 0"
+    },
+    {
+      "name": "海盗弯刀",
+      "qty": 1,
+      "reason": "兑换 1 组要用 1 − 持有 0"
+    },
+    {
+      "name": "清新橘味能量凝胶",
+      "qty": 1,
+      "reason": "兑换 1 组要用 1 − 持有 0"
+    },
+    {
+      "name": "盒装挂耳咖啡",
+      "qty": 1,
+      "reason": "兑换 1 组要用 1 − 持有 0"
+    },
+    {
+      "name": "纯净水",
+      "qty": 3,
+      "reason": "备料 3（3×1）− 持有 0"
+    },
+    {
+      "name": "角磨机",
+      "qty": 6,
+      "reason": "备料 6（3×2）− 持有 0"
+    },
+    {
+      "name": "高出力粉碎钳",
+      "qty": 3,
+      "reason": "备料 3（3×1）− 持有 0"
+    },
+    {
+      "name": "高精数显卡尺",
+      "qty": 3,
+      "reason": "备料 3（3×1）− 持有 0"
+    }
+  ],
+  "exchange": [
+    {
+      "item": "高级燃料",
+      "need": 2,
+      "target": 2,
+      "hold": 0,
+      "groups": 1,
+      "trigger": "low",
+      "output_qty": 4,
+      "materials": [
+        {
+          "name": "盒装挂耳咖啡",
+          "qty": 1,
+          "buyable": true
+        },
+        {
+          "name": "海盗弯刀",
+          "qty": 1,
+          "buyable": true
+        }
+      ],
+      "buy_materials": 2
+    },
+    {
+      "item": "钛合金",
+      "need": 2,
+      "target": 2,
+      "hold": 0,
+      "groups": 1,
+      "trigger": "low",
+      "output_qty": 4,
+      "materials": [
+        {
+          "name": "可编程处理器",
+          "qty": 1,
+          "buyable": true
+        },
+        {
+          "name": "清新橘味能量凝胶",
+          "qty": 1,
+          "buyable": true
+        }
+      ],
+      "buy_materials": 2
+    }
+  ],
+  "craft": [
+    {
+      "facility": "pharmacy",
+      "facility_cn": "制药台",
+      "output": "战地医疗箱",
+      "output_qty": 1,
+      "batches": 1,
+      "craft_seconds": 28800,
+      "source": "oss"
+    },
+    {
+      "facility": "workbench",
+      "facility_cn": "工作台",
+      "output": "4.6x30mm AP SX",
+      "output_qty": 150,
+      "batches": 1,
+      "craft_seconds": 28800,
+      "source": "oss"
+    },
+    {
+      "facility": "armory",
+      "facility_cn": "防具台",
+      "output": "精英防弹背心（全新）",
+      "output_qty": 1,
+      "batches": 1,
+      "craft_seconds": 28800,
+      "source": "oss"
+    }
+  ],
+  "risks": []
+}

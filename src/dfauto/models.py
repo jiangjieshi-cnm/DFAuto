@@ -78,7 +78,11 @@ class MaterialNeed:
     qty: int
     max_unit_price: int                      # 可接受的最高单价
     obtain: str = "market"                   # market / exchange
-    via: list[str] = field(default_factory=list)   # 兑换所需材料
+    via: list[str] = field(default_factory=list)   # 兑换所需材料（可读文本）
+    # 兑换原料的结构化明细 [{"name":..., "qty":...}, ...]：
+    # obtain=exchange 时用于把「换这个材料需要的原料」展开成交易行买入任务，
+    # 否则开了兑换开关也会因仓库缺原料而换不出来。
+    exchange_materials: list[dict[str, Any]] = field(default_factory=list)
     reason: str = ""
 
 

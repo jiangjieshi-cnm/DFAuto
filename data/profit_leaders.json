@@ -1,0 +1,124 @@
+{
+  "snapshots": 15,
+  "first": "2026-11-18 02:50:12",
+  "last": "2026-11-21 14:07:38",
+  "method": "每快照按 profit_per_hour 取各设施前5，累计上榜次数",
+  "facilities": {
+    "工作台": [
+      {
+        "output": ".300 BLK TAC-TX",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "4.6x30mm AP SX",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "5.7x28mm SS190",
+        "hits": 14,
+        "total": 15
+      },
+      {
+        "output": "4.6x30mm AP ST",
+        "hits": 10,
+        "total": 15
+      },
+      {
+        "output": "5.45x39mm BT",
+        "hits": 7,
+        "total": 15
+      },
+      {
+        "output": "5.8x42mm DVC12",
+        "hits": 4,
+        "total": 15
+      },
+      {
+        "output": "7.62x39mm AP",
+        "hits": 4,
+        "total": 15
+      },
+      {
+        "output": "7.62x51mm M62",
+        "hits": 2,
+        "total": 15
+      }
+    ],
+    "制药台": [
+      {
+        "output": "M2肌肉注射剂",
+        "hits": 12,
+        "total": 15
+      },
+      {
+        "output": "战地医疗箱",
+        "hits": 9,
+        "total": 15
+      },
+      {
+        "output": "OE2战斗兴奋剂",
+        "hits": 8,
+        "total": 15
+      },
+      {
+        "output": "体能激活针",
+        "hits": 6,
+        "total": 15
+      },
+      {
+        "output": "感知激活针",
+        "hits": 6,
+        "total": 15
+      },
+      {
+        "output": "感知强化剂",
+        "hits": 4,
+        "total": 15
+      },
+      {
+        "output": "精密护甲维修包",
+        "hits": 2,
+        "total": 15
+      },
+      {
+        "output": "高级头盔维修组合",
+        "hits": 1,
+        "total": 15
+      }
+    ],
+    "防具台": [
+      {
+        "output": "重型突击背心",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "FS复合防弹衣",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "精英防弹背心",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "H09 防暴头盔",
+        "hits": 15,
+        "total": 15
+      },
+      {
+        "output": "Hvk-2防弹衣",
+        "hits": 14,
+        "total": 15
+      },
+      {
+        "output": "DICH-1战术头盔",
+        "hits": 1,
+        "total": 15
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@ game:
   maximize_on_start: false
   restore_window_on_exit: true
   fit_window_on_screen: true
+  force_foreground: true
 market:
   source_order:
   - zxfps
@@ -18,29 +19,85 @@ market:
   refresh_seconds: 600
   sell_discount: 0.98
   fee_rate: 0.13
+buy:
+  # 2026-12-04 用户口径：机械工蜂模型 及其兑换料（海盗金币 / 高级咖啡豆）
+  # 永远不进买入清单。代码里 loop_plan.NEVER_BUY 已经硬编这三个，这里是
+  # 追加名单（再加名字就会一起被拦），不是覆盖。
+  never_buy:
+  - 机械工蜂模型
+  - 海盗金币
+  - 高级咖啡豆
 planner:
   priority_items:
   - .300 BLK TTV
-  - .300BLK TTV
+  - 精英防弹背心
   min_profit_per_hour: 3000
   max_candidates: 60
   facility_slots:
-    workbench: 2
-    pharmacy: 2
-    armory: 2
-    tech: 2
+    workbench: 1
+    pharmacy: 1
+    armory: 1
+    tech: 0
   facility_levels:
     workbench: 3
     pharmacy: 3
     armory: 3
     tech: 3
   priority_boost: 1.35
-  # 每日窗口标的（材料最低价时段开工、成品最高价时段上架）
-  # 窗口标的会置顶到对应设施的第一个生产槽（当前：防具台 → 精英防弹背心）
+  daily_window_targets:
+  - 精英防弹背心
+  - .300 BLK TTV
+  disabled_facilities:
+  - tech
+  facility_locks:
+    pharmacy: 战地医疗箱
+    armory: 精英防弹背心
+  min_batch_profit: 25000
+  material_price_caps:
+    无菌敷料包: 38000
+    听诊器: 18000
+    # 2026-11-26 用户口径：现价低于 1000 的小件统一给 2000 上限，
+    # 避免几分钱的日内抖动把整批买入卡在闸门上（酸奶 945 vs 动态上限 937 就卡死过）。
+    酸奶: 2000
+    .50 AE HP: 2000
+    .357 Magnum HP: 2000
+    .45 ACP JHP: 2000
+    7.62x39mm T45M: 2000
+    5.45x39mm T: 2000
+    5.8x42mm DBP87: 2000
+    5.7x28mm SS197SR: 2000
+    9x19mm Pst: 2000
+    5.56x45mm FMJ: 2000
+    12 Gauge独头 GT: 2000
+    纯净水: 2400
+    航天冷却剂: 400000
+    高出力粉碎钳: 39000
+    盒装挂耳咖啡: 360000
+    海盗弯刀: 32000
+    可编程处理器: 78000
+    清新橘味能量凝胶: 46000
+  material_window_targets:
+  - 无菌敷料包
+  - 听诊器
+  - 纯净水
+  buy_whitelist:
+  - 航天冷却剂
+  - 无菌敷料包
+  - 听诊器
+  - 纯净水
+  - 原木木板
+  - 高出力粉碎钳
+  - 高级燃料
+  - 钛合金
+  - 盒装挂耳咖啡
+  - 海盗弯刀
+  - 可编程处理器
+  - 清新橘味能量凝胶
+  cap_cooldown_minutes: 30
   daily_window_priority: true
-  daily_window_targets: ["精英防弹背心"]
 automation:
-  dry_run: true
+  dry_run: false
+  assist: false
   auto_buy_materials: false
   max_actions_per_minute: 24
   action_delay_ms:
@@ -53,14 +110,194 @@ automation:
   max_consecutive_failures: 3
   craft_queue_size: 4
   idle_sleep_seconds: 600
-  # advise=只在日志提示最佳开工/上架窗口；enforce=不在窗口就延后该产物开工
-  # enforce 目前只作用于 daily_window_targets 里的产物（精英防弹背心），其它产物不受影响
   respect_daily_windows: enforce
+  respect_material_windows: advise
   trade_buy_limit: 3
   trade_sell_items: []
+  claim_income_daily: true
+  warehouse_sort_before_sell: true
+  enable_exchange: true
+sell_plan:
+  enabled: false  # 2026-11-22 自定义售卖接管：禁用旧 sell_plan，让 custom_sell（位置+品名核对）独占售卖，避免两者抢同一批库存重复挂单。旧 sell_plan 定价本身正常（TTV 在售最低价确为 7,027）
+  refresh_seconds: 600
+  no_stock_ttl_minutes: 30
+  hours_cache_minutes: 30
+  targets:
+  - name: .300 BLK TTV
+    mode: daily_window
+    qty: 0
+    window_rank: 4
+    undercut_pct: 0.0
+  - name: 精英防弹背心
+    mode: daily_window
+    qty: 0
+    window_rank: 4
+    undercut_pct: 0.0
+  - name: 战地医疗箱
+    mode: price_threshold
+    qty: 10
+    min_unit_price: 200000
+    check_interval_minutes: 60
+    undercut_pct: 0.0
+  check_timeout_seconds: 120
+# 自定义售卖清单（GUI「自定义售卖」页生成 data/custom_sell_list.json 后生效）
+# enabled=false 时全链路脚本完全不碰它；rehearse=true 只核对不点上架（推荐先演练）
+custom_sell:
+  enabled: true
+  rehearse: false
+  # 售卖窗口：advise=不等，按底线直接卖 / enforce=只在最佳卖窗上架
+  # 不填 = 跟随 custom_craft.respect_windows（2026-11-24 之前的老行为）
+  # 与开工分开：想"只在窗口卖"但今晚就要开工，就把这里设 enforce、开工那边留 advise
+  # 2026-11-25 用户口径：改成 enforce（只在最佳卖窗卖），但"底价闸"照旧先于卖窗——
+  # 到了窗口价不对一样不挂单（见下方 min_unit_price 与 execute_list 的 price_below_min）。
+  respect_windows: enforce
+  # 价格底线（单价）：低于它绝不挂单，宁可留着也不白菜价出。
+  # 未列出的物品回退 sell_plan.targets 里同名的 min_unit_price；都没有=不设底线
+  # （只剩「相对在售最低价崩塌 45%」那道闸）。
+  # 事故：2026-11-22 这条底线从未传给挂单函数（自定义售卖里 minp 写死 0），
+  # 58 个战地医疗箱按表单默认价 181,341 整批挂出（底线是 200,000）。
+  min_unit_price:
+    # 2026-11-25 用户口径（Q1=B）：只给医疗箱设底线；TTV 与背心**不设底线**，
+    # 按表单默认价（在售最低价）卖。原来只有医疗箱 200,000，高于当时在售价
+    # 187,011 → 到了卖窗也永远过不了底线，等于长期不卖。按参考价 ~93% 重设。
+    # 不设底线的两件仍有最后一道闸：相对在售最低价崩塌 45% 不挂（price_collapsed）。
+    战地医疗箱: 175000          # 参考 187,011；低于它宁可留着
+  # 上架前先回仓库页触发游戏的「进入仓库自动整理」（约 3 秒，只在有卖单时做）。
+  # 为什么：领取/合并会让物品挪格，位置核对会因为坐标过期而反复 not_found
+  # （2026-11-24 实跑：背心连续 13 次 not_found）。进不去不致命，继续按名字核对。
+  warehouse_sort: true
+# 自定义制造决策层（GUI「自定义制造层」页生成 data/custom_layer_plan.json 后生效）
+# enabled=true 时阶段4改从该清单生成买/造任务并交给 SupervisorRuntime 执行；
+# rehearse=true 只编排不提交（演练），确认无误后改 false 实跑。
+# 价格上限由 windows.dynamic_price_cap 动态算（最低价时刻前后1小时均值、3天平均），
+# 取不到才回退 planner.material_price_caps。低价格窗口判定不变。
+custom_craft:
+  enabled: true
+  rehearse: false
+  # 开工窗口判定：advise=只记录（照常开工）/ enforce=不在最佳窗口就延后开工
+  # 旧 planner 链路仍由 automation.respect_daily_windows 控制，互不影响
+  respect_windows: advise
+  # 固定价格上限：优先于动态算法。适用于基础价极低、动态上限会把正常涨幅全挡掉的
+  # 材料。原木木板（防弹背心材料）基础价约 4,000，动态算出 4,083，实机 4,200 就买
+  # 不进来（2026-11-22 13:07 任务 blocked）；按用户口径「5,000 以内全天随意买」。
+  price_cap_overrides:
+    原木木板: 5000
+    # 2026-11-23 14:00 医疗箱差 1 个听诊器：动态上限 16,366、最低挂价 17,221，
+    # 差 855 币卡住整批 8 小时不值得；给个仍能拦住天价的硬顶。
+    听诊器: 18000
+    # 2026-11-26 用户口径：现价低于 1000 的小件统一给 2000 上限，
+    # 避免几分钱的日内抖动把整批买入卡在闸门上（酸奶 945 vs 动态上限 937 就卡死过）。
+    酸奶: 2000
+    .50 AE HP: 2000
+    .357 Magnum HP: 2000
+    .45 ACP JHP: 2000
+    7.62x39mm T45M: 2000
+    5.45x39mm T: 2000
+    5.8x42mm DBP87: 2000
+    5.7x28mm SS197SR: 2000
+    9x19mm Pst: 2000
+    5.56x45mm FMJ: 2000
+    12 Gauge独头 GT: 2000
+    # 2026-11-28 用户口径：纯净水固定 3000。
+    # 动态算出 2,056、市价 2,103，差 47 币把战地医疗箱整批卡了 5 小时
+    # （和原木木板同一类问题：低价材料日间几十元抖动就过不去闸门）。
+    纯净水: 3000
+    # 2026-11-30 02:44 用户口径「硬上限 76000」。兑换料可编程处理器动态上限 75,533、
+    # 挂价 75,834，差 301 币就买不进 → 钛合金兑换卡住。给一个仍能拦住天价的硬顶。
+    可编程处理器: 76000
+    # 2026-12-02 18:35 用户口径「低级燃料 15000 固定限额」。
+    # 动态上限当时 14,214（4 天最低价邻域均值 13,412–15,412），正常挂价就能越线，
+    # AP SX 备料 6 个因此反复被 price_cap 拦下。固定 15000 覆盖动态值。
+    # 2026-12-03 00:15 上修到 15,500：11-30 实际挂过 15,412，15,000 仍会拦一次。
+    低级燃料: 15500
+  # 自动放宽（2026-12-03 用户口径：「低价格材料都做更高上限，别被几百块差价卡死」）
+  # 只作用于**没有人工钉死**的材料，规则是「买到近 3 天 90 分位价为止」，再夹两护栏：
+  #   下限：至少加 min_margin（管小件，角磨机 3,912 → 5,000）
+  #   上限：最多加 max_pct%（管尖峰，高出力粉碎钳 72h 冲到 46,543 只放到 36,500）
+  # 为什么不写死金额/百分比：写死金额对小件浪费、对大件不够；写死百分比会
+  # 让 945 的酸奶也要 +1,000（小件根本不缺那点），而中价件又常常差几百就卡死。
+  # 实测：低级燃料 14,099→15,500、电子干扰器 12,823→14,000、高精数显卡尺 14,908→16,000、
+  # 无菌敷料包 48,885→51,500、盒装挂耳咖啡 353,087→378,000、角磨机 3,912→5,000。
+  price_cap_widen:
+    enabled: true
+    min_margin: 1000       # 至少多给多少（小件保底）
+    min_pct: 6             # 至少多给百分之几（大件保底）
+    max_pct: 15            # 最多多给百分之几（拦尖峰）
+  # 读制造页材料持有量时，先逐个点开图标读品名，再配「持有/需要」数字。
+  # 为什么：数字式材料栏只有 N/M 没有名字，两种「需要 1」的材料换位就会被读反
+  # （2026-11-24 实跑：粉碎钳 3 读成 0 → 去买 59,863 的粉碎钳 → 卡死 10 小时）。
+  # 关掉=false 退回按图标顺序配（旧行为）。
+  holdings_bind_by_click: true
+# 常驻循环（tools/custom_loop.py + tools/dfauto_guard.py）：跨进程的排程/对账/让位
+# 与 full_econ_run 的区别：这里跑的是"待办时刻表"，关机再开能接着做。
+loop:
+  # 只有「一条待办都没有」时才按这个间隔空转（秒）。
+  # 有待办（例如 8 小时后的领取）时不再每 10 分钟醒一次，而是**直接睡到那件事**；
+  # 睡眠期间 F12/让位照旧 2 秒响应，清单文件改动 60 秒内会被发现并提前醒来重排。
+  idle_seconds: 1800
+  # 有待办就直接睡到那件（false = 退回旧行为：按 idle_seconds 切碎轮询）
+  sleep_to_next: true
+  # 完工后再等几秒去领，等游戏把「可领取」状态刷出来
+  claim_delay_seconds: 120
+  # 挂单/余额核对周期（秒）
+  check_interval_seconds: 21600
+  # 完整对账（含交易行）周期；每次启动强制做一次
+  full_reconcile_seconds: 21600
+  # 游戏不在前台超过 15 秒就暂停点击（不截图不抢焦点），回到游戏 20 秒后自动接上
+  yield_when_unfocused: true
+  # 是否按 data/custom_sell_list.json 自动上架
+  auto_sell: true
+  # 失败退避（2026-11-24）：0 = 永不放弃，6 小时内持续尝试；>0 才在窗口内彻底暂停。
+  # 间隔按连败次数递增：10/20/30… 分钟，封顶 60 分钟，不会每 10 分钟白烧界面。
+  fail_limit: 0
+  fail_window_hours: 6
+  fail_backoff_minutes: 10
+  fail_backoff_max_minutes: 60
+  # ---- 批次状态机（2026-11-28 用户口径）----
+  # 买入不再逐项查「交易记录 → 购买记录」：那页是累计流水、只显示 5 行、要翻页，
+  # 只能证明"累计变多了"，证明不了"这一单成了"；价格栏 OCR 一抖就判成没买到，
+  # 下一轮重排再买一次（海盗弯刀连买 3 次就是这么来的）。
+  # 新链路：买完直接看**使用处**（配方详情「持有 N」）够不够；
+  # 每成功读到一次持有量记一次对账，**跨轮累计**，第 max_audits 次之后不再买。
+  batch_fsm:
+    # false = 完全回到旧行为（逐项查购买记录 + 读不到就按账本推演买）
+    enabled: true
+    # 第 3 次对账之后不再买（= 最多 2 轮买入）。想买 3 轮就设 4。
+    max_audits: 3
+    # 价格拦截（单价/总价超上限）的项：不计次数、本批不再重买，等价格回落
+    price_cap_no_retry: true
+    # 整批差额全被价格拦时的出路（2026-11-28 用户口径）：
+    # 先把上限放宽 relax_pct% 试买一次；买不到（或又超限）就停运转人工，
+    # 不再无限对账——旧逻辑 parked 优先于 onhold，导致医疗箱批次卡 5 小时。
+    relax_pct: 5
+    relax_onhold_minutes: 60
+    # 拦截记录过期重试（分钟）：超过这个时间就不再当"已拦"，下一轮重新报价。
+    # 为什么需要：parked 原来没有任何解除机制，本批内永久封死——纯净水改成
+    # 固定 3000 之后，旧的 parked 记录还会让它继续买不到。0 = 永不过期（旧行为）。
+    park_ttl_minutes: 30
+    # true = 退回旧判据（逐项查「交易记录→购买记录」核对累计数量）
+    verify_buy_records: false
+  # 卖单失败后的固定重试间隔（分钟，不递增）。2026-11-25 用户口径：
+  # 「在卖窗内每 10 分钟重试，直到卖出」。卖窗常只有 1–2 小时，
+  # 按普通退避递增到 60 分钟，一个窗口里只能试两次。
+  sell_retry_minutes: 10
+  # 每设施保持几批在制。留空 = 只「领取 + 售卖」，不会主动花钱开新批次。
+  # 2026-11-23 夜班：用户要求"一直运行到早上10点，两轮制造两轮收获"，
+  # 故三台各 1 批。开工前会实读配方面板「持有 N」，只买真正缺的料。
+  # 2026-11-23 13:40 用户要求继续制造：三台各 1 批（8 小时后完工，约 21:40）
+  keep_batches: {工作台: 1, 防具台: 1, 制药台: 1}
+  # 每设施每天最多开工批次（防止配置写错导致无限造）
+  max_batches_per_day: 4
+  # 备料倍数（2026-11-25 用户口径）：这批需要 n，目标库存 3n，已有 m 就买 3n−m；
+  # 3n−m ≤ 0 不进买入清单。价格不合适的单子没成交时，下一轮对账后 m 变了会重算。
+  # 1 = 旧行为（只备这一批的量）。改这里同时影响「生成计划」与循环内的补料。
+  reserve_mult: 3
 safety:
+  live_trading: true
   max_spend_per_hour: 3000000
   max_spend_per_session: 20000000
-  allow_market_sell: false
-  allow_market_buy: false
+  allow_market_sell: true
+  allow_market_buy: true
+  allow_department_exchange: true
+  allow_craft: true
   pause_on_unknown_screen: true

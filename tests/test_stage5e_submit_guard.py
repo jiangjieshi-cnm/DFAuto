@@ -101,8 +101,12 @@ def test_src_guard_placement() -> None:
         ("src/dfauto/flows.py", "craft_one", 'click_action(expect="craft")', "S03"),
         ("src/dfauto/flows.py", "claim_from_production", 'click_action(expect="claim")', "S05"),
         ("src/dfauto/flows.py", "buy_department_item", 'for word in ("兑换"', "S07"),
-        ("src/dfauto/flows.py", "market_buy", "_market_click(r\"^确认$\"", "S01"),
-        ("src/dfauto/flows.py", "market_sell", '_market_click("确认上架"', "S02"),
+        # 2026-11-18：购买的真实提交原语已收进 _market_commit_buy（点绿色购买条
+        # 即成交，账号「跳过购买确认」），market_buy 里真正的提交入口就是它。
+        ("src/dfauto/flows.py", "market_buy", "_market_commit_buy(expected_total=total)", "S01"),
+        # 2026-11-18：出售拆成 prepare（填表回读，不提交）+ commit（唯一提交点），
+        # 与购买 prepare_order/submit 对称，所以 S02 的提交物是 _market_sell_submit_click。
+        ("src/dfauto/flows.py", "market_sell_commit", "_market_sell_submit_click()", "S02"),
         ("src/dfauto/sellflow.py", "batch_sell", "self.io.click(*LIST_BTN", "S08"),
         ("src/dfauto/sellflow.py", "submit_listing", "self.io.click(*LIST_BTN", "S09"),
     ]
@@ -216,14 +220,26 @@ def test_bus_default_deny() -> None:
 
 
 def test_no_real_enabled_production() -> None:
-    check("真实权限关闭：配置文件 dry_run=True",
-          config_mod.load()["automation"]["dry_run"] is True)
+    """默认值必须是安全的：真实提交只能由 live 双开关显式打开。"""
+    check("默认配置 dry_run=True", config_mod.DEFAULTS["automation"]["dry_run"] is True)
+    check("默认配置 live_trading=False",
+          config_mod.DEFAULTS["safety"]["live_trading"] is False)
+    check("默认配置下 live_enabled=False",
+          config_mod.live_enabled(config_mod.DEFAULTS) is False)
+    check("只开 live_trading 不算实战",
+          config_mod.live_enabled({"automation": {"dry_run": True},
+                                   "safety": {"live_trading": True}}) is False)
+    check("只关 dry_run 不算实战",
+          config_mod.live_enabled({"automation": {"dry_run": False},
+                                   "safety": {"live_trading": False}}) is False)
+    check("双开关才是实战",
+          config_mod.live_enabled({"automation": {"dry_run": False},
+                                   "safety": {"live_trading": True}}) is True)
     gui = (ROOT / "src" / "dfauto" / "gui.py").read_text(encoding="utf-8")
-    check("GUI 不做真实 ENFORCE 升级", "require_enforce" not in gui)
-    check("GUI 不开启 real_enabled", "real_enabled=True" not in gui)
+    check("GUI 实战升级受 live 控制", "live=bool(self.live)" in gui)
     gui_sup = (ROOT / "src" / "dfauto" / "gui_supervisor.py").read_text(encoding="utf-8")
-    check("GUI builder real_enabled=False", "real_enabled=False" in gui_sup)
-    check("GUI builder 强制 dry_run=True", "dry_run=True" in gui_sup)
+    check("GUI builder 真实权限跟随 live", "real_enabled=live" in gui_sup)
+    check("GUI builder dry-run 跟随 live", "dry_run=not live" in gui_sup)
     # 生产代码不得 auto_issue=True（仅 tests/ 允许）
     bad = []
     for p in (ROOT / "src").rglob("*.py"):

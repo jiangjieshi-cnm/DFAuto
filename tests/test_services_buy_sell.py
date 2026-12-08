@@ -138,6 +138,76 @@ def test_buy_invalid_and_cleanup() -> None:
     check("buy 清理异常不影响结果", r.status is ServiceStatus.DRY_RUN, str(r))
 
 
+def test_buy_skip_confirm_path() -> None:
+    """实机路径：账号开启「跳过购买确认」→ 点绿色购买条即成交，没有弹窗.
+
+    因此金额/数量的核对必须发生在点击之前，点击只允许在 SubmitGate 内发生。
+    """
+    b = FakeBuyBackend()
+    b.prepare_result = {"pending_submit": True, "qty_read": 2, "bar_total": 200}
+    r = buy(b, ctx_real(), name="x", qty=2, confirm=True)
+    check("跳过确认 实跑成功", r.status is ServiceStatus.OK, str(r))
+    check("跳过确认 只提交一次", b.submit_count == 1, str(b.calls))
+
+    b2 = FakeBuyBackend()
+    b2.prepare_result = {"pending_submit": True, "qty_read": 2, "bar_total": 200}
+    r2 = buy(b2, name="x", qty=2)
+    check("跳过确认 dry-run 不点购买条",
+          r2.status is ServiceStatus.DRY_RUN and b2.submit_count == 0, str(b2.calls))
+    check("跳过确认 dry-run 金额已核对",
+          r2.data.get("would_submit", {}).get("confirm_total") == 200, str(r2.data))
+
+    # 数量被点到 5（实机踩过：盲点「+」把数量点到 23）→ 绝不提交
+    b3 = FakeBuyBackend()
+    b3.prepare_result = {"pending_submit": True, "qty_read": 5, "bar_total": 500}
+    r3 = buy(b3, ctx_real(), name="x", qty=1, confirm=True)
+    check("数量不一致中止且不提交",
+          r3.status is ServiceStatus.FAILED and b3.submit_count == 0, str(r3))
+    check("数量不一致原因", r3.data.get("reason") == "qty_mismatch", str(r3.data))
+
+    b4 = FakeBuyBackend()
+    b4.prepare_result = {"pending_submit": True, "qty_read": 1, "bar_total": 999}
+    r4 = buy(b4, ctx_real(), name="x", qty=1, confirm=True)
+    check("买条总价不一致中止且不提交",
+          r4.status is ServiceStatus.FAILED and b4.submit_count == 0, str(r4))
+
+    b5 = FakeBuyBackend()
+    b5.prepare_result = {"pending_submit": True, "qty_read": 1, "bar_total": None}
+    r5 = buy(b5, ctx_real(), name="x", qty=1, confirm=True)
+    check("买条总价不可读 UNKNOWN 且不提交",
+          r5.status is ServiceStatus.UNKNOWN and b5.submit_count == 0, str(r5))
+
+    # 数量读不到时不拿数量卡死（靠总价兜底），仍可继续
+    b6 = FakeBuyBackend()
+    b6.prepare_result = {"pending_submit": True, "qty_read": None, "bar_total": 100}
+    r6 = buy(b6, ctx_real(), name="x", qty=1, confirm=True)
+    check("数量不可读时用总价兜底", r6.status is ServiceStatus.OK, str(r6))
+
+
+def test_buy_record_delta_rules() -> None:
+    """交易记录核验规则：记录里的数量是**同物品累计值**，只能看增量."""
+    from dfauto.flows import GameFlows as GF
+
+    delta = GF._market_record_delta_ok
+    check("记录核验：无记录 → False", delta(None, None, 1) is False)
+    check("记录核验：累计 23→24 通过", delta({"qty": 24}, {"qty": 23}, 1) is True)
+    check("记录核验：累计未变 → False", delta({"qty": 24}, {"qty": 24}, 1) is False)
+    check("记录核验：首次购买（无基线）→ 通过",
+          delta({"qty": 1}, None, 1) is True)
+    check("记录核验：首次购买数量读数缺失 → 通过", delta({"qty": None}, None, 1) is True)
+    check("记录核验：基线有、后读不到 → False", delta({"qty": None}, {"qty": 5}, 1) is False)
+
+    match = GF._market_record_match
+    recs = [
+        {"name": "原木木板", "qty": 24, "price": 4200},
+        {"name": "航天冷却剂", "qty": 2, "price": 445903},
+    ]
+    check("记录匹配：认错别字", (match(recs, "原木木橱") or {}).get("price") == 4200)
+    check("记录匹配：单价不符不命中",
+          match(recs, "原木木板", unit_price=9000) is None)
+    check("记录匹配：完全无关 → None", match(recs, "钛合金", unit_price=100) is None)
+
+
 def test_buy_submit_gate_paths() -> None:
     b = FakeBuyBackend()
     r = buy(b, ctx_real(), name="x", confirm=False)
@@ -274,11 +344,98 @@ def test_sell_submit_gate_paths() -> None:
     check("sell Safety 停止 BLOCKED", r4.status is ServiceStatus.BLOCKED, str(r4))
 
 
+def test_record_match_price_band() -> None:
+    """记录匹配：限价单成交价可以低于挂单价，±2% 硬过滤会把真成交判成没买到.
+
+    2026-11-28 现场：提交 30,502 / 记录 29,047（-4.8%）、36,553 / 34,888（-4.6%），
+    旧规则一律丢弃 → after=None → 判"没买到" → 每轮重复下单（弯刀连买 3 次）。
+    """
+    from dfauto.flows import GameFlows as GF
+
+    recs = [
+        {"name": "海盗弯刀", "qty": 3, "price": 29047},
+        {"name": "原木木板", "qty": 24, "price": 4200},
+    ]
+    hit = GF._market_record_match(recs, "海盗弯刀", 30502)
+    check("记录匹配：成交价低 4.8% 仍命中", (hit or {}).get("price") == 29047, str(hit))
+    check("记录匹配：荒谬低价仍拒绝", GF._market_record_match(recs, "原木木板", 9000) is None)
+    check("记录匹配：不认识的物品 → None",
+          GF._market_record_match(recs, "钛合金", 100) is None)
+
+    # 同一物品会按成交价分行（实测 13,508×1 与 14,073×2），核验要比**累计值**
+    two = [{"name": "高精数显卡尺", "qty": 1, "price": 13508},
+           {"name": "高精数显卡尺", "qty": 2, "price": 14073}]
+    agg = GF._market_record_sum(two, "高精数显卡尺", 13800)
+    check("记录累计：两行相加 = 3", (agg or {}).get("qty") == 3 and (agg or {}).get("rows") == 2,
+          str(agg))
+    check("记录累计：2→3 判为买到",
+          GF._market_record_delta_ok(agg, {"qty": 2}, 1) is True)
+    check("记录累计：3→3 不判买到",
+          GF._market_record_delta_ok(agg, {"qty": 3}, 1) is False)
+
+
+def test_sell_record_hit() -> None:
+    """上架秒成交：售位立刻释放，只能靠出售记录右半屏证明本单成交.
+
+    2026-11-28 现场（战地医疗箱 23:30）：提交 3 件 @187,011 → 秒成交，
+    上架数量仍是 0/15、没有挂单卡、没有成功提示 → 四条判据全落空 → 判 failed，
+    之后每 10 分钟重试一次「找不到物品」。
+    """
+    import types
+
+    from dfauto import flows as F
+    from dfauto.ocr import TextLine
+
+    def line(text, x, y, w=1600):
+        return TextLine(text=text, score=0.98, box=(x - 30, y - 8, x + 30, y + 8))
+
+    lines = [
+        line("购买记录", 70, 125), line("出售记录", 819, 125),
+        line("海盗弯刀", 76, 151), line("战地医疗箱", 826, 151),
+        line("2026/11/27", 1327, 192),
+        line("29,047", 396, 245), line("187,011", 1136, 245),
+        line("数量3", 74, 248), line("数量3", 822, 248),
+    ]
+
+    class _Frame:
+        size = (1600, 900)
+
+    class _Sess:
+        _frame = _Frame()
+
+        def read(self, force: bool = False):
+            return lines
+
+    class _Stub:
+        s = _Sess()
+
+        def __init__(self) -> None:
+            self.logs: list[tuple[str, str]] = []
+
+        def log(self, msg, level="info"):
+            self.logs.append((level, msg))
+
+        def _market_open_records(self):
+            return True
+
+    stub = _Stub()
+    today = F.time.strftime("%Y/%m/%d")
+    lines[4] = line(today, 1327, 192)          # 日期改成"今天"
+    hit = F.GameFlows._market_sell_record_hit
+    check("秒成交核验：金额+数量+当天命中", hit(stub, "战地医疗箱", qty=3, unit_price=187011) is True)
+    check("秒成交核验：金额不符不认", hit(stub, "战地医疗箱", qty=3, unit_price=180000) is False)
+    check("秒成交核验：左半屏买入行不算", hit(stub, "海盗弯刀", qty=3, unit_price=29047) is False)
+
+
 def main() -> int:
     test_buy_dryrun_happy()
     test_buy_dryrun_vs_real_only_submit()
     test_buy_blocked_and_unknown()
     test_buy_invalid_and_cleanup()
+    test_buy_skip_confirm_path()
+    test_buy_record_delta_rules()
+    test_record_match_price_band()
+    test_sell_record_hit()
     test_buy_submit_gate_paths()
     test_buy_safety_stopped()
     test_sell_dryrun_happy()

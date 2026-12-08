@@ -27,11 +27,14 @@ class ServiceStatus(str, Enum):
 
     OK = "ok"
     DRY_RUN = "dry_run"
+    # ASSIST：完整流程执行到提交点，但**不提交**、也不清理现场，留给人工点最后一下。
+    ASSIST = "assist"
     BLOCKED = "blocked"
     UNKNOWN = "unknown"
     FAILED = "failed"
 
 
+# ASSIST 不算成功：没有提交、没有结果，只是“停在提交点”。
 _SUCCESS = (ServiceStatus.OK, ServiceStatus.DRY_RUN)
 
 
@@ -87,6 +90,10 @@ class SubmitDecision:
     def dry_run(self) -> bool:
         return self.status is ServiceStatus.DRY_RUN
 
+    @property
+    def assist(self) -> bool:
+        return self.status is ServiceStatus.ASSIST
+
 
 @dataclass(frozen=True)
 class SubmitOutcome:
@@ -117,6 +124,8 @@ class SubmitGate:
         "buy": "allow_market_buy",
         "sell": "allow_market_sell",
         "exchange": "allow_department_exchange",
+        # 制造此前没有授权键，导致无论配置如何都恒为 False（永远无法授权）。
+        "craft": "allow_craft",
     }
 
     def __init__(
@@ -127,11 +136,15 @@ class SubmitGate:
         dry_run: bool | None = None,
         business_allow: dict[str, bool] | None = None,
         hooks: Any = None,
+        assist: bool = False,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.cfg = cfg or {}
         self.safety = safety
         self._dry_run = True if dry_run is None else bool(dry_run)
+        # ASSIST 只在 dry-run 下有意义：停在提交点不提交、不做清理，由人工点确认。
+        # 它**不会**让闸门走真实提交分支，因此不改变 5E 的安全不变量。
+        self._assist = bool(assist)
         # 显式覆盖（测试/受限场景），优先于 config
         self.business_allow = dict(business_allow or {})
         # 阶段 5B：可选提交钩子（默认 None = 阶段 4 行为不变；由 L5 注入检查点记录）
@@ -147,13 +160,20 @@ class SubmitGate:
     def set_dry_run(self, value: bool) -> None:
         self._dry_run = bool(value)
 
+    @property
+    def assist(self) -> bool:
+        """是否处于「半自动」：仍干跑，但保留现场等人工提交。"""
+        return bool(self._assist and self._dry_run)
+
+    def set_assist(self, value: bool) -> None:
+        self._assist = bool(value)
+
     def allow_flag(self, business: str) -> bool:
         if business in self.business_allow:
             return bool(self.business_allow[business])
         key = self._ALLOW_KEYS.get(business)
         if not key:
-            # 没有市场授权开关的业务（制造提交/领取）没有默认授权，
-            # 真实提交必须由调用方显式 business_allow 授权。
+            # 未登记授权键的业务：默认不授权，必须由调用方显式 business_allow 打开。
             return False
         return bool((self.cfg.get("safety") or {}).get(key, False))
 
@@ -187,6 +207,11 @@ class SubmitGate:
                                       f"安全阀已停止: {exc}", False, payload)
 
         if self._dry_run:
+            if self._assist:
+                return SubmitDecision(
+                    True, ServiceStatus.ASSIST,
+                    "assist：流程已到提交点，程序不提交、保留现场等待人工确认",
+                    False, payload)
             return SubmitDecision(True, ServiceStatus.DRY_RUN,
                                   "dry_run=true：执行完整业务编排，提交动作被闸门拦截",
                                   False, payload)
@@ -226,10 +251,11 @@ class SubmitGate:
             business, action, payload, confirm=confirm,
             blocked_reason=blocked_reason, unknown_reason=unknown_reason, cost=cost,
         )
-        if decision.status is ServiceStatus.DRY_RUN:
+        if decision.status in (ServiceStatus.DRY_RUN, ServiceStatus.ASSIST):
+            reason = (decision.reason if decision.status is ServiceStatus.ASSIST
+                      else "dry_run：完整流程已执行，提交动作被拦截（未点击提交）")
             return SubmitOutcome(
-                ServiceStatus.DRY_RUN, False,
-                "dry_run：完整流程已执行，提交动作被拦截（未点击提交）",
+                decision.status, False, reason,
                 verify="not_run", data={"would_submit": decision.payload},
             ), decision
         if not decision.allowed:
@@ -345,11 +371,13 @@ class ServiceContext:
         perception: Any = None,
         business_allow: dict[str, bool] | None = None,
         hooks: Any = None,
+        assist: bool = False,
         logger: Callable[[str, str], None] | None = None,
     ) -> "ServiceContext":
         cfg = cfg or {}
         gate = SubmitGate(cfg, safety=safety, dry_run=dry_run,
-                          business_allow=business_allow, hooks=hooks)
+                          business_allow=business_allow, hooks=hooks,
+                          assist=assist)
         return cls(cfg=cfg, gate=gate, dry_run=gate.dry_run,
                    perception=perception, logger=logger)
 

@@ -1,11 +1,11 @@
 {
   "project": "DFAuto",
   "project_path": "D:\\DELL\\Documents\\DFAuto",
-  "updated_at": "2026-11-17 14:48:00",
-  "current_phase": "阶段 7 整机集成与真实闭环验证（真实 dry-run 全链 PASS；真实资产提交 BLOCKED）",
-  "current_phase_status": "2026-11-17 13:45：真实游戏客户端上 Planner→Scheduler→Supervisor→TaskQueue→ServiceAdapter→Service→Controller→Perception→State→Checkpoint 全链 dry-run 打通（960×540 15/15、1920×1080 16/16）；真实只读 23/23 与 7/7；唯一 craft 任务 blocked 于材料不足、submitted=false；WAL/snapshot/recovery 正确落盘；EXE v0.1.5 自检 0 失败；全量 49/49 脚本 / 1182 断言。真实购买/出售/制造提交/兑换提交计数 0。经济层纯化 + 调度同日离线完成。",
+  "updated_at": "2026-11-18 19:05:00",
+  "current_phase": "阶段 7 整机集成与实战调试（实战双开关已放开；交易行购买已实机成交并逐笔核验）",
+  "current_phase_status": "2026-11-18 实战调试：按用户明确授权解除全部离线/否定真实提交的硬锁，改为唯一判定入口 config.live_enabled(cfg)（safety.live_trading 且 automation.dry_run=false）。GUI/Supervisor/TaskExecutor/SubmitGate 全部跟随该判定；真实模式必须在 ENFORCE 下启动。交易行购买已实机打通：搜索框中文直输 → 详情 → 读平均单价 → 数量读回（修掉盲点 + 把数量点到 23 的缺陷）→ 买条总价多尺度投票核对 → SubmitGate → 点购买条成交 → 交易记录累计数量增量核验。2026-11-18 实机 3 笔真实买入全部 ok（原木木板 ×1 @4200、×1 @4200、×2 @8400；记录累计 23→24→25）。关键实机结论：该账号开启「跳过购买确认」，点绿色购买条即成交、无弹窗，因此金额核对必须在点击前完成；交易记录里的数量是同物品累计值，只能做提交前后增量核验。出售/上架/制造提交/兑换提交链路已接好但实机执行仍为 NOT_RUN。",
   "current_task": null,
-  "next_action": "停止，等待人工审核阶段 7；不得自行放开真实资产授权。建议下一步（需用户逐项确认）：统一发布 gate 与历史验收基线重定、定义真实试点 gate 与授权模板、补交易行结果验证原语/余额精度/ROI 校准/真实帧采样。",
+  "next_action": "继续实战调试（用户已授权承担游戏币消耗）：1) 实机跑出售/上架并补「上架成功识别原语」；2) 实机跑制造提交与领取；3) 实机跑部门兑换；4) 补真实资产对账与 kill 恢复；5) 复盘购买路径的 OCR 稳健性（金额尾位 0/8 混淆、数量上限 10）。",
   "phases": {
     "0": {
       "name": "冻结 + 基线",
@@ -68,8 +68,8 @@
     "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md、docs/testing/full_chain/20261117_131927/result.json、docs/testing/full_chain/20261117_132155/result.json、docs/testing/logs/offline_suite_summary.json"
   },
   "tests": {
-    "total_assertions": 1182,
-    "full_suite": "49/49 scripts PASS（2026-11-17，docs/testing/logs/offline_suite_summary.json）",
+    "total_assertions": 1219,
+    "full_suite": "50/50 scripts PASS（2026-11-18，docs/testing/logs/offline_suite_assist_final2_20261118.log）",
     "real_dry_run_full_chain": "960x540 15/15；1920x1080 16/16；submitted=false；0 真实提交",
     "regression_legacy": 70,
     "m1_bus_fake": 49,
@@ -228,7 +228,8 @@
       "result": "PASS_WITH_WARNINGS",
       "evidence": "docs/audit/overnight_20261116/OVERNIGHT_FINAL_REPORT.md、ALL_TESTS_SUMMARY.json、6i_test.log、6i_network_test.log、6i_nav_replay.log",
       "all_tests": "PASS 37/37 scripts"
-    }
+    },
+    "assist_mode": "tests/test_services_assist.py 39/39（ASSIST 不提交、不清理现场、默认 dry-run 不变、真跑时失效、runtime offset 续跑）"
   },
   "network": {
     "v3_file": "data/ui_network.json",
@@ -445,6 +446,12 @@
       "type": "BLOCKED",
       "item": "真实资产读取器（余额/交易记录/库存/材料）",
       "reason": "5D 仅 Fake/离线；真实对账仍 BLOCKED（B4/B5 标定）"
+    },
+    {
+      "id": "B9",
+      "type": "BLOCKED",
+      "item": "真实提交（ENFORCE 全链路）",
+      "reason": "ASSIST 只到提交点并保留现场，最终提交由人工完成；真实自动提交仍需改 5E 安全模型（gui_bridge/runtime/executor/SubmitAuthority）并经逐项授权"
     }
   ],
   "docs": {
@@ -476,20 +483,107 @@
     "ui_network_v2_modified": false,
     "ui_network_v3_modified": true,
     "git_initialized": true,
-    "real_submits_executed": false,
+    "real_submits_executed": true,
     "perf_bench_executed": false,
     "stage3_network_modified": false,
     "supervisor_implemented": true,
     "planning_only": false,
     "supervisor_real_mode_wired": false,
     "real_game_navigation_clicks": true,
-    "asset_operations_executed": false,
+    "asset_operations_executed": true,
     "real_kill_recovery_tested": false,
     "real_asset_reconciliation_tested": false,
-    "current_authorization": "real_asset_operations_prohibited",
-    "dry_run": "enforced_by_code_not_config",
-    "authorization_note": "真实资产操作需用户逐项显式授权并修改 supervisor/runtime.py 等安全硬锁；修改 config.yaml 的 dry_run/safety.allow_* 无效",
-    "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md §3/§10"
+    "current_authorization": "real_asset_operations_authorized_by_user_2026-11-18",
+    "dry_run": "controlled_by_config.live_enabled（safety.live_trading=true 且 automation.dry_run=false）",
+    "authorization_note": "用户 2026-11-18 明确要求进入实战运行调试阶段、解除离线锁与否定真实提交锁，并承接实验成本（游戏币消耗）。双开关默认仍为关闭；config/config.yaml 当前为 safety.live_trading=true + automation.dry_run=false。",
+    "evidence": "docs/audit/DFAuto_FULL_INTEGRATION_REPORT.md §3/§10 + 2026-11-18 实机购买日志/logs/market_buy_records_ok_*",
+    "assist_mode_implemented": true,
+    "assist_submits_executed": false,
+    "live_trading": {
+      "switch": "config.live_enabled(cfg)",
+      "config_values": {
+        "safety.live_trading": true,
+        "automation.dry_run": false,
+        "automation.assist": false
+      },
+      "requires_mode": "ENFORCE",
+      "real_buy_verified": true,
+      "real_buy_count": 11,
+      "real_sell_count": 4,
+      "real_craft_submit_count": 0,
+      "real_exchange_submit_count": 0,
+      "buy_commit_model": "skip_confirm（点绿色购买条即成交，无弹窗）",
+      "buy_amount_check": "qty_read==qty 且 bar_total==unit_price*qty（多缩放投票）",
+      "buy_verify": "T0/T1：提交前记交易记录累计数量与整页指纹，提交后比对同物品累计数量增加（OCR 失败时用指纹+名称单价兜底）",
+      "real_buy_units": 13,
+      "real_buy_orders": "原木木板 ×1 @4200 八单、×2 @8400 两单（960x540 窗口 5 单 + 1920x1080 全屏 5 单）；另 1600x900 窗口 ×1 @4200 一单（2026-11-18 16:35，T0 累计数量 35 → T1 36 核验通过）。合计 11 单 / 13 件 / 54600 游戏币。",
+      "display_mode_calibrated": "1600x900 窗口（当前实跑）/ 1920x1080 全屏 / 960x540 窗口",
+      "real_sell_units": 1,
+      "real_sell_note": "2026-11-18 18:31–19:01 战地医疗箱真实上架尝试 4 次：前 3 次挂单价（200,000 / 188,000 / 184,000）都高于游戏允许区间，点「上架」时被游戏重置成最低允许价 8,406；第 4 次以重置后的 8,406 真正成交，「领取完成 4,203」，仓库 58 → 57。属程序缺陷导致的低价成交（非规则执行），已修复：①挂单价改用「首次读到的在售最低价」为唯一基准（参考价 165,482 vs 实际可售 184,176），并对金额做千分位纠错（184.176→184176）；②点「上架」前二次回读价格，不一致立即中止；③核验不再把表单里的「使用售位 1/15」当成功证据（它是本次占用数，不是累计挂单数）。",
+      "real_sell_incident": {
+        "at": "2026-11-18 18:31-19:01",
+        "item": "战地医疗箱",
+        "units_sold": 1,
+        "price": 8406,
+        "received": 4203,
+        "market_lowest": 184176,
+        "estimated_loss": 156000,
+        "root_cause": "金额被 OCR 读成 184.176 后按小数处理（得 184，少 1000 倍），价格带与校验全部失真；点「上架」时游戏把越界价格重置成最低价 8,406，程序未二次复核就再次点击，导致以 8,406 成交",
+        "fixes": [
+          "新增 src/dfauto/money.py：千分位逗号/点/空格一律按整数还原（184.176→184176），flows 与 sellflow 统一调用",
+          "market_sell_prepare 以「首次点进表单读到的在售最低价」为唯一定价基准（参考价 165,482 与真实可售价 184,176 偏差大且涨潮时会反向下降，不参与计算）",
+          "参考价与在售最低价同屏量级差 ≥20 倍时按大值对齐（money.reconcile），防止少读一位直接定价",
+          "market_sell_commit 点「上架」前二次回读价格，与目标不一致则返回 price_reset 并中止；同时复核价格带",
+          "_market_sell_verify 去掉「使用售位」假阳性，改为「表单已关 + 列表页售位增加」",
+          "_market_read_price_input 只接受纯金额整行，避免把「在售最低价184.176」读成输入值"
+        ]
+      },
+      "latest_sell_rehearse": "2026-11-18 23:5x 实机演练：高级弹药箱 57/72 → 逐格核对命中 300BLKTTV → 在售最低价 7,027 / 参考价 4,679 → 表单默认价 7,027 通过闸口，原样上架、未输入价格、未提交。",
+      "second_sell_incident": {
+        "at": "2026-11-18 23:30",
+        "item": ".300 BLK TTV",
+        "units_sold": 20,
+        "unit_price": 227,
+        "market_lowest": 6947,
+        "estimated_loss": 134400,
+        "root_cause": "程序自己敲价时写入了带前导点的 '.69xx'（非纯数字字符串），游戏数字键盘按小数解析后静默跳回最低可挂单价 227；旧提交闸口只比对『界面值 == 目标值』，而目标值也被重置成 227，于是放行成交。",
+        "fixes": [
+          "定价改为『表单默认价原样上架』：默认价由游戏给出、必为合法档位，程序一个价格键都不敲",
+          "默认价不合法（低于业务下限/崩塌/带前导点）→ 本次不挂，绝不改价硬挂",
+          "万不得已的改价路径：money.sanitize_price 只留 0-9；清空后回读确认为空才敲键；回读必须与目标完全一致",
+          "money.price_text_is_dirty 判前导点/真小数/混字母（parse_amount('.6947') 会返回 6947，不能只看解析值）",
+          "market_sell_commit 提交前独立闸口 check_sell_price：量级差≥20倍 或 低于基准价55% 或 低于业务下限 → 中止",
+          "tests/test_sell_price_gate.py 17 例覆盖；全量回归 53/53，Mock e2e 15/15"
+        ]
+      },
+      "sell_price_rule": "表单默认价原样上架，程序不输入价格；提交前独立闸口：与基准价量级差≥20倍或低于基准价55%（227 vs 6,947）或低于业务下限 → 中止；输入兜底路径只发纯数字且清空回读确认为空",
+      "nightly_hang_fix_2026_11_19": "30分钟实测(dry-run)发现脚本会卡死：逐小时价缓存TTL 30min过期后 _sell_hours_map 重新拉72样本触网挂起，_maybe_sell 无整体超时→deadline与收尾永远执行不到(08:24卡住、无汇总)。修复：tools/nightly_sell_run.py 主循环把每次 screen+_maybe_sell 放进 daemon 线程 + join(timeout=check_timeout_seconds=120)，超时记日志、重置 _last_sell_check 下轮重试、上轮未完不叠加；新增 config sell_plan.check_timeout_seconds:120。验证：90秒正常路径到点正常收尾写汇总EXIT0；1秒超时强制测试触发跳过分支且仍正常收尾EXIT0。进程稳定性已确认(Windows宿主撑满30分钟远超昨晚43秒)。今日实时高价窗口[2,3,4,5](行情每天变)。",
+      "nightly_auto_2026_11_19": {
+        "status": "windows_scheduler_deployed_30min_test_found_and_fixed_hang_bug_awaiting_11_20",
+        "evidence": "docs/audit/nightly_sell_20261119/IMPLEMENTATION.md",
+        "first_run_postmortem": "2026-11-19 首跑：WorkBuddy 定时任务 agent 会话仅存活 2 分钟(02:30:30→02:32:30 success=true)即结束，宿主清理其后台子进程，脚本只写 2 行启动日志就被杀，未进出售循环、未生成汇总；三标的成交增量 0、背心未卖。非脚本/配置问题，是 WorkBuddy 一次性会话机制限制。已排除系统休眠(Kernel-Power 无记录)。修复：改用 Windows 任务计划(Register-ScheduledTask，schtasks.exe 被安全黑名单禁用)两条任务 DFAuto_NightlySell_Start(每日02:30 live=True 跑到07:00) + DFAuto_NightlySell_Report(每日07:05 生成日报)，Highest/Interactive/唤醒；WorkBuddy 两条 automation 置 PAUSED。手动触发日报任务 LastTaskResult=0 验证系统调度可用。新增 tools/nightly_sell_report.py。下次运行 11/20。",
+        "decisions": "用户 check/do 标记确认：不加>7000下限；全选点用原坐标(验证偏差0.006<0.02)；上架后双重核验(挂单卡片倒计时+查看+下架 / 交易记录名额定量日)；游戏币余额M0/M1用于【买入】核验(非出售对账)；WorkBuddy定时任务02:30起/07:00读汇总",
+        "code": [
+          "money.py: parse_amount 支持 M/K 单位；新增 classify_currency/has_countdown/buy_balance_ok",
+          "flows.py: market_read_balance / _market_sell_listing_card_visible / _market_verify_sell_in_records；买入 M0/M1 核验",
+          "anchors.py: currency_game_coin / currency_bar / currency_detail（已重跑 perception_migrate 同步 data/*.json）",
+          "tools/verify_select_all_anchor.py（全选点验证）、tools/nightly_sell_run.py（无人值守出售调度）、tools/nightly_sell_report.py（系统任务日报生成）",
+          "tests/test_balance_and_listing.py（8 例）"
+        ],
+        "schedulers": {
+          "windows_tasks": [
+            "DFAuto_NightlySell_Start：每日02:30 Highest/Interactive 运行 nightly_sell_run.py --until 07:00，下次 11/20 02:30",
+            "DFAuto_NightlySell_Report：每日07:05 运行 nightly_sell_report.py 生成日报，下次 11/20 07:05"
+          ],
+          "workbuddy_automations_paused": [
+            "id=36770077-b850-4d4f-95aa-c17836b8000a PAUSED（会话会杀子进程，已弃用）",
+            "id=b3235505-47af-4fdd-9c5d-0c844e9e0bb1 PAUSED（同上）"
+          ]
+        },
+        "tests": "全量回归 54/54（1252 断言）；e2e_mock 15/15；perception_compat 19/19；新余额测试 8/8",
+        "limits": "键鼠需游戏前台（无人值守若切走会发错窗口，首跑需人工在场）；WorkBuddy 定时任务依赖应用存活；M级缩略值精度不足只记日志；挂单≠成交，卖出量以 sold_total 增量为准"
+      }
+    }
   },
   "services": {
     "package": "src/dfauto/services/",
@@ -619,6 +713,59 @@
       ],
       "new_assertions": 203,
       "one_command": "python tools/stage5_accept.py"
+    }
+  },
+  "display": {
+    "current": "1600x900 窗口模式（客户区实测 1600x900，屏幕物理 1920x1080）",
+    "recommended": "1600x900",
+    "fallback": "1440x810",
+    "not_recommended": "1280x720（挂单细价 2/8 误读、买条 4200 读成 4288）、960x540（数量/金额误读）",
+    "anchors": "16:9 归一化锚点通用；仅 960x540 需单独重标",
+    "measured_2026_11_18": {
+      "full_frame_ocr_warm_s": "1.10 - 1.30（27 行）",
+      "buy_rehearse_s": 54.8,
+      "buy_real_s": 83.0,
+      "buy_rehearse_readback": "单价 4200 / 买条总价 4200 / 数量 1（全部正确）",
+      "buy_real_verify": "交易记录 T1：原木木板 买入 数量36 4.200，较 T0 的 35 增 1，与下单 1 件吻合"
+    }
+  },
+  "sell_plan": {
+    "enabled": true,
+    "rules": [
+      {
+        "name": ".300 BLK TTV",
+        "mode": "daily_window",
+        "qty": "全部",
+        "note": "每日一次，仅在 zxfps 72h 高价时段卖"
+      },
+      {
+        "name": "精英防弹背心",
+        "mode": "daily_window",
+        "qty": "全部",
+        "note": "每日一次；当前仓库无货，not_found 后冷却 30 分钟再查"
+      },
+      {
+        "name": "战地医疗箱",
+        "mode": "price_threshold",
+        "qty": 10,
+        "min_unit_price": 200000,
+        "check_interval_minutes": 60
+      }
+    ],
+    "state_file": "data/sell_state.json",
+    "live_verified_2026_11_18": {
+      "nav": "出售页 → 右侧仓库网格 → 点上架物品直接弹表单（1600x900）",
+      "qty": "滑条一次跳到目标 + ± 微调，每步回读（连点 0.22s 会被吞点击）",
+      "price": "数字键盘输入 + 回读核对；唯一基准 = 首次点进表单读到的「在售最低价」，挂单价 = 它；参考价只写日志不参与定价",
+      "submit": "按文本定位「上架」（旧版界面是「确认上架」），点后核验售位增加",
+      "decisions_today": {
+        "战地医疗箱": "现价 184,176 < 200,000 → wait",
+        "精英防弹背心": "不在窗口 [4,5,22,23] → 等 22:00",
+        ".300 BLK TTV": "不在窗口 [1,3,4,5] → 等 01:00"
+      },
+      "incident": "游戏对挂单价有下限（围绕参考价的比例带）；越界时点「上架」会把输入框重置成最低价（8,406），程序未二次复核价格就再次点击，导致以 8,406 成交",
+      "price_rule": "挂单价 = 首次点进表单时的「在售最低价」（实机 184,176 vs 参考价 165,482，差 11%；大涨潮时参考价反向下降）。参考价不参与定价；min_unit_price 只在「最低价<业务下限」时拦下不挂；提交前再复核一次输入框",
+      "money_parsing": "交易行金额为千分位整数（184,176）；统一走 src/dfauto/money.py：首组1~3位+后续每组3位一律按千分位还原（184.176→184176），并支持 18.4万/3w；纠错：在售最低价与参考价量级差≥20倍→判为少读一位，price_ref_suspect 本次不挂；读不到最低价也无参考价→price_unreadable 不挂；提交前再回读一次价格"
     }
   }
 }

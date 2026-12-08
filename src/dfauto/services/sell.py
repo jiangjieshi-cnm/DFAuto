@@ -113,9 +113,20 @@ class SellService:
         submit_info = outcome.to_dict()
         steps.append({"step": "submit_gate", "decision": decision.status.value,
                       "submit": submit_info})
-        if not outcome.submitted:
+        assist = bool(getattr(self.ctx.gate, "assist", False))
+        if not outcome.submitted and not assist:
             self._close_form()
             steps.append({"step": "close_form_cleanup"})
+        elif assist:
+            steps.append({"step": "assist_hold",
+                          "note": "上架表单已填好，保留现场，等待人工点击上架"})
+        if outcome.status is ServiceStatus.ASSIST:
+            return make_result(self.business, self.action, ServiceStatus.ASSIST,
+                               "assist：上架表单已填好并核对，等待人工点击「上架」",
+                               data={"steps": steps, "form": form,
+                                     "would_submit": payload, "assist": True},
+                               evidence={"gate": submit_info},
+                               submit=submit_info, duration_ms=ms_since(start))
         if outcome.status is ServiceStatus.DRY_RUN:
             return make_result(self.business, self.action, ServiceStatus.DRY_RUN,
                                outcome.reason,

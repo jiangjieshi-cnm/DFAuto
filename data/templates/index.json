@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-11-15T16:35:16",
+ "generated_at": "2026-12-04T03:31:45",
  "client_size": [
   960,
   540
@@ -83,6 +83,160 @@
     23
    ],
    "calibrated": true,
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "quartermaster_ref.advanced_fuel": {
+   "native": "docs/audit/matching_experiment_20261117/quartermaster_ref_cache/advanced_fuel.png",
+   "native_size": [
+    86,
+    74
+   ],
+   "calibrated": false,
+   "source": "medical_collection_clipboard_20261117",
+   "category": "material",
+   "label_zh": "高级燃料",
+   "use": "quartermaster_exchange_ref",
+   "crop_box": [
+    112,
+    318,
+    198,
+    392
+   ],
+   "sha256": "D1E8648A8D1CE76421596F84BB5F9CBE207B2EEB1ECA824E10E573472C1581F3",
+   "note": "军需处医疗部门-收集品页小罐燃料；自匹配1.000，实机复验0.9954；仅960x540该页验证，未覆盖其它页签/分辨率。"
+  },
+  "quartermaster_ref.titanium_alloy": {
+   "native": "docs/audit/matching_experiment_20261117/quartermaster_ref_cache/titanium_alloy.png",
+   "native_size": [
+    125,
+    80
+   ],
+   "calibrated": false,
+   "source": "medical_collection_clipboard_20261117",
+   "category": "material",
+   "label_zh": "钛合金",
+   "use": "quartermaster_exchange_ref",
+   "crop_box": [
+    530,
+    210,
+    655,
+    290
+   ],
+   "sha256": "E0EDED29E97E4A087FDFCD785645ED0E7B92378EC750647C3A8519359CDBB822",
+   "note": "军需处医疗部门-收集品页银色金属板；自匹配1.000，实机复验0.9815；仅960x540该页验证，未覆盖其它页签/分辨率。"
+  },
+  "sell_ref.elite_vest": {
+   "native": "docs/audit/sell_medical_box_20261117/template_cache/vest_icon.png",
+   "native_size": [
+    95,
+    82
+   ],
+   "calibrated": false,
+   "label_zh": "精英防弹背心（全新）",
+   "use": "sell_grid",
+   "crop_box": [
+    650,
+    100,
+    745,
+    182
+   ],
+   "sha256": "E735A714DE0E379BB05FE0148B11D4C004D3C66A6F02B61E9C289A6AE0A3265B",
+   "source": "02_sell_page.png 主仓库第一行第一个背心",
+   "note": "仅960x540出售页验证；大图标2x2格。"
+  },
+  "sell_ref.medical_box": {
+   "native": "docs/audit/sell_medical_box_20261117/template_cache/medical_box_icon.png",
+   "native_size": [
+    55,
+    49
+   ],
+   "calibrated": false,
+   "label_zh": "医疗箱/战地医疗箱",
+   "use": "sell_grid",
+   "crop_box": [
+    626,
+    100,
+    681,
+    149
+   ],
+   "sha256": "94D194F844B45FE24004A10AF767D308ACFBAB9A914D497E35DF2E3E604C332B",
+   "source": "source_sell_page.png 红框左上角第一个格子",
+   "note": "仅960x540出售页当前滚动位置验证；离线16格全命中score=1.0。"
+  },
+  "post_listing.listing_card": {
+   "native": "post_listing_ref_cache/listing_card.png",
+   "native_size": [
+    430,
+    77
+   ],
+   "crop_box": [
+    45,
+    88,
+    475,
+    165
+   ],
+   "calibrated": false,
+   "category": "composite",
+   "label_zh": "整张挂单卡片：物品名+x2+图标+价格+倒计时+查看/下架",
+   "sha256": "80445CAC936774D0DA37FE6ED137EA6C61036833ABA24B6B1596D7A82AEE48B2",
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "post_listing.listing_actions": {
+   "native": "post_listing_ref_cache/listing_actions.png",
+   "native_size": [
+    90,
+    54
+   ],
+   "crop_box": [
+    330,
+    98,
+    420,
+    152
+   ],
+   "calibrated": false,
+   "category": "action",
+   "label_zh": "查看/下架按钮+倒计时：挂单成功最强判据（下架按钮仅挂单后出现）",
+   "sha256": "64AC257AC5751F544216A45575D589D07BD43BDFEFBAB39E443AFE971D5319B1",
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "post_listing.listing_count": {
+   "native": "post_listing_ref_cache/listing_count.png",
+   "native_size": [
+    82,
+    18
+   ],
+   "crop_box": [
+    38,
+    68,
+    120,
+    86
+   ],
+   "calibrated": false,
+   "category": "counter",
+   "label_zh": "上架数量 1/15：售位占用变化",
+   "sha256": "A366C8E0DE77417467056285E4C625AEEECE747FF6356BC1AABB1055FE088ABA",
+   "source": "data/templates",
+   "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
+  },
+  "post_listing.listing_icon": {
+   "native": "post_listing_ref_cache/listing_icon.png",
+   "native_size": [
+    90,
+    60
+   ],
+   "crop_box": [
+    120,
+    100,
+    210,
+    160
+   ],
+   "calibrated": false,
+   "category": "icon",
+   "label_zh": "卡片内战地医疗箱图标",
+   "sha256": "294D1BD89A4295D3E4BB3DE57DCF417CC132DB77C5563B7E6CF45132EC307BD5",
    "source": "data/templates",
    "note": "物品图标模板（出售页 13:08 实机验证；其它页面未验证）"
   }

@@ -187,8 +187,14 @@ class GameSession:
         lo, hi = self.cfg["automation"]["action_delay_ms"]
         time.sleep(random.uniform(lo, hi) / 1000.0)
 
-    def click_norm(self, nx: float, ny: float, button: str = "left", tag: str = "") -> None:
-        """点击归一化坐标（相对客户区）."""
+    def click_norm(self, nx: float, ny: float, button: str = "left", tag: str = "",
+                   jitter: int | None = None) -> None:
+        """点击归一化坐标（相对客户区）.
+
+        ``jitter=None`` 走 config ``automation.click_jitter_px``（默认 2px，模拟人手）；
+        传 ``0`` 则**精确点固定点位**。数量滑块必须传 0：出售数量滑条 600 格只占
+        约 177px，每格 0.3px，±2px 抖动等于 ±6 格，实测因此停在 579/600 补不齐。
+        """
         if self.stopped.is_set():
             raise SessionError("已停止")
         if not self._rate_ok():
@@ -197,9 +203,10 @@ class GameSession:
         if not self.ensure_window():
             raise SessionError("窗口丢失")
         x, y = self.win.client_to_screen(nx, ny)
-        jitter = int(self.cfg["automation"].get("click_jitter_px", 2))
-        x += random.randint(-jitter, jitter)
-        y += random.randint(-jitter, jitter)
+        j = int(self.cfg["automation"].get("click_jitter_px", 2)) if jitter is None else int(jitter)
+        if j > 0:
+            x += random.randint(-j, j)
+            y += random.randint(-j, j)
         self._actions.append(time.time())
         if self.dry_run:
             self._emit(f"[干跑] 点击 ({nx:.3f},{ny:.3f}) -> ({x},{y}) {tag}", "debug")
@@ -232,7 +239,8 @@ class GameSession:
             return
         if not self.ensure_window():
             raise SessionError("窗口丢失")
-        self.win.foreground()
+        if not winio.is_foreground(self.win):
+            self.win.foreground()
         winio.key_tap(key)
         self.invalidate()
         self._delay()
@@ -295,6 +303,101 @@ class GameSession:
         for ch in str(text):
             self.key_ascii(ch)
         return True
+
+    def paste_text(self, text: str) -> bool:
+        """把任意文本（含中文）经剪贴板粘贴到当前焦点输入框.
+
+        交易行搜索框必须支持中文，而 ``type_ascii`` 只能发 ASCII 键码，
+        所以中文走「写剪贴板 + Ctrl+V」。
+        """
+        if not text:
+            return False
+        if self.stopped.is_set():
+            raise SessionError("已停止")
+        if not self._rate_ok():
+            self._emit("动作频率超限，暂停 2s", "warning")
+            time.sleep(2.0)
+        if not self.ensure_window():
+            raise SessionError("窗口丢失")
+        if self.dry_run:
+            self._emit(f"[干跑] 粘贴文本 {text!r}", "debug")
+            return True
+        self._actions.append(time.time())
+        self.win.foreground()
+        if not winio.set_clipboard_text(str(text)):
+            self._emit("写剪贴板失败", "warning")
+            return False
+        # 粘贴期间摘掉 IME：中文态下 Ctrl+V 可能被输入法截走，粘出半截或脏字符
+        with winio.ime_off(self.win):
+            winio.paste()
+        self.invalidate()
+        time.sleep(random.uniform(0.15, 0.30))
+        return True
+
+    def type_unicode(self, text: str, delay: float | None = None) -> bool:
+        """用 KEYEVENTF_UNICODE 直输文本（中文可用，绕过输入法/键盘布局）.
+
+        ``delay``：每个字符之间的间隔。默认 0.015s 连发很快，但游戏的搜索框
+        实测吃不住（2026-11-30 00:56：7 个字只进了头一个「清」），需要时传大一点。
+        """
+        text = str(text or "")
+        if not text:
+            return False
+        if self.stopped.is_set():
+            raise SessionError("已停止")
+        if not self._rate_ok():
+            self._emit("动作频率超限，暂停 2s", "warning")
+            time.sleep(2.0)
+        if not self.ensure_window():
+            raise SessionError("窗口丢失")
+        if self.dry_run:
+            self._emit(f"[干跑] 直输文本 {text!r}", "debug")
+            return True
+        self._actions.append(time.time())
+        if not winio.is_foreground(self.win):
+            self.win.foreground()
+        with winio.ime_off(self.win):
+            if delay is None:
+                winio.type_unicode(text)
+            else:
+                winio.type_unicode(text, delay=float(delay))
+        self.invalidate()
+        time.sleep(random.uniform(0.15, 0.30))
+        return True
+
+    def clear_input(self) -> None:
+        """清空当前焦点输入框（Ctrl+A → Delete）.
+
+        注意：``Delete`` 必须带 KEYEVENTF_EXTENDEDKEY（winio 已修），否则扫描码
+        0x53 会被当成小键盘「.」——那就是搜索框里「.低级燃料」那个句点的来源。
+        """
+        if self.dry_run:
+            self._emit("[干跑] 清空输入框", "debug")
+            return
+        if not self.ensure_window():
+            raise SessionError("窗口丢失")
+        self.win.foreground()
+        with winio.ime_off(self.win):
+            winio.key_down("ctrl")
+            time.sleep(0.03)
+            winio.key_tap("a")
+            time.sleep(0.03)
+            winio.key_up("ctrl")
+            time.sleep(0.05)
+            winio.key_tap("delete")
+        self.invalidate()
+
+    def type_text(self, text: str) -> bool:
+        """输入文本：ASCII 字母数字走扫描码按键，其余（中文）走 Unicode 直输。
+
+        剪贴板 Ctrl+V 在游戏里不稳定（实测粘不进去），所以中文默认用 Unicode 发送。
+        """
+        text = str(text or "")
+        if not text:
+            return False
+        if all(c.isascii() and c.isalnum() for c in text):
+            return self.type_ascii(text)
+        return self.type_unicode(text)
 
     def wait_for(self, pattern: str, timeout: float = 8.0, interval: float = 0.8,
                  min_score: float = 0.45) -> TextLine | None:

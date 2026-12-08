@@ -32,6 +32,7 @@ import numpy as np
 from . import perception as perception_mod
 from .submit_guard import guard_legacy_submit
 from .fastio import FastAgentIO
+from .money import parse_amount
 from .ocr import parse_int
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,17 +63,9 @@ FORM_ANCHORS = {
 }
 FORM_KEYS = ("上架物品", "在售最低价", "参考价格", "预期收入", "出售数量", "使用售位")
 
-# 金额解析：兼容 OCR 把千分位逗号读成点/空格的情况（"437.953"→437953）
-AMOUNT_RE = re.compile(r"\d{1,3}(?:[,.\s]\d{3})+|\d{3,}")
-
-
+# 金额解析：统一走 dfauto.money（千分位逗号 '184,176' / OCR 误读 '184.176' → 184176）
 def _amount(text: str | None) -> int | None:
-    if not text:
-        return None
-    m = AMOUNT_RE.search(text)
-    if not m:
-        return None
-    return int(re.sub(r"[,.\s]", "", m.group(0)))
+    return parse_amount(text)
 
 # 扫描时用于解析表单的字段模式（容错 OCR 噪声）
 FIELD_PATTERNS = {

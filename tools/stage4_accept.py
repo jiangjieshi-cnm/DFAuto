@@ -55,7 +55,7 @@ STAGE5E_AUTHORIZED_CHANGED = {
     "src/dfauto/flows.py", "src/dfauto/sellflow.py", "src/dfauto/gui.py",
     "config/config.yaml", "tools/live_agent.py", "tools/live_cli.py",
     "tools/live_drive.py", "tools/screen_click.py", "tools/buy_coolant.py",
-    "tools/sell_ttv.py", "tools/sell_verify_one.py", "tests/test_e2e_mock.py",
+    "tools/sell_ttv.py", "tools/sell_verify_one.py",
     # 阶段 6A：运行期日志初始化（app.py 仅新增日志 setup 调用）
     "src/dfauto/app.py",
 }

@@ -33,8 +33,14 @@ def decide_gui_start(*, mode: SupervisorMode | str, dry_run: bool,
                      supervisor_available: bool = True,
                      already_running: bool = False,
                      safety_known: bool = True,
-                     runtime_locked: bool = False) -> GuiStartDecision:
-    """F9 启动判定：默认拒绝；任何未知/非干跑一律拒绝。"""
+                     runtime_locked: bool = False,
+                     live: bool = False) -> GuiStartDecision:
+    """F9 启动判定。
+
+    默认仍是“只允许 dry-run”。``live=True``（config 双开关同时打开）时反过来：
+    必须 ENFORCE 且 dry_run=False，否则拒绝——避免配置半开半关导致“以为是实战、
+    实际干跑”或“以为是干跑、实际下单”。
+    """
     try:
         m = mode if isinstance(mode, SupervisorMode) else SupervisorMode(str(mode))
     except ValueError:
@@ -47,18 +53,27 @@ def decide_gui_start(*, mode: SupervisorMode | str, dry_run: bool,
         return GuiStartDecision(False, "Supervisor 安全状态未知，拒绝启动", m.value)
     if runtime_locked:
         return GuiStartDecision(False, "安全锁未解除，拒绝启动", m.value)
+    if live:
+        if m is not SupervisorMode.ENFORCE:
+            return GuiStartDecision(
+                False, f"实战模式要求 ENFORCE，当前 {m.value.upper()}，拒绝启动", m.value)
+        if dry_run:
+            return GuiStartDecision(
+                False, "实战总开关已开但 dry_run=True（配置矛盾），拒绝启动", m.value)
+        return GuiStartDecision(True, "", m.value)
     if m is SupervisorMode.OFF:
         return GuiStartDecision(False, "模式 OFF：请先切换 OBSERVE", m.value)
     if not dry_run:
-        return GuiStartDecision(False, "5E 仅允许 dry-run，拒绝真实执行", m.value)
+        return GuiStartDecision(False, "未开实战总开关时只允许 dry-run，拒绝真实执行", m.value)
     if m not in GUI_MODES:
         return GuiStartDecision(False, "GUI 不允许直接进入 ENFORCE", m.value)
     return GuiStartDecision(True, "", m.value)
 
 
 def switch_mode_allowed(current: SupervisorMode | str,
-                        target: SupervisorMode | str) -> tuple[bool, str]:
-    """GUI 模式切换：只允许 OFF↔OBSERVE；禁止 GUI 打开 ENFORCE。"""
+                        target: SupervisorMode | str,
+                        *, live: bool = False) -> tuple[bool, str]:
+    """GUI 模式切换：默认只允许 OFF↔OBSERVE；实战总开关打开时允许 ENFORCE。"""
     try:
         c = (current if isinstance(current, SupervisorMode)
              else SupervisorMode(str(current)))
@@ -66,18 +81,17 @@ def switch_mode_allowed(current: SupervisorMode | str,
              else SupervisorMode(str(target)))
     except ValueError as exc:
         return False, f"非法模式: {exc}"
-    if t is SupervisorMode.ENFORCE:
-        return False, "GUI 禁止直接进入 ENFORCE"
-    if t not in GUI_MODES:
-        return False, "GUI 仅支持 OFF/OBSERVE"
+    if t is SupervisorMode.ENFORCE and not live:
+        return False, "GUI 禁止直接进入 ENFORCE（未开启实战总开关）"
     if c is t:
         return False, "模式未变化"
     return True, ""
 
 
-def set_mode(controller: ModeController, target: SupervisorMode | str) -> SupervisorMode:
+def set_mode(controller: ModeController, target: SupervisorMode | str,
+             *, live: bool = False) -> SupervisorMode:
     """执行 GUI 模式切换（需要控制器；不做确认弹窗，由界面负责）。"""
-    ok, reason = switch_mode_allowed(controller.state.mode, target)
+    ok, reason = switch_mode_allowed(controller.state.mode, target, live=live)
     if not ok:
         raise ValueError(reason)
     t = (target if isinstance(target, SupervisorMode)

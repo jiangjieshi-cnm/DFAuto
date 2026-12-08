@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-11-15T16:35:15",
+ "generated_at": "2026-12-04T03:31:45",
  "facility_names": {
   "tech": "技术中心",
   "workbench": "工作台",
@@ -151,6 +151,7 @@
     "detail_body",
     "detail_title",
     "list",
+    "material_strip",
     "remaining",
     "top_probe"
    ],
@@ -168,21 +169,21 @@
      "x": 0.795,
      "y": 0.824,
      "calibrated": true,
-     "source": "anchors.py:66",
+     "source": "anchors.py:70",
      "note": ""
     },
     "upgrade": {
      "x": 0.69,
      "y": 0.17,
      "calibrated": true,
-     "source": "anchors.py:67",
+     "source": "anchors.py:71",
      "note": ""
     },
     "back": {
      "x": 0.06,
      "y": 0.05,
      "calibrated": true,
-     "source": "anchors.py:68",
+     "source": "anchors.py:72",
      "note": ""
     }
    },
@@ -199,14 +200,14 @@
      "x": 0.5,
      "y": 0.699,
      "calibrated": true,
-     "source": "anchors.py:76",
+     "source": "anchors.py:80",
      "note": ""
     },
     "cancel": {
      "x": 0.36,
      "y": 0.699,
      "calibrated": true,
-     "source": "anchors.py:76",
+     "source": "anchors.py:80",
      "note": ""
     }
    },
@@ -228,7 +229,7 @@
      "x": 0.501,
      "y": 0.957,
      "calibrated": true,
-     "source": "anchors.py:81",
+     "source": "anchors.py:85",
      "note": ""
     }
    },
@@ -246,14 +247,14 @@
      "x": 0.582,
      "y": 0.622,
      "calibrated": true,
-     "source": "anchors.py:85",
+     "source": "anchors.py:89",
      "note": ""
     },
     "cancel": {
      "x": 0.42,
      "y": 0.622,
      "calibrated": true,
-     "source": "anchors.py:76",
+     "source": "anchors.py:80",
      "note": ""
     }
    },
@@ -276,94 +277,137 @@
     "研发部门"
    ],
    "points": {
-    "tabs.战斗部门": {
-     "x": 0.085,
-     "y": 0.062,
-     "calibrated": true,
-     "source": "anchors.py:93",
-     "note": ""
-    },
-    "tabs.医疗部门": {
-     "x": 0.15,
-     "y": 0.062,
-     "calibrated": true,
-     "source": "anchors.py:94",
-     "note": ""
-    },
-    "tabs.后勤部门": {
-     "x": 0.22,
-     "y": 0.062,
-     "calibrated": true,
-     "source": "anchors.py:95",
-     "note": ""
-    },
-    "tabs.战术部门": {
-     "x": 0.285,
-     "y": 0.062,
-     "calibrated": true,
-     "source": "anchors.py:96",
-     "note": ""
-    },
-    "tabs.研发部门": {
-     "x": 0.355,
-     "y": 0.062,
-     "calibrated": true,
-     "source": "anchors.py:97",
-     "note": ""
-    },
-    "sub_tabs.药品": {
-     "x": 0.07,
-     "y": 0.121,
-     "calibrated": true,
-     "source": "anchors.py:100",
-     "note": ""
-    },
-    "sub_tabs.收集品": {
-     "x": 0.15,
-     "y": 0.121,
-     "calibrated": true,
-     "source": "anchors.py:101",
-     "note": ""
-    },
-    "sub_tabs.材料箱": {
-     "x": 0.22,
-     "y": 0.121,
+    "shop_tab": {
+     "x": 0.237,
+     "y": 0.101,
      "calibrated": true,
      "source": "anchors.py:102",
      "note": ""
     },
-    "sub_tabs.医药箱": {
-     "x": 0.285,
-     "y": 0.121,
+    "cards.战斗部门": {
+     "x": 0.112,
+     "y": 0.632,
      "calibrated": true,
-     "source": "anchors.py:103",
+     "source": "anchors.py:106",
+     "note": ""
+    },
+    "cards.医疗部门": {
+     "x": 0.29,
+     "y": 0.632,
+     "calibrated": true,
+     "source": "anchors.py:107",
+     "note": ""
+    },
+    "cards.后勤部门": {
+     "x": 0.467,
+     "y": 0.632,
+     "calibrated": true,
+     "source": "anchors.py:108",
+     "note": ""
+    },
+    "cards.战术部门": {
+     "x": 0.645,
+     "y": 0.632,
+     "calibrated": true,
+     "source": "anchors.py:109",
+     "note": ""
+    },
+    "cards.研发部门": {
+     "x": 0.822,
+     "y": 0.632,
+     "calibrated": true,
+     "source": "anchors.py:110",
+     "note": ""
+    },
+    "tabs.战斗部门": {
+     "x": 0.1,
+     "y": 0.072,
+     "calibrated": true,
+     "source": "anchors.py:106",
+     "note": ""
+    },
+    "tabs.医疗部门": {
+     "x": 0.168,
+     "y": 0.072,
+     "calibrated": true,
+     "source": "anchors.py:107",
+     "note": ""
+    },
+    "tabs.后勤部门": {
+     "x": 0.236,
+     "y": 0.072,
+     "calibrated": true,
+     "source": "anchors.py:108",
+     "note": ""
+    },
+    "tabs.战术部门": {
+     "x": 0.303,
+     "y": 0.072,
+     "calibrated": true,
+     "source": "anchors.py:109",
+     "note": ""
+    },
+    "tabs.研发部门": {
+     "x": 0.371,
+     "y": 0.072,
+     "calibrated": true,
+     "source": "anchors.py:110",
+     "note": ""
+    },
+    "sub_tabs.药品": {
+     "x": 0.102,
+     "y": 0.123,
+     "calibrated": true,
+     "source": "anchors.py:123",
+     "note": ""
+    },
+    "sub_tabs.收集品": {
+     "x": 0.169,
+     "y": 0.123,
+     "calibrated": true,
+     "source": "anchors.py:124",
+     "note": ""
+    },
+    "sub_tabs.材料箱": {
+     "x": 0.237,
+     "y": 0.123,
+     "calibrated": true,
+     "source": "anchors.py:125",
+     "note": ""
+    },
+    "sub_tabs.医药箱": {
+     "x": 0.304,
+     "y": 0.122,
+     "calibrated": true,
+     "source": "anchors.py:126",
      "note": ""
     },
     "sub_tabs.特殊道具": {
-     "x": 0.42,
-     "y": 0.121,
+     "x": 0.44,
+     "y": 0.122,
      "calibrated": true,
-     "source": "anchors.py:104",
+     "source": "anchors.py:127",
      "note": ""
     },
     "one_click_fill": {
      "x": 0.845,
      "y": 0.855,
      "calibrated": true,
-     "source": "anchors.py:106",
+     "source": "anchors.py:129",
      "note": ""
     },
     "buy_button": {
      "x": 0.845,
      "y": 0.855,
      "calibrated": true,
-     "source": "anchors.py:107",
+     "source": "anchors.py:130",
      "note": ""
     }
    },
    "rois": [
     "detail",
     "grid",
+    "material_strip",
     "price"
    ],
    "source": "anchors.py"
@@ -379,92 +423,169 @@
    ],
    "points": {
     "search": {
-     "x": 0.15,
-     "y": 0.1,
-     "calibrated": false,
-     "source": "anchors.py:120",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.125,
+     "y": 0.163,
+     "calibrated": true,
+     "source": "anchors.py:152",
+     "note": ""
     },
     "buy_tab": {
-     "x": 0.3,
-     "y": 0.1,
-     "calibrated": false,
-     "source": "anchors.py:121",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.102,
+     "y": 0.102,
+     "calibrated": true,
+     "source": "anchors.py:155",
+     "note": ""
     },
     "sell_tab": {
-     "x": 0.42,
-     "y": 0.1,
-     "calibrated": false,
-     "source": "anchors.py:122",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.169,
+     "y": 0.103,
+     "calibrated": true,
+     "source": "anchors.py:156",
+     "note": ""
+    },
+    "income_claim": {
+     "x": 0.477,
+     "y": 0.141,
+     "calibrated": true,
+     "source": "anchors.py:160",
+     "note": ""
     },
     "qty_minus": {
-     "x": 0.72,
-     "y": 0.46,
-     "calibrated": false,
-     "source": "anchors.py:123",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.756,
+     "y": 0.762,
+     "calibrated": true,
+     "source": "anchors.py:161",
+     "note": ""
     },
     "qty_plus": {
-     "x": 0.83,
-     "y": 0.46,
-     "calibrated": false,
-     "source": "anchors.py:124",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.927,
+     "y": 0.762,
+     "calibrated": true,
+     "source": "anchors.py:162",
+     "note": ""
     },
     "buy_button": {
-     "x": 0.87,
-     "y": 0.89,
-     "calibrated": false,
-     "source": "anchors.py:107",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.864,
+     "y": 0.844,
+     "calibrated": true,
+     "source": "anchors.py:130",
+     "note": ""
     },
     "sell_button": {
-     "x": 0.87,
-     "y": 0.89,
-     "calibrated": false,
-     "source": "anchors.py:126",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.684,
+     "y": 0.693,
+     "calibrated": true,
+     "source": "anchors.py:167",
+     "note": ""
     },
     "confirm_sell": {
-     "x": 0.87,
-     "y": 0.89,
-     "calibrated": false,
-     "source": "anchors.py:127",
-     "note": "anchors.py 注释标明为待校准占位值"
+     "x": 0.684,
+     "y": 0.693,
+     "calibrated": true,
+     "source": "anchors.py:168",
+     "note": ""
+    },
+    "price_input": {
+     "x": 0.683,
+     "y": 0.596,
+     "calibrated": true,
+     "source": "anchors.py:169",
+     "note": ""
+    },
+    "qty_slider_right": {
+     "x": 0.75,
+     "y": 0.518,
+     "calibrated": true,
+     "source": "anchors.py:170",
+     "note": ""
+    },
+    "sell_qty_slider_l": {
+     "x": 0.61,
+     "y": 0.518,
+     "calibrated": true,
+     "source": "anchors.py:177",
+     "note": ""
+    },
+    "sell_qty_slider_r": {
+     "x": 0.75,
+     "y": 0.518,
+     "calibrated": true,
+     "source": "anchors.py:178",
+     "note": ""
+    },
+    "sell_qty_plus": {
+     "x": 0.778,
+     "y": 0.513,
+     "calibrated": true,
+     "source": "anchors.py:179",
+     "note": ""
+    },
+    "sell_qty_minus": {
+     "x": 0.586,
+     "y": 0.513,
+     "calibrated": true,
+     "source": "anchors.py:180",
+     "note": ""
+    },
+    "sell_price_minus": {
+     "x": 0.586,
+     "y": 0.601,
+     "calibrated": true,
+     "source": "anchors.py:181",
+     "note": ""
+    },
+    "sell_price_plus": {
+     "x": 0.778,
+     "y": 0.601,
+     "calibrated": true,
+     "source": "anchors.py:182",
+     "note": ""
     },
     "confirm": {
      "x": 0.56,
      "y": 0.705,
      "calibrated": false,
-     "source": "anchors.py:85",
+     "source": "anchors.py:89",
      "note": "anchors.py 注释标明为待校准占位值"
     },
     "cancel": {
      "x": 0.44,
      "y": 0.705,
      "calibrated": false,
-     "source": "anchors.py:76",
+     "source": "anchors.py:80",
      "note": "anchors.py 注释标明为待校准占位值"
     },
-    "price_input": {
-     "x": 0.75,
-     "y": 0.335,
-     "calibrated": false,
-     "source": "anchors.py:130",
-     "note": "anchors.py 注释标明为待校准占位值"
+    "currency_game_coin": {
+     "x": 0.817,
+     "y": 0.049,
+     "calibrated": true,
+     "source": "anchors.py:189",
+     "note": ""
     }
    },
    "rois": [
+    "buy_bar",
     "confirm_buttons",
     "confirm_popup",
+    "currency_bar",
+    "currency_detail",
     "detail",
     "detail_action",
+    "grid",
     "list",
     "price",
     "price_input",
     "qty",
+    "search_box",
+    "sell_action",
+    "sell_form",
+    "sell_form_head",
+    "sell_form_title",
+    "sell_grid",
+    "sell_pending",
+    "sell_price_row",
+    "sell_qty_row",
+    "sell_slots",
     "tabs"
    ],
    "source": "anchors.py"

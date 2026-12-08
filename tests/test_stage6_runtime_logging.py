@@ -54,8 +54,12 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
 
 
 def test_real_entry_exit() -> None:
-    check("配置加载 dry_run=True",
-          config_mod.load()["automation"]["dry_run"] is True)
+    # 2026-11-18 起 dry_run 不再是硬编码 True：由 live 双开关统一决定，
+    # 这里只校验「两者自洽」（dry_run 必须等于 not live_enabled）
+    _cfg = config_mod.load()
+    check("配置加载 dry_run 与 live 双开关自洽",
+          (not bool(_cfg["automation"]["dry_run"])) is config_mod.live_enabled(_cfg),
+          str({k: _cfg.get(k) for k in ("automation", "safety")})[:200])
     check("日志文件路径可用", get_log_file().name == "dfauto_runtime.log")
     rc = app_main(["--version"])  # 真实入口，--version 不启动 GUI/游戏
     check("真实入口 --version 退出码 0", rc == 0, str(rc))

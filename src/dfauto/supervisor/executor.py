@@ -32,6 +32,8 @@ __all__ = ["ExecutorError", "ExecutorBusyError", "ExecutionRecord", "DrainResult
 TASK_STATUS_MAP = {
     "ok": TaskState.DONE,
     "dry_run": TaskState.DONE,
+    # assist：流程走到了提交点但未提交，现场保留给人；算「已处理」，不算失败。
+    "assist": TaskState.DONE,
     "blocked": TaskState.BLOCKED,
     "unknown": TaskState.UNKNOWN_HOLD,
     "failed": TaskState.FAILED,
@@ -56,9 +58,40 @@ class ExecutionRecord:
     submitted: bool
     reason: str = ""
     skipped_real_submit: bool = False
+    # 任务类型（craft/buy/exchange/sell/claim）。2026-11-25 新增：
+    # 原来只有 task_state，调用方无法区分「买入成功」和「开工成功」——
+    # 11-25 11:31 背心就是买了料、craft 被 blocked，却被判成整批成功，
+    # 账本挂了一条 8 小时在制，防具台白白空转 1 小时 23 分。
+    kind: str = ""
+    # 任务对象名（物品名）。2026-11-25：兑换累计账要按"哪个兑换品"分组计数，
+    # 光有 kind 只能知道"这是一条兑换"，不知道是钛合金还是高级燃料。
+    subject: str = ""
+    # 机器可读的拦截原因（2026-11-28）：目前只有 ``price_cap``（单价/总价超上限）。
+    # 批次状态机靠它把"价格拦截"和"识别失败"分开：前者不再重买、不占对账次数，
+    # 后者才允许补买。**不要**用 reason 的中文文案去判断，文案一改就全错。
+    block_code: str = ""
 
     def to_dict(self) -> dict:
         return dict(self.__dict__)
+
+
+def _kind_of(task: Task) -> str:
+    """Task.kind 可能来自枚举或已序列化的字符串，统一成 "craft"/"buy" 这种小写串."""
+    kind = getattr(task, "kind", "")
+    return str(getattr(kind, "value", kind) or "")
+
+
+def _subject_of(task: Task) -> str:
+    """从 payload 里取物品名（buy/exchange 用 name，craft 用 output/craft_name）."""
+    payload = getattr(task, "payload", None) or {}
+    try:
+        for key in ("name", "item", "output", "craft_name", "facility"):
+            val = payload.get(key)
+            if val:
+                return str(val)
+    except AttributeError:
+        return ""
+    return ""
 
 
 @dataclass
@@ -152,12 +185,14 @@ class TaskExecutor:
             self._fail_task(task, operation, "adapter_error", str(exc), started)
             return ExecutionRecord(task.task_id, operation.operation_id,
                                    TaskState.FAILED.value, "adapter_error",
-                                   False, str(exc))
+                                   False, str(exc), kind=_kind_of(task),
+                                   subject=_subject_of(task))
         except Exception as exc:  # noqa: BLE001 - 适配器意外异常
             self._fail_task(task, operation, "executor_exception", str(exc), started)
             return ExecutionRecord(task.task_id, operation.operation_id,
                                    TaskState.FAILED.value, "executor_exception",
-                                   False, str(exc))
+                                   False, str(exc), kind=_kind_of(task),
+                                   subject=_subject_of(task))
 
         duration = int((self._clock() - started) * 1000)
         self.journal.append(EventType.ADAPTER_RESULT, module="executor",
@@ -179,7 +214,8 @@ class TaskExecutor:
             record = ExecutionRecord(task.task_id, operation.operation_id,
                                      TaskState.UNKNOWN_HOLD.value, outcome.status,
                                      True, "real_submit_blocked",
-                                     skipped_real_submit=True)
+                                     skipped_real_submit=True, kind=_kind_of(task),
+                                     subject=_subject_of(task))
             self._finalize_operation(operation, outcome, dry_run=adapter_dry)
             return record
         return self._complete_task(task, operation, outcome, duration, adapter_dry)
@@ -213,7 +249,9 @@ class TaskExecutor:
         return ExecutionRecord(
             task.task_id, operation.operation_id, final_state.value,
             outcome.status, bool(outcome.submitted), outcome.reason,
-            skipped_real_submit=adapter_dry,
+            skipped_real_submit=adapter_dry, kind=_kind_of(task),
+            subject=_subject_of(task),
+            block_code=str((getattr(outcome, "data", None) or {}).get("block_code") or ""),
         )
 
     def _fail_task(self, task: Task, operation: Operation, code: str,

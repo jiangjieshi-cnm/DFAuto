@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import sys
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,40 @@ PARSE = [
     ("7.62x51mm LS", ("7.62X51", "LS")),
     (".300BLK", ("300BLK", "")),
 ]
+
+
+class AmmoOcrVariantsTest(unittest.TestCase):
+    """实机 2026-11-27 00:30~00:50 选不中 4.6x30mm AP SX 的回归用例。"""
+
+    def test_list_row_with_count_badge_matches(self):
+        # 配方列表行 OCR：图标上的 150 被粘进品名
+        for cand in ("4.6x30mmAPSX", "4.6x30mmAPSX*150", "4.6x30mm APSX 150"):
+            with self.subTest(cand=cand):
+                ok, reason = ammo.strict_match("4.6x30mm AP SX", cand)
+                self.assertTrue(ok, (cand, reason))
+
+    def test_detail_title_with_ocr_noise_matches(self):
+        # 详情标题 OCR 把 "AP SX" 读成 "AP 9 SX"，并带上参考价格
+        title = "4.6x30mm AP 9 SX * 150 参考价格 4,062"
+        ok, reason = ammo.strict_match("4.6x30mm AP SX", title)
+        self.assertTrue(ok, reason)
+
+    def test_same_caliber_other_variant_still_rejected(self):
+        ok, reason = ammo.strict_match("4.6x30mm AP SX", "4.6x30mm AP ST * 150")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "variant_mismatch")
+
+    def test_ttv_tac_tx_guard_not_weakened(self):
+        for target, cand in ((".300 BLK TTV", ".300 BLK TAC-TX"),
+                             (".300 BLK TAC-TX", ".300 BLK TTV")):
+            with self.subTest(target=target, cand=cand):
+                ok, _ = ammo.strict_match(target, cand)
+                self.assertFalse(ok)
+
+    def test_target_outside_variant_table_can_be_parsed(self):
+        # AMMO_VARIANTS 只登记 .300 BLK；其它口径不能再返回 unknown_target
+        ok, reason = ammo.strict_match("5.56x45mm M995", "5.56x45mmM995*120")
+        self.assertTrue(ok, reason)
 
 
 def main() -> int:

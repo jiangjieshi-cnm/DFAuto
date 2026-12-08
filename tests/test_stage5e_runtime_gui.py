@@ -151,7 +151,7 @@ def test_gui_status_and_modes() -> None:
 
 
 def main() -> int:
-    # 真实 Run 构造应由 create 层拒绝；直接构造 Runtime 也应拒绝
+    # 真实 Run 允许构造（实战模式），但非 ENFORCE 模式启动必须被拒绝
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mode = make_controller(Path(tmp), SupervisorMode.OBSERVE)
         adapter = ServiceAdapter({"buy": FakeBuyBackend()}, dry_run=True)
@@ -159,13 +159,15 @@ def main() -> int:
         q = TaskQueue("r", journal)
         executor = TaskExecutor(q, adapter, journal, Run(run_id="r", dry_run=True),
                                 dry_run=True)
+        rt_real = SupervisorRuntime(run=Run(run_id="r", mode="real", dry_run=False),
+                                    journal=journal, queue=q, executor=executor,
+                                    mode_controller=mode)
         try:
-            SupervisorRuntime(run=Run(run_id="r", dry_run=False), journal=journal,
-                              queue=q, executor=executor, mode_controller=mode)
+            rt_real.start()
             real_rejected = False
         except SupervisorScopeError:
             real_rejected = True
-        check("真实 Run 构造 Runtime 拒绝", real_rejected)
+        check("真实 Run 在 OBSERVE 下启动被拒绝", real_rejected)
 
     test_runtime_dry_run_entry()
     test_runtime_off_and_lock_rejected()

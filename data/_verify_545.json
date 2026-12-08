@@ -1,0 +1,80 @@
+[
+ {
+  "name": "5.45x39mmBS",
+  "row": 0,
+  "col": 2,
+  "hold": "240"
+ },
+ {
+  "name": "5.45x39mmBS",
+  "row": 0,
+  "col": 3,
+  "hold": "240"
+ },
+ {
+  "name": "5.45x39mmBS",
+  "row": 0,
+  "col": 4,
+  "hold": "240"
+ },
+ {
+  "name": "5.45x39mmBS",
+  "row": 0,
+  "col": 5,
+  "hold": "240"
+ },
+ {
+  "name": "5.45x39mmSPALL",
+  "row": 2,
+  "col": 6,
+  "hold": "180"
+ },
+ {
+  "name": "5.45x39mmSPALL",
+  "row": 2,
+  "col": 7,
+  "hold": "180"
+ },
+ {
+  "name": "5.45x39mmPS",
+  "row": 3,
+  "col": 6,
+  "hold": "27"
+ },
+ {
+  "name": "5.45x39mmT",
+  "row": 4,
+  "col": 3,
+  "hold": "18"
+ },
+ {
+  "name": "5.45x39mmPRS",
+  "row": 4,
+  "col": 5,
+  "hold": "325"
+ },
+ {
+  "name": "5.45x39mmPRS",
+  "row": 4,
+  "col": 6,
+  "hold": "325"
+ },
+ {
+  "name": "5.45x39mmPRS",
+  "row": 4,
+  "col": 7,
+  "hold": "325"
+ },
+ {
+  "name": "5.45x39mmPRS",
+  "row": 5,
+  "col": 0,
+  "hold": "325"
+ },
+ {
+  "name": "5.45x39mmPRS",
+  "row": 5,
+  "col": 1,
+  "hold": "325"
+ }
+]

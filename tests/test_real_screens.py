@@ -107,6 +107,19 @@ def main() -> int:
     passed += ok
     failed += not ok
 
+    # ---- 1b. 特勤处总览：四台「已完工待领取」（2026-11-23 实机） ----
+    # 完工卡片没有状态文字，只有「产物图 + 品名 + 金色边框」；旧逻辑全判 unknown
+    # → 对账 hold → 10:30 那轮 0 领取。这张 1600x900 截图是当时现场。
+    s1b = FakeSession(REAL / "overview_done_1600.png")
+    f1b = GameFlows(s1b)
+    slots1b = {x.facility: x for x in f1b.scan_home_slots()}
+    ok = (len(slots1b) == 4
+          and all(v.state == "done" for v in slots1b.values()))
+    print(f"{'PASS' if ok else 'FAIL'} 完工待领取：四台都识别为 done "
+          f"{ {k: v.state for k, v in slots1b.items()} }")
+    passed += ok
+    failed += not ok
+
     # ---- 2. 设施详情（中转页）----
     s2 = FakeSession(REAL / "facility_detail_960.png")
     f2 = GameFlows(s2)

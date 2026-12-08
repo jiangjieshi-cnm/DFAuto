@@ -37,9 +37,12 @@ ASSETS_TPL = ROOT / "assets" / "templates"
 DATA_TPL = DATA / "templates"
 
 # 明确「待校准」的锚点（依据 anchors.py 注释）
-UNCALIBRATED_SCENES = {"market"}
+# 2026-11-18：market 已在 1600x900 窗口实机逐项标定（购买页 + 出售页 + 上架表单），
+# 整场景移出未校准集合；只剩账号不会触发的购买确认弹窗两点仍未实测。
+UNCALIBRATED_SCENES: set[str] = set()
 UNCALIBRATED_POINTS = {
     ("lobby", "department_entry"), ("lobby", "market_entry"),
+    ("market", "confirm"), ("market", "cancel"),
 }
 
 # 旧 templates.SEMANTIC_TEMPLATES -> ui_templates 语义

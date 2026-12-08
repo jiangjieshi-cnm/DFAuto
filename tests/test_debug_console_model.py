@@ -75,7 +75,10 @@ def main() -> int:
     cs = cap.capture_once()
     check("DebugCapture 帧/状态", cs.state_name == "facility_tech" and cs.shape == (960, 540),
           cs.state_name)
-    check("DebugCapture ROI 列表", len(cs.rois) == 33, str(len(cs.rois)))
+    # 断言「采集覆盖了注册表里的全部 ROI」，不写死数量（实机每加一个 ROI 就会变）
+    want_rois = len(p.rois.names())
+    check("DebugCapture ROI 列表", len(cs.rois) == want_rois,
+          f"{len(cs.rois)} vs {want_rois}")
     check("DebugCapture 模板无命中安全", cap.scan_templates(img, "craft") == [])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         png, js = cs.save(Path(td))

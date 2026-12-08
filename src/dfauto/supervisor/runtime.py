@@ -1,8 +1,11 @@
 """阶段 5A：dry-run supervisor 门面（离线执行流程）。
 
 5A 范围：Plan → Task → TaskQueue → TaskExecutor（fake backend + dry-run）→ 事件回放。
-**强制 dry_run=True、allow_real=False**；不读取 config 的 dry_run（避免把生产配置
-``automation.dry_run=false`` 误当授权），不启动 GUI、不接真实 Agent/游戏。
+
+实战（2026-11-18 起）：是否真实提交由 ``config.live_enabled(cfg)`` 决定
+（``safety.live_trading`` + ``automation.dry_run=false``）。dry-run 仍是默认；
+真实模式下 ``allow_real=True``，提交权限由 Service 层的 SubmitGate 逐项授权键
+与 Safety 预算共同把关。
 """
 from __future__ import annotations
 
@@ -45,12 +48,10 @@ class RunSummary:
 
 
 class SupervisorRun:
-    """dry-run supervisor（5A）：只允许离线 fake backend。"""
+    """Supervisor 运行门面：dry_run=True 默认；真实模式由 live 授权进入。"""
 
     def __init__(self, run: Run, journal: Any, queue: TaskQueue,
                  executor: TaskExecutor) -> None:
-        if not run.dry_run:
-            raise SupervisorScopeError("阶段 5A-5D 只允许 dry_run=True 的 SupervisorRun")
         self.run = run
         self.journal = journal
         self.queue = queue
@@ -98,11 +99,15 @@ class SupervisorRun:
         return plan_to_tasks(plan_or_tasks, run_id, dry_run=True)
 
     # ------------------------------------------------------------------ 执行
-    def start(self) -> int:
+    def start(self, *, offset: int = 0) -> int:
+        """把任务入队；``offset`` 用于 ASSIST 分段续跑（跳过已推进过的前 N 个任务）。"""
         self.journal.append(EventType.RUN_STARTED, module="supervisor",
-                            payload={"dry_run": True, "operator": self.run.operator,
-                                     "schema_version": self.run.schema_version})
-        for task in getattr(self, "_tasks", []):
+                            payload={"dry_run": bool(self.run.dry_run),
+                                     "operator": self.run.operator,
+                                     "schema_version": self.run.schema_version,
+                                     "offset": int(offset)})
+        tasks = list(getattr(self, "_tasks", []))
+        for task in tasks[max(0, int(offset)):]:
             self.queue.add(task)
             self._created += 1
         return self._created
@@ -110,11 +115,10 @@ class SupervisorRun:
     def drain(self, *, max_tasks: int | None = None,
               stop_on_unknown: bool = True,
               stop_check: Callable[[], str | None] | None = None) -> DrainResult:
-        if not self.run.dry_run:
-            raise SupervisorScopeError("5A 运行禁止非 dry-run")
         result = self.executor.drain(max_tasks=max_tasks,
                                      stop_on_unknown=stop_on_unknown,
-                                     stop_check=stop_check)
+                                     stop_check=stop_check,
+                                     confirm_real=not self.run.dry_run)
         reason = result.stopped_reason or "drained"
         self.journal.append(EventType.RUN_STOPPED, module="supervisor",
                             result="ok" if not result.stopped_reason else "stopped",
@@ -139,7 +143,7 @@ class SupervisorRun:
             "queue": self.queue.stats().__dict__,
             "event_count": self.journal.seq,
             "events_path": str(getattr(self.journal, "path", "")),
-            "dry_run": True,
+            "dry_run": bool(self.run.dry_run),
         }
 
     def close(self) -> None:
@@ -173,17 +177,17 @@ class RuntimeStatus:
 class SupervisorRuntime:
     """统一入口：GUI/CLI → SupervisorRuntime → TaskQueue → Executor → Services。
 
-    5E 安全约束：
-    * ``dry_run=True`` 且 ``allow_real=False`` 恒成立（真实提交权限关闭）；
-    * 仅 OBSERVE/ENFORCE 可执行（均为 dry-run）；OFF 拒绝启动；
+    安全约束（2026-11-18 调整）：
+    * dry-run 为默认；真实模式由 ``config.live_enabled(cfg)`` 打开，
+      此时 ``executor.allow_real=True`` 且 drain 传 ``confirm_real=True``；
+    * 仅 OBSERVE/ENFORCE 可执行；OFF 拒绝启动；
+    * 真实模式下必须处于 ENFORCE 且未锁定，否则拒绝启动；
     * 异常停止调用 ModeController.trigger_safety_stop（降级+锁定），不自动恢复。
     """
 
     def __init__(self, *, run: Run, journal: Any, queue: TaskQueue,
                  executor: TaskExecutor, mode_controller: Any, ledger: Any = None,
                  stop_controller: Any = None, logger: Callable | None = None) -> None:
-        if not run.dry_run:
-            raise SupervisorScopeError("5E 只允许 dry_run=True 的 SupervisorRuntime")
         self.run = run
         self.journal = journal
         self.queue = queue
@@ -203,21 +207,28 @@ class SupervisorRuntime:
                cfg: dict | None = None, store_dir: str | Path,
                mode_controller: Any, operator: str = "", run_id: str | None = None,
                ledger: Any = None, stop_controller: Any = None,
-               logger: Callable | None = None, clock=time.time) -> "SupervisorRuntime":
+               logger: Callable | None = None, clock=time.time,
+               dry_run: bool | None = None) -> "SupervisorRuntime":
         from .checkpoint import CheckpointStore  # noqa: PLC0415
         from .hooks import CheckpointSubmitHooks  # noqa: PLC0415
 
+        if dry_run is None:
+            from ..config import live_enabled  # noqa: PLC0415
+
+            dry_run = not live_enabled(cfg or {})
+        dry_run = bool(dry_run)
         run_id = run_id or new_id("run")
-        run = Run(run_id=run_id, mode="dry_run", dry_run=True, operator=operator,
-                  plan_fingerprint="")
+        run = Run(run_id=run_id, mode="dry_run" if dry_run else "real",
+                  dry_run=dry_run, operator=operator, plan_fingerprint="")
         store = CheckpointStore(run, Path(store_dir), fsync=True, lock=False)
         store.recover()
         journal = store.wal
         queue = TaskQueue(run_id, journal, max_size=100)
-        tasks = cls._tasks_from(plan_or_tasks, run_id)
-        # 5E：hooks 走 CheckpointStore + 统一 SafetyLedger；真实提交仍被 allow_real=False 阻断
-        executor = TaskExecutor(queue, adapter, journal, run, dry_run=True,
-                                allow_real=False, store=store,
+        tasks = cls._tasks_from(plan_or_tasks, run_id, dry_run=dry_run)
+        # 真实模式下 allow_real=True：提交能否真正发生仍由 SubmitGate 的
+        # 逐项授权键 + Safety 预算裁决（dry-run 默认不开）。
+        executor = TaskExecutor(queue, adapter, journal, run, dry_run=dry_run,
+                                allow_real=not dry_run, store=store,
                                 hooks_factory=lambda op: CheckpointSubmitHooks(
                                     store, op, ledger=ledger))
         rt = cls(run=run, journal=journal, queue=queue, executor=executor,
@@ -228,7 +239,8 @@ class SupervisorRuntime:
         return rt
 
     @staticmethod
-    def _tasks_from(plan_or_tasks: Any, run_id: str) -> list[Task]:
+    def _tasks_from(plan_or_tasks: Any, run_id: str,
+                    *, dry_run: bool = True) -> list[Task]:
         if isinstance(plan_or_tasks, (list, tuple)):
             tasks = list(plan_or_tasks)
             for t in tasks:
@@ -239,10 +251,11 @@ class SupervisorRuntime:
             return tasks
         from .converter import plan_to_tasks  # noqa: PLC0415
 
-        return plan_to_tasks(plan_or_tasks, run_id, dry_run=True)
+        return plan_to_tasks(plan_or_tasks, run_id, dry_run=dry_run)
 
     # ------------------------------------------------------------------ 生命周期
-    def start(self) -> int:
+    def start(self, *, offset: int = 0) -> int:
+        """入队并启动；``offset`` 用于 ASSIST 分段续跑（跳过已推进的前 N 个任务）。"""
         if self._started:
             raise SupervisorScopeError("SupervisorRuntime 已启动（禁止双执行器）")
         mode = self.mode_controller.state.mode
@@ -252,19 +265,22 @@ class SupervisorRuntime:
             raise SupervisorScopeError("模式 OFF：拒绝启动 Supervisor")
         if getattr(self.mode_controller.state, "needs_unlock", False):
             raise SupervisorScopeError("安全锁未解除：拒绝启动 Supervisor")
-        if self.run.dry_run is False:
-            raise SupervisorScopeError("5E 不允许真实执行")
+        if not self.run.dry_run and mode is not SupervisorMode.ENFORCE:
+            raise SupervisorScopeError("真实模式必须在 ENFORCE 下运行（当前不是 ENFORCE）")
+        offset = max(0, int(offset))
+        tasks = self._tasks[offset:]
         self.mode_controller.mark_running()
         self._started = True
         self.journal.append(EventType.RUN_STARTED, module="supervisor_runtime",
-                            payload={"mode": mode.value, "dry_run": True,
+                            payload={"mode": mode.value, "dry_run": bool(self.run.dry_run),
                                      "operator": self.run.operator,
-                                     "task_count": len(self._tasks)})
-        for task in self._tasks:
+                                     "task_count": len(tasks), "offset": offset})
+        for task in tasks:
             self.queue.add(task)
-        self.logger(f"Supervisor 启动（{mode.value} / dry-run，任务 {len(self._tasks)}）",
-                    "ok")
-        return len(self._tasks)
+        self.logger(f"Supervisor 启动（{mode.value} / "
+                    f"{'dry-run' if self.run.dry_run else 'LIVE 真实提交'}，任务 {len(tasks)}"
+                    + (f"，从第 {offset + 1} 个续跑" if offset else "") + "）", "ok")
+        return len(tasks)
 
     def drain(self, *, max_tasks: int | None = None,
               stop_on_unknown: bool = True) -> DrainResult:
@@ -286,7 +302,8 @@ class SupervisorRuntime:
 
         result = self.executor.drain(max_tasks=max_tasks,
                                      stop_on_unknown=stop_on_unknown,
-                                     stop_check=stop_check)
+                                     stop_check=stop_check,
+                                     confirm_real=not self.run.dry_run)
         if result.stopped_reason or stop_reason:
             reason = result.stopped_reason or stop_reason[0]
             self._stopped_reason = reason
@@ -328,6 +345,16 @@ class SupervisorRuntime:
     def is_running(self) -> bool:
         return self._started
 
+    @property
+    def planned_tasks(self) -> list[Task]:
+        """本次运行的计划任务（``start()`` 之前就在，队列里还没有）.
+
+        审计/报告要用任务清单时读这里：``start()`` 才把 ``_tasks`` 逐个 add 进
+        ``queue``，所以在 start 之前读 ``queue.tasks()`` 永远是空列表
+        （2026-11-22 full_econ 两次实跑的报告因此丢了任务级记录）。
+        """
+        return list(getattr(self, "_tasks", []) or [])
+
     def status(self) -> RuntimeStatus:
         stats = self.queue.stats()
         safety = self.ledger.status() if self.ledger is not None else {}
@@ -335,7 +362,7 @@ class SupervisorRuntime:
                            if t.state is TaskState.UNKNOWN_HOLD)
         return RuntimeStatus(
             run_id=self.run.run_id, mode=self.mode_controller.state.mode.value,
-            dry_run=True, state="running" if self._started else "stopped",
+            dry_run=bool(self.run.dry_run), state="running" if self._started else "stopped",
             queue={"total": stats.total, "queued": stats.queued,
                    "running": stats.running, "done": stats.done,
                    "failed": stats.failed, "blocked": stats.blocked,

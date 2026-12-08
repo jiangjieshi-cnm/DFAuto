@@ -84,7 +84,11 @@ def save_debug(img: np.ndarray, tag: str, extra: str = "") -> pathlib.Path:
     SHOTS.mkdir(parents=True, exist_ok=True)
     name = f"{time.strftime('%H%M%S')}_{tag}{('_' + extra) if extra else ''}.png"
     p = SHOTS / name
-    cv2.imwrite(str(p), img)
+    # cv2.imwrite 在 Windows 上遇到非 ASCII 路径会静默失败（返回 False）——
+    # 中文物品名的失败现场曾因此一张图都没落盘。改用 imencode + tofile。
+    ok, buf = cv2.imencode(".png", img)
+    if ok:
+        buf.tofile(str(p))
     return p
 
 

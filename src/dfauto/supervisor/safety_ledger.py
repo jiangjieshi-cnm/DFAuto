@@ -29,6 +29,7 @@ class SafetyLimits:
     allow_market_buy: bool = False
     allow_market_sell: bool = False
     allow_department_exchange: bool = False
+    allow_craft: bool = False
 
     @classmethod
     def from_config(cls, cfg: dict | None) -> "SafetyLimits":
@@ -41,6 +42,7 @@ class SafetyLimits:
             allow_market_buy=bool(safety.get("allow_market_buy", False)),
             allow_market_sell=bool(safety.get("allow_market_sell", False)),
             allow_department_exchange=bool(safety.get("allow_department_exchange", False)),
+            allow_craft=bool(safety.get("allow_craft", False)),
         )
 
 
@@ -108,7 +110,8 @@ class SafetyLedger:
             raise SafetyLedgerError(f"账本已锁定: {self._blocked_reason}")
         allow = {"buy": self.limits.allow_market_buy,
                  "sell": self.limits.allow_market_sell,
-                 "exchange": self.limits.allow_department_exchange}
+                 "exchange": self.limits.allow_department_exchange,
+                 "craft": self.limits.allow_craft}
         if enforce_permissions and business in allow and not allow[business]:
             raise SafetyLedgerError(f"{business} 未授权（safety.allow_* = false）")
         if self.limits.max_actions:

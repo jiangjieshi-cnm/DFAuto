@@ -1,0 +1,3679 @@
+{
+  "ops": [
+    {
+      "op_id": "op1795369907978",
+      "action": "craft",
+      "key": "craft:891a5492ff",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 59328,
+      "created_at": 1795369907.9785407,
+      "updated_at": 1795370036.0795193,
+      "result": "[{\"task_id\": \"task_1a204630fb5_6b5db06b204f\", \"operation_id\": \"op_1a2046313a1_5800aa494b67b47e\", \"task_state\": \"failed\", \"adapter_status\": \"failed\", \"submitted\": true, \"reason\": \"提交后验证失败\", \"skipped_real_submit\": false}]",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795370139083",
+      "action": "craft",
+      "key": "craft:d4f6fc3007",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 59328,
+      "created_at": 1795370139.083895,
+      "updated_at": 1795370296.6675794,
+      "result": "[{\"task_id\": \"task_1a204673820_efc85fe25385\", \"operation_id\": \"op_1a204673c09_8ed21a08c9146f17\", \"task_state\": \"failed\", \"adapter_status\": \"failed\", \"submitted\": true, \"reason\": \"提交后验证失败\", \"skipped_real_submit\": false}]",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795370352804",
+      "action": "craft",
+      "key": "craft:2b1e7c6823",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 59328,
+      "created_at": 1795370352.8044653,
+      "updated_at": 1795370695.8046007,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795409313475",
+      "action": "sell",
+      "key": "sell:e37819927e",
+      "state": "failed",
+      "detail": {
+        "name": "战地医疗箱",
+        "qty": 0
+      },
+      "pid": 64392,
+      "created_at": 1795409313.4753046,
+      "updated_at": 1795409520.3126283,
+      "result": "price_below_min:品名不符：位置上是「户外医疗箱」，要卖「战地医疗箱」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795409520350",
+      "action": "sell",
+      "key": "sell:8b6dd4b259",
+      "state": "done",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 64392,
+      "created_at": 1795409520.3505845,
+      "updated_at": 1795409796.960974,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795409797004",
+      "action": "sell",
+      "key": "sell:7caa8baad7",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 64392,
+      "created_at": 1795409797.0048158,
+      "updated_at": 1795409857.4855251,
+      "result": "nav_fail:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795410086407",
+      "action": "sell",
+      "key": "sell:e37819927e",
+      "state": "failed",
+      "detail": {
+        "name": "战地医疗箱",
+        "qty": 0
+      },
+      "pid": 59504,
+      "created_at": 1795410086.4071825,
+      "updated_at": 1795410285.3586698,
+      "result": "price_below_min:品名不符：位置上是「户外医疗箱」，要卖「战地医疗箱」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795410285411",
+      "action": "sell",
+      "key": "sell:7caa8baad7",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 59504,
+      "created_at": 1795410285.411322,
+      "updated_at": 1795410456.8710556,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795412580620",
+      "action": "craft",
+      "key": "craft:891a5492ff",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 54892,
+      "created_at": 1795412580.620769,
+      "updated_at": 1795412717.0382414,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795412766125",
+      "action": "craft",
+      "key": "craft:d4f6fc3007",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 54892,
+      "created_at": 1795412766.125573,
+      "updated_at": 1795412888.0736787,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795413362422",
+      "action": "craft",
+      "key": "craft:c5fce4e260",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 59784,
+      "created_at": 1795413362.4220574,
+      "updated_at": 1795413604.532757,
+      "result": "[{\"task_id\": \"task_1a206fa1f02_0aae3bfc4864\", \"operation_id\": \"op_1a206fa2249_9481fe04c9fb553e\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 17221 超过上限 16366\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a206fa1f02_72650e236954\", \"operation_id\": \"op_1a206fc39b1_63bbf1e353659022\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795414109894",
+      "action": "craft",
+      "key": "craft:c5fce4e260",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 63652,
+      "created_at": 1795414109.8941317,
+      "updated_at": 1795414404.4628778,
+      "result": "done=2",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795455064957",
+      "action": "craft",
+      "key": "craft:3c5c900dc4",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 44840,
+      "created_at": 1795455064.9572592,
+      "updated_at": 1795455130.5361636,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795455159347",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795455159.3471649,
+      "updated_at": 1795455322.675502,
+      "result": "[{\"task_id\": \"task_1a2097884b1_db6cf7611a19\", \"operation_id\": \"op_1a2097886a6_6acf7b5f85d8b847\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 43213 超过上限 40403\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a2097884b1_9c60e462946d\", \"operation_id\": \"op_1a20979761e_5b846966afa57483\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795455348411",
+      "action": "craft",
+      "key": "craft:feed2c2eb4",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 44840,
+      "created_at": 1795455348.4112666,
+      "updated_at": 1795455405.8821478,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795455706126",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795455706.1261418,
+      "updated_at": 1795455796.3116736,
+      "result": "failed:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795455952394",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795455952.3949053,
+      "updated_at": 1795456108.617152,
+      "result": "[{\"task_id\": \"task_1a2098499f5_9b9258b77e45\", \"operation_id\": \"op_1a209849c12_8a1d8ceba4113cd2\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 43213 超过上限 40362\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a2098499f5_6a7036df36eb\", \"operation_id\": \"op_1a209857354_93d47f3f50c95359\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795456396546",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795456396.5469112,
+      "updated_at": 1795456498.8075547,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795457392829",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795457392.8296025,
+      "updated_at": 1795457551.7767684,
+      "result": "[{\"task_id\": \"task_1a20999f5ec_bf71af7a64eb\", \"operation_id\": \"op_1a20999f85a_daacf25a8af5f204\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 41548 超过上限 39709\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20999f5ec_a19b08b66d7c\", \"operation_id\": \"op_1a2099b4422_84feea387ddf4358\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795457699063",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795457699.0636818,
+      "updated_at": 1795457801.828511,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795459463966",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795459463.9668565,
+      "updated_at": 1795459701.3447413,
+      "result": "[{\"task_id\": \"task_1a209b9915d_2c5ed3a34371\", \"operation_id\": \"op_1a209b99406_7a5277fa2c22771a\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 41548 超过上限 39709\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a209b9915d_76bbb0e95626\", \"operation_id\": \"op_1a209bb78fd_7a2558e3b903e830\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795460001511",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795460001.5113847,
+      "updated_at": 1795460101.8751254,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795462204701",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795462204.7016158,
+      "updated_at": 1795462397.2759426,
+      "result": "[{\"task_id\": \"task_1a209e363e6_de82e76d3c1a\", \"operation_id\": \"op_1a209e366bc_d8f7ba73b957ddc0\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 39883 超过上限 39120\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a209e363e6_356aab0becad\", \"operation_id\": \"op_1a209e53270_2bdf557ff0ae5490\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795462502030",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795462502.0302207,
+      "updated_at": 1795462604.1495209,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795465496950",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795465496.9508774,
+      "updated_at": 1795465669.2685394,
+      "result": "[{\"task_id\": \"task_1a20a15a066_3c3adf9bba31\", \"operation_id\": \"op_1a20a15a34a_36047fd7716d23a0\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 39883 超过上限 38946\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20a15a066_c1346bbdcf77\", \"operation_id\": \"op_1a20a173beb_657fb42cc1506ce1\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795465969568",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795465969.5682652,
+      "updated_at": 1795466068.613285,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795469369114",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795469369.1148098,
+      "updated_at": 1795469569.7182672,
+      "result": "[{\"task_id\": \"task_1a20a50b596_ea407dca835e\", \"operation_id\": \"op_1a20a50b87f_bdb0b8d2d57e8a9a\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 39883 超过上限 39501\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20a50b596_267f0de6cf85\", \"operation_id\": \"op_1a20a52c765_0c0cb1f6c553d045\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795469668654",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795469668.6546803,
+      "updated_at": 1795469770.9882095,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795473280442",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795473280.4429948,
+      "updated_at": 1795473446.1333506,
+      "result": "[{\"task_id\": \"task_1a20a8c6539_6a848337462d\", \"operation_id\": \"op_1a20a8c68af_83c8017891a9c810\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 41548 超过上限 40646\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20a8c6539_9628dd5a91ff\", \"operation_id\": \"op_1a20a8de44f_8cf584792e0dc33f\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795473746317",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795473746.3174589,
+      "updated_at": 1795473845.2313228,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795477159308",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795477159.3086345,
+      "updated_at": 1795477336.3075876,
+      "result": "[{\"task_id\": \"task_1a20ac793fd_b03844d7e362\", \"operation_id\": \"op_1a20ac796ce_6df3ee0db64131ca\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 51538 超过上限 40160\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20ac793fd_8d61d3211fc1\", \"operation_id\": \"op_1a20ac92ce6_0a3f8057b1917f6d\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795477445286",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795477445.28657,
+      "updated_at": 1795477549.8596215,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795481032365",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795481032.3655884,
+      "updated_at": 1795481195.3098037,
+      "result": "[{\"task_id\": \"task_1a20b02acdc_91709f7355ac\", \"operation_id\": \"op_1a20b02af91_dbdc0a2a738d0f60\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 56533 超过上限 40160\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20b02acdc_c777ee617596\", \"operation_id\": \"op_1a20b042fac_bcedb6939a1687bb\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795481495473",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795481495.4736211,
+      "updated_at": 1795481589.6682823,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795484247389",
+      "action": "craft",
+      "key": "craft:2b95ffdc1c",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 44840,
+      "created_at": 1795484247.3897388,
+      "updated_at": 1795484315.2694647,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795484344266",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795484344.266386,
+      "updated_at": 1795484463.0254047,
+      "result": "[{\"task_id\": \"task_1a20b35362a_1d0bed54fb50\", \"operation_id\": \"op_1a20b353851_ca8bc9ff3f1e06de\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 58198 超过上限 40160\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20b35362b_cda280cb3e84\", \"operation_id\": \"op_1a20b361e23_fa3904c5d1f3ee39\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795484818693",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795484818.6930811,
+      "updated_at": 1795484918.8231616,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795484997389",
+      "action": "craft",
+      "key": "craft:435be07f9e",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 44840,
+      "created_at": 1795484997.3896413,
+      "updated_at": 1795485052.180968,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795488105795",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795488105.795833,
+      "updated_at": 1795488211.1658697,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795488242914",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795488242.9144273,
+      "updated_at": 1795488350.269762,
+      "result": "[{\"task_id\": \"task_1a20b70b1e3_3ee2d25284ae\", \"operation_id\": \"op_1a20b70b3a8_10e1e8da73e1623e\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 59863 超过上限 40160\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20b70b1e3_79aa020e49c4\", \"operation_id\": \"op_1a20b7179a6_c4e3c462469f0557\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795491851639",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 44840,
+      "created_at": 1795491851.6393147,
+      "updated_at": 1795491953.9247882,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795491984586",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 44840,
+      "created_at": 1795491984.5865684,
+      "updated_at": 1795492095.4794981,
+      "result": "[{\"task_id\": \"task_1a20ba9c956_3cc88b16a8de\", \"operation_id\": \"op_1a20ba9cb64_0bb8f7ab5ec28d1a\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 59863 超过上限 40160\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a20ba9c956_b42479c34fde\", \"operation_id\": \"op_1a20baa9599_306cb6b324053778\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": fa",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795511515491",
+      "action": "sell",
+      "key": "sell:ac2950274e",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 50296,
+      "created_at": 1795511515.4911761,
+      "updated_at": 1795511636.864039,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795511654327",
+      "action": "sell",
+      "key": "sell:4f74adabb0",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 50296,
+      "created_at": 1795511654.3273032,
+      "updated_at": 1795518351.0914006,
+      "result": "人工确认：对账时交易行无挂单，判定未上架成功",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795518634598",
+      "action": "craft",
+      "key": "craft:da10bf7d2c",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 53748,
+      "created_at": 1795518634.5984395,
+      "updated_at": 1795518767.627599,
+      "result": "done=2",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795518806839",
+      "action": "craft",
+      "key": "craft:0356ec2057",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 53748,
+      "created_at": 1795518806.8392577,
+      "updated_at": 1795518904.5324082,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795518948789",
+      "action": "craft",
+      "key": "craft:8debd7c799",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 53748,
+      "created_at": 1795518948.7894585,
+      "updated_at": 1795519080.5366244,
+      "result": "done=2",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795548004296",
+      "action": "craft",
+      "key": "craft:afff5f40db",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 52428,
+      "created_at": 1795548004.2961888,
+      "updated_at": 1795548191.055204,
+      "result": "done=2",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795548644955",
+      "action": "craft",
+      "key": "craft:01989c72bd",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52428,
+      "created_at": 1795548644.9559708,
+      "updated_at": 1795548713.7915618,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795548761370",
+      "action": "craft",
+      "key": "craft:6af292b7de",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "M2肌肉注射剂"
+      },
+      "pid": 52428,
+      "created_at": 1795548761.3707461,
+      "updated_at": 1795548818.8576138,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795577270366",
+      "action": "craft",
+      "key": "craft:3495111ced",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 52428,
+      "created_at": 1795577270.3665042,
+      "updated_at": 1795577491.6240315,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795577774089",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52428,
+      "created_at": 1795577774.0898392,
+      "updated_at": 1795577900.950927,
+      "result": "[{\"task_id\": \"task_1a210c6d527_553aae02d18a\", \"operation_id\": \"op_1a210c6d75f_66371284f699aa98\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 496998 超过上限 387066\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a210c6d527_4b03756d1fc5\", \"operation_id\": \"op_1a210c7c9fc_b64f71f75f019ef0\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": ",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795578376557",
+      "action": "craft",
+      "key": "craft:85795f0456",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "M2肌肉注射剂"
+      },
+      "pid": 52428,
+      "created_at": 1795578376.55746,
+      "updated_at": 1795578434.8680608,
+      "result": "done=1",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795578542657",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52428,
+      "created_at": 1795578542.657643,
+      "updated_at": 1795578659.8898845,
+      "result": "[{\"task_id\": \"task_1a210d28e61_5c4a44cd0ea3\", \"operation_id\": \"op_1a210d2904f_f36205bb07795109\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 496998 超过上限 387066\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a210d28e61_2d66e59d445b\", \"operation_id\": \"op_1a210d3611f_644b8daecf35e7a2\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": ",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795579899716",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52428,
+      "created_at": 1795579899.7164037,
+      "updated_at": 1795580021.1483173,
+      "result": "[{\"task_id\": \"task_1a210e74424_6331de108123\", \"operation_id\": \"op_1a210e74629_9e60d60b0346be3f\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 492353 超过上限 387066\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a210e74424_7a9d1b4309d3\", \"operation_id\": \"op_1a210e83570_e72ea040d89374c6\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": ",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795581857021",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52428,
+      "created_at": 1795581857.0217814,
+      "updated_at": 1795581977.0283513,
+      "result": "[{\"task_id\": \"task_1a211052227_6f1120866400\", \"operation_id\": \"op_1a21105246b_6f61875096647bc6\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": false, \"reason\": \"单价 506288 超过上限 387066\", \"skipped_real_submit\": false}, {\"task_id\": \"task_1a211052227_c1e1e7df2e8a\", \"operation_id\": \"op_1a21105feab_dc1711e20d708248\", \"task_state\": \"blocked\", \"adapter_status\": \"blocked\", \"submitted\": ",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795605074267",
+      "action": "craft",
+      "key": "craft:64cdac6d54",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 46164,
+      "created_at": 1795605074.2672534,
+      "updated_at": 1795605825.3283596,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795605931243",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 46164,
+      "created_at": 1795605931.243932,
+      "updated_at": 1795606345.4929597,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795607708488",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 45332,
+      "created_at": 1795607708.4884148,
+      "updated_at": 1795608280.9203134,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795608389464",
+      "action": "craft",
+      "key": "craft:19a724ae60",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "M2肌肉注射剂"
+      },
+      "pid": 45332,
+      "created_at": 1795608389.4646301,
+      "updated_at": 1795608628.9827843,
+      "result": "craft done（同批 1 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795609523167",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 45332,
+      "created_at": 1795609523.1674254,
+      "updated_at": 1795609744.443054,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795617659550",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 52032,
+      "created_at": 1795617659.5507293,
+      "updated_at": 1795618522.7520401,
+      "result": "craft_not_done: failed：nav_fail: 无法进入设施: workbench",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795621061596",
+      "action": "craft",
+      "key": "craft:6068d0172e",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 46292,
+      "created_at": 1795621061.5965812,
+      "updated_at": 1795621542.1727276,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795624663722",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 59500,
+      "created_at": 1795624663.7226937,
+      "updated_at": 1795625092.9907215,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795628563820",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795628563.8208988,
+      "updated_at": 1795628878.860829,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795632568837",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795632568.8375726,
+      "updated_at": 1795632682.2415023,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795634876191",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795634876.1914644,
+      "updated_at": 1795634931.854912,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795634946672",
+      "action": "sell",
+      "key": "sell:be11b7dabd",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795634946.67238,
+      "updated_at": 1795635008.163767,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795635078799",
+      "action": "craft",
+      "key": "craft:c102b1aef8",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 47224,
+      "created_at": 1795635078.7995515,
+      "updated_at": 1795635326.963161,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795635549730",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795635549.7306933,
+      "updated_at": 1795635597.6233475,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795635623443",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795635623.4436586,
+      "updated_at": 1795635687.468941,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795636042481",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795636042.4811478,
+      "updated_at": 1795636209.692794,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795636524757",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795636524.7577019,
+      "updated_at": 1795636572.667667,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795636587448",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795636587.4485352,
+      "updated_at": 1795636645.5074906,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795637716643",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795637716.6434484,
+      "updated_at": 1795637807.6740544,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795637829250",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795637829.2501829,
+      "updated_at": 1795637945.647833,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795638073752",
+      "action": "craft",
+      "key": "craft:ab3fab14d7",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 47224,
+      "created_at": 1795638073.7521756,
+      "updated_at": 1795638296.2523715,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795638421506",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795638421.5069373,
+      "updated_at": 1795638466.0887794,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795638560871",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795638560.871815,
+      "updated_at": 1795638614.548348,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795638963190",
+      "action": "craft",
+      "key": "craft:ab3fab14d7",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 47224,
+      "created_at": 1795638963.1908503,
+      "updated_at": 1795639116.990709,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795639473912",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795639473.9122217,
+      "updated_at": 1795639519.4737508,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795639533532",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795639533.5329812,
+      "updated_at": 1795639588.0416315,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795639901834",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795639901.8348434,
+      "updated_at": 1795640033.6280282,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795640134282",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795640134.2820125,
+      "updated_at": 1795640179.087386,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795640206609",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795640206.6096268,
+      "updated_at": 1795640274.9269552,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795640380610",
+      "action": "craft",
+      "key": "craft:ab3fab14d7",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 47224,
+      "created_at": 1795640380.6106699,
+      "updated_at": 1795640577.5040352,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795640797160",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795640797.1602106,
+      "updated_at": 1795640841.165576,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795640889152",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795640889.152088,
+      "updated_at": 1795640940.2862446,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795641498198",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795641498.198623,
+      "updated_at": 1795641558.100836,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795641878163",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795641878.163274,
+      "updated_at": 1795641940.5370421,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795642175984",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795642175.9845614,
+      "updated_at": 1795642244.4924147,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795642559244",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795642559.2441041,
+      "updated_at": 1795642641.216178,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795642872793",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795642872.7935448,
+      "updated_at": 1795642961.0319595,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795643302321",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795643302.3212848,
+      "updated_at": 1795643390.768026,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795643464563",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795643464.563704,
+      "updated_at": 1795643609.343234,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795643923010",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795643923.010593,
+      "updated_at": 1795643963.139924,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795644004766",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795644004.7664254,
+      "updated_at": 1795644054.3044858,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795644577758",
+      "action": "sell",
+      "key": "sell:5e4f48668f",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795644577.758344,
+      "updated_at": 1795644634.9173284,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795644674080",
+      "action": "sell",
+      "key": "sell:af07875ad8",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 47224,
+      "created_at": 1795644674.0802016,
+      "updated_at": 1795644765.0681849,
+      "result": "failed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795647311779",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795647311.7796547,
+      "updated_at": 1795647447.4115095,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795651085253",
+      "action": "craft",
+      "key": "craft:281c0f581c",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": ".300 BLK TTV"
+      },
+      "pid": 47224,
+      "created_at": 1795651085.2538736,
+      "updated_at": 1795651248.0631013,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795709364613",
+      "action": "craft",
+      "key": "craft:267591096f",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 47248,
+      "created_at": 1795709364.613032,
+      "updated_at": 1795709618.0710034,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795709687207",
+      "action": "craft",
+      "key": "craft:085c662893",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 47248,
+      "created_at": 1795709687.207296,
+      "updated_at": 1795709959.9275844,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795710039701",
+      "action": "craft",
+      "key": "craft:8dbd034db5",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 47248,
+      "created_at": 1795710039.7015676,
+      "updated_at": 1795710628.285838,
+      "result": "craft_not_done: blocked：配方列表选不到 4.6x30mm AP SX（未解锁/等级不足/列表未找到）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795711426445",
+      "action": "craft",
+      "key": "craft:8dbd034db5",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 47248,
+      "created_at": 1795711426.4457595,
+      "updated_at": 1795711834.473625,
+      "result": "craft_not_done: blocked：配方列表选不到 4.6x30mm AP SX（未解锁/等级不足/列表未找到）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795713729207",
+      "action": "craft",
+      "key": "craft:8dbd034db5",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 42048,
+      "created_at": 1795713729.207702,
+      "updated_at": 1795713993.1294177,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795721384307",
+      "action": "sell",
+      "key": "sell:d09c3edbbf",
+      "state": "failed",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 42048,
+      "created_at": 1795721384.3076854,
+      "updated_at": 1795721504.3996642,
+      "result": "qty_mismatch:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795721517093",
+      "action": "sell",
+      "key": "sell:f27b25b266",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 42048,
+      "created_at": 1795721517.093213,
+      "updated_at": 1795721591.3619947,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795722202161",
+      "action": "sell",
+      "key": "sell:d09c3edbbf",
+      "state": "done",
+      "detail": {
+        "name": ".300 BLK TTV",
+        "qty": 0
+      },
+      "pid": 42048,
+      "created_at": 1795722202.161762,
+      "updated_at": 1795722366.4785912,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795738765686",
+      "action": "craft",
+      "key": "craft:e8a1d12437",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 42048,
+      "created_at": 1795738765.6869092,
+      "updated_at": 1795738992.2922788,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795739484373",
+      "action": "craft",
+      "key": "craft:468a0192cb",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 42048,
+      "created_at": 1795739484.373826,
+      "updated_at": 1795739777.6537864,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795743112097",
+      "action": "craft",
+      "key": "craft:684635c4b1",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 42048,
+      "created_at": 1795743112.0975857,
+      "updated_at": 1795743195.732208,
+      "result": "craft done（同批 1 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795793356923",
+      "action": "sell",
+      "key": "sell:02bd55dbfd",
+      "state": "failed",
+      "detail": {
+        "name": "战地医疗箱",
+        "qty": 0
+      },
+      "pid": 51012,
+      "created_at": 1795793356.923466,
+      "updated_at": 1795793424.4242644,
+      "result": "failed:品名不符：位置上是「精密护甲维修包」，要卖「战地医疗箱」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795793464642",
+      "action": "craft",
+      "key": "craft:d70ef5f378",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 51012,
+      "created_at": 1795793464.6422987,
+      "updated_at": 1795793697.2623606,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795793748206",
+      "action": "craft",
+      "key": "craft:48db1edbe6",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 51012,
+      "created_at": 1795793748.206481,
+      "updated_at": 1795793972.7622876,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795794037570",
+      "action": "craft",
+      "key": "craft:3c6f119b4c",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 51012,
+      "created_at": 1795794037.5701277,
+      "updated_at": 1795794262.0836163,
+      "result": "craft done（同批 1 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795794755750",
+      "action": "sell",
+      "key": "sell:a66e6bb7ca",
+      "state": "failed",
+      "detail": {
+        "name": "战地医疗箱",
+        "qty": 0
+      },
+      "pid": 51012,
+      "created_at": 1795794755.7503254,
+      "updated_at": 1795794957.1344066,
+      "result": "not_found:品名不符：位置上是「精密护甲维修包」，要卖「战地医疗箱」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795822795378",
+      "action": "craft",
+      "key": "craft:9f1f69cb3c",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 71920,
+      "created_at": 1795822795.3784297,
+      "updated_at": 1795823042.9829488,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795823555349",
+      "action": "craft",
+      "key": "craft:688620fc5a",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 71920,
+      "created_at": 1795823555.349735,
+      "updated_at": 1795823797.0307884,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795823878140",
+      "action": "craft",
+      "key": "craft:ecea6ea8f1",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 71920,
+      "created_at": 1795823878.1409225,
+      "updated_at": 1795824073.740646,
+      "result": "craft done（同批 1 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795847382495",
+      "action": "sell",
+      "key": "sell:9d2ddbbf9e",
+      "state": "failed",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 63632,
+      "created_at": 1795847382.495443,
+      "updated_at": 1795847534.2965465,
+      "result": "qty_mismatch:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795847590720",
+      "action": "craft",
+      "key": "craft:688620fc5a",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 63632,
+      "created_at": 1795847590.7207053,
+      "updated_at": 1795847817.963442,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795848532166",
+      "action": "sell",
+      "key": "sell:9d2ddbbf9e",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 63632,
+      "created_at": 1795848532.1667867,
+      "updated_at": 1795848660.8237946,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795852132314",
+      "action": "craft",
+      "key": "craft:db94e74a34",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 68248,
+      "created_at": 1795852132.314399,
+      "updated_at": 1795852477.6153374,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795852663012",
+      "action": "craft",
+      "key": "craft:688620fc5a",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 68248,
+      "created_at": 1795852663.0124764,
+      "updated_at": 1795852912.7554283,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795853125417",
+      "action": "craft",
+      "key": "craft:aa62e7d8ef",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 68248,
+      "created_at": 1795853125.4174454,
+      "updated_at": 1795853382.077494,
+      "result": "craft done（同批 1 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795853740383",
+      "action": "craft",
+      "key": "craft:db94e74a34",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 68248,
+      "created_at": 1795853740.3836331,
+      "updated_at": 1795853849.3410728,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795855230242",
+      "action": "craft",
+      "key": "craft:db94e74a34",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 68248,
+      "created_at": 1795855230.2428257,
+      "updated_at": 1795855297.5978396,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795865309297",
+      "action": "craft",
+      "key": "craft:db94e74a34",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 68764,
+      "created_at": 1795865309.2976453,
+      "updated_at": 1795865378.7988398,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795873090977",
+      "action": "craft",
+      "key": "craft:db94e74a34",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 74888,
+      "created_at": 1795873090.977234,
+      "updated_at": 1795873328.2536876,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795883124569",
+      "action": "craft",
+      "key": "craft:ecc41c995e",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 74888,
+      "created_at": 1795883124.569564,
+      "updated_at": 1795883854.6054707,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795884032509",
+      "action": "craft",
+      "key": "craft:3a10c394b5",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 74888,
+      "created_at": 1795884032.5095882,
+      "updated_at": 1795884597.6545582,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795885341058",
+      "action": "sell",
+      "key": "sell:eabc19a87e",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 74888,
+      "created_at": 1795885341.0588107,
+      "updated_at": 1795885822.2816656,
+      "result": "listed:品名不符：位置上是「5.45x39mmBS」，要卖「4.6x30mm AP SX」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795893566770",
+      "action": "sell",
+      "key": "sell:e031ffc66e",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795893566.770971,
+      "updated_at": 1795893660.1483705,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795902537174",
+      "action": "craft",
+      "key": "craft:c913e00515",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 72184,
+      "created_at": 1795902537.174727,
+      "updated_at": 1795902731.3455973,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795904589547",
+      "action": "sell",
+      "key": "sell:5f93c29038",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795904589.5476964,
+      "updated_at": 1795904687.5596495,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795905299850",
+      "action": "sell",
+      "key": "sell:5f93c29038",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795905299.8508158,
+      "updated_at": 1795905416.7793727,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795906028723",
+      "action": "sell",
+      "key": "sell:5f93c29038",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795906028.7234852,
+      "updated_at": 1795906143.4249313,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795912965740",
+      "action": "craft",
+      "key": "craft:aab5569a7c",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 72184,
+      "created_at": 1795912965.7405083,
+      "updated_at": 1795913175.2149477,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795913724629",
+      "action": "craft",
+      "key": "craft:00e03ac7e7",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 72184,
+      "created_at": 1795913724.6298184,
+      "updated_at": 1795913913.6049054,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795932106616",
+      "action": "craft",
+      "key": "craft:0b0e7789d0",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 72184,
+      "created_at": 1795932106.6167734,
+      "updated_at": 1795932320.9235024,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795934155151",
+      "action": "sell",
+      "key": "sell:2ef82ce65b",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795934155.1512585,
+      "updated_at": 1795934312.2681706,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795943162112",
+      "action": "sell",
+      "key": "sell:d2d091d13c",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 72184,
+      "created_at": 1795943162.1126504,
+      "updated_at": 1795943397.984928,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795943572840",
+      "action": "craft",
+      "key": "craft:0149c738a8",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 72184,
+      "created_at": 1795943572.8404088,
+      "updated_at": 1795944183.277792,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795944917061",
+      "action": "craft",
+      "key": "craft:a014be45a0",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 72184,
+      "created_at": 1795944917.0613956,
+      "updated_at": 1795945574.287868,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795946316972",
+      "action": "craft",
+      "key": "craft:a014be45a0",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 72184,
+      "created_at": 1795946316.9724045,
+      "updated_at": 1795947142.5855973,
+      "result": "craft done（同批 5 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795961889924",
+      "action": "craft",
+      "key": "craft:0fd41f01ba",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 72184,
+      "created_at": 1795961889.9248347,
+      "updated_at": 1795962424.088311,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795973396179",
+      "action": "craft",
+      "key": "craft:167f4c833e",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 72184,
+      "created_at": 1795973396.1792705,
+      "updated_at": 1795973666.2347288,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795978563861",
+      "action": "craft",
+      "key": "craft:6f818c89db",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 65904,
+      "created_at": 1795978563.86196,
+      "updated_at": 1795979146.6925418,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795980525880",
+      "action": "sell",
+      "key": "sell:33a9293091",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795980525.8807657,
+      "updated_at": 1795980843.8343854,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795982733377",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795982733.3779972,
+      "updated_at": 1795982918.752538,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795983560362",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795983560.3628707,
+      "updated_at": 1795983745.0648274,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795984387978",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795984387.978272,
+      "updated_at": 1795984565.0338652,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795985248088",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795985248.0880473,
+      "updated_at": 1795985429.0545976,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795986069899",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795986069.8990004,
+      "updated_at": 1795986267.487954,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795986911342",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795986911.3425493,
+      "updated_at": 1795987089.7521882,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795987770040",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795987770.040336,
+      "updated_at": 1795987947.6274207,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795988586072",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795988586.0724716,
+      "updated_at": 1795988775.3995223,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795989416234",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795989416.2342012,
+      "updated_at": 1795989599.4480553,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795990283599",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795990283.5992022,
+      "updated_at": 1795990477.2629359,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795991122023",
+      "action": "sell",
+      "key": "sell:0bbbf9a15c",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795991122.0232663,
+      "updated_at": 1795991283.8604074,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795991685161",
+      "action": "craft",
+      "key": "craft:c495824ce6",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 65904,
+      "created_at": 1795991685.1618733,
+      "updated_at": 1795991946.338581,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795992329462",
+      "action": "sell",
+      "key": "sell:b564eddc7d",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795992329.4629192,
+      "updated_at": 1795992496.750398,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795993139957",
+      "action": "sell",
+      "key": "sell:b564eddc7d",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795993139.9574175,
+      "updated_at": 1795993330.85752,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1795993965518",
+      "action": "sell",
+      "key": "sell:b564eddc7d",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 65904,
+      "created_at": 1795993965.51819,
+      "updated_at": 1795994176.5509133,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796097419381",
+      "action": "sell",
+      "key": "sell:90d4a85ed8",
+      "state": "done",
+      "detail": {
+        "name": "5.45x39mmBS",
+        "qty": 0
+      },
+      "pid": 97668,
+      "created_at": 1796097419.3813655,
+      "updated_at": 1796097721.0941188,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796098003811",
+      "action": "craft",
+      "key": "craft:6047338ec7",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 97668,
+      "created_at": 1796098003.8114362,
+      "updated_at": 1796099881.5699942,
+      "result": "对账：四台全空闲，12:06 提交未落地（进程被杀），允许重新提交",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796101435467",
+      "action": "craft",
+      "key": "craft:6047338ec7",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 94720,
+      "created_at": 1796101435.467468,
+      "updated_at": 1796101953.5142415,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796102177094",
+      "action": "craft",
+      "key": "craft:7ee0dcf99e",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 94720,
+      "created_at": 1796102177.0945122,
+      "updated_at": 1796103037.273859,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796103288354",
+      "action": "craft",
+      "key": "craft:b94282b8ee",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 94720,
+      "created_at": 1796103288.3542666,
+      "updated_at": 1796104068.2560852,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796140364940",
+      "action": "craft",
+      "key": "craft:b94282b8ee",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 109244,
+      "created_at": 1796140364.9401212,
+      "updated_at": 1796140634.281186,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796140697098",
+      "action": "craft",
+      "key": "craft:266f603671",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 109244,
+      "created_at": 1796140697.0989695,
+      "updated_at": 1796140846.9727876,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796140921282",
+      "action": "craft",
+      "key": "craft:3d2d2bde23",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 109244,
+      "created_at": 1796140921.2820387,
+      "updated_at": 1796141196.1367319,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796141250872",
+      "action": "sell",
+      "key": "sell:04e3cf45cb",
+      "state": "failed",
+      "detail": {
+        "name": "5.45x39mmBS",
+        "qty": 0
+      },
+      "pid": 109244,
+      "created_at": 1796141250.8722024,
+      "updated_at": 1796141368.4615345,
+      "result": "price_unreadable:品名不符：位置上是「4.6x30mmAPSX」，要卖「5.45x39mmBS」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796141383246",
+      "action": "sell",
+      "key": "sell:04e3cf45cb",
+      "state": "failed",
+      "detail": {
+        "name": "5.45x39mmBS",
+        "qty": 0
+      },
+      "pid": 109244,
+      "created_at": 1796141383.246625,
+      "updated_at": 1796141555.160913,
+      "result": "price_unreadable:品名不符：位置上是「4.6x30mmAPSX」，要卖「5.45x39mmBS」",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796141584342",
+      "action": "sell",
+      "key": "sell:04e3cf45cb",
+      "state": "failed",
+      "detail": {
+        "name": "5.45x39mmBS",
+        "qty": 0
+      },
+      "pid": 109244,
+      "created_at": 1796141584.3420527,
+      "updated_at": 1796141754.4654021,
+      "result": "price_unreadable:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796141787282",
+      "action": "sell",
+      "key": "sell:04e3cf45cb",
+      "state": "done",
+      "detail": {
+        "name": "5.45x39mmBS",
+        "qty": 0
+      },
+      "pid": 109244,
+      "created_at": 1796141787.2822826,
+      "updated_at": 1796141965.7536542,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796142051823",
+      "action": "craft",
+      "key": "craft:63faefa291",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 109244,
+      "created_at": 1796142051.8233523,
+      "updated_at": 1796142362.7209954,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796142760590",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 109244,
+      "created_at": 1796142760.5906627,
+      "updated_at": 1796142830.0556116,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796142883594",
+      "action": "craft",
+      "key": "craft:3d2d2bde23",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 109244,
+      "created_at": 1796142883.594932,
+      "updated_at": 1796143034.6496575,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796143757654",
+      "action": "craft",
+      "key": "craft:63faefa291",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 112460,
+      "created_at": 1796143757.6541178,
+      "updated_at": 1796143950.2118099,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796144095732",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 112460,
+      "created_at": 1796144095.7326121,
+      "updated_at": 1796144212.625666,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796157788690",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 112180,
+      "created_at": 1796157788.6905472,
+      "updated_at": 1796157864.787402,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796157892142",
+      "action": "sell",
+      "key": "sell:560c553aa9",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 112180,
+      "created_at": 1796157892.1425989,
+      "updated_at": 1796157991.0112295,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796160185352",
+      "action": "sell",
+      "key": "sell:4294e5f0fe",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 107360,
+      "created_at": 1796160185.3529859,
+      "updated_at": 1796160378.8759878,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796160763007",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 107360,
+      "created_at": 1796160763.007773,
+      "updated_at": 1796160999.6113765,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796164105525",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 107360,
+      "created_at": 1796164105.5252666,
+      "updated_at": 1796164282.2126744,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796170119654",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 105816,
+      "created_at": 1796170119.654568,
+      "updated_at": 1796170445.1062984,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796191286087",
+      "action": "craft",
+      "key": "craft:a1513b0688",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 116860,
+      "created_at": 1796191286.0879276,
+      "updated_at": 1796191529.7103667,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796191677429",
+      "action": "craft",
+      "key": "craft:5d9ce8a125",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 116860,
+      "created_at": 1796191677.429566,
+      "updated_at": 1796192062.993515,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796193438807",
+      "action": "craft",
+      "key": "craft:9789fe9b1a",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 116860,
+      "created_at": 1796193438.8072078,
+      "updated_at": 1796193707.4284241,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796194368160",
+      "action": "craft",
+      "key": "craft:9789fe9b1a",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 116860,
+      "created_at": 1796194368.1602607,
+      "updated_at": 1796194558.1546805,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796225863145",
+      "action": "craft",
+      "key": "craft:63faefa291",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 136408,
+      "created_at": 1796225863.145168,
+      "updated_at": 1796225989.3763866,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796226115605",
+      "action": "craft",
+      "key": "craft:55adebfb54",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 136408,
+      "created_at": 1796226115.6057448,
+      "updated_at": 1796226345.79441,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796226652897",
+      "action": "craft",
+      "key": "craft:63faefa291",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 136408,
+      "created_at": 1796226652.8977082,
+      "updated_at": 1796226809.266398,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796229032780",
+      "action": "craft",
+      "key": "craft:f913c4eb65",
+      "state": "failed",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 136408,
+      "created_at": 1796229032.7805696,
+      "updated_at": 1796229495.2477384,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796229540868",
+      "action": "craft",
+      "key": "craft:7c8b3abb60",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 136408,
+      "created_at": 1796229540.8688626,
+      "updated_at": 1796229691.3889072,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796231451423",
+      "action": "craft",
+      "key": "craft:f913c4eb65",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 143544,
+      "created_at": 1796231451.4231396,
+      "updated_at": 1796231654.7707217,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796232024838",
+      "action": "craft",
+      "key": "craft:7c8b3abb60",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 143544,
+      "created_at": 1796232024.8384082,
+      "updated_at": 1796232203.3505573,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796238407246",
+      "action": "sell",
+      "key": "sell:b893ccd969",
+      "state": "done",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 143544,
+      "created_at": 1796238407.2463038,
+      "updated_at": 1796238629.2167306,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796255787335",
+      "action": "craft",
+      "key": "craft:20af1ec4c8",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 143544,
+      "created_at": 1796255787.3352802,
+      "updated_at": 1796256144.914666,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796261173276",
+      "action": "craft",
+      "key": "craft:86c1cb7000",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 143544,
+      "created_at": 1796261173.2766175,
+      "updated_at": 1796261481.5263994,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796308243693",
+      "action": "craft",
+      "key": "craft:6b94f1987b",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 153652,
+      "created_at": 1796308243.6935403,
+      "updated_at": 1796308533.0720823,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796308609993",
+      "action": "craft",
+      "key": "craft:2392121ebe",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 153652,
+      "created_at": 1796308609.9936814,
+      "updated_at": 1796308907.0684342,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796308962363",
+      "action": "craft",
+      "key": "craft:27ef8a5b5f",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 153652,
+      "created_at": 1796308962.3633368,
+      "updated_at": 1796309132.1459906,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796325209868",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 169784,
+      "created_at": 1796325209.8689175,
+      "updated_at": 1796326367.9914994,
+      "result": "qty_mismatch:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796326642494",
+      "action": "sell",
+      "key": "sell:658ee31eb3",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 169784,
+      "created_at": 1796326642.4940846,
+      "updated_at": 1796328609.171367,
+      "result": "listed:",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796329488329",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 169956,
+      "created_at": 1796329488.3298337,
+      "updated_at": 1796329700.2224557,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796330408242",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 169956,
+      "created_at": 1796330408.2429726,
+      "updated_at": 1796330646.2038448,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796331403925",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 169956,
+      "created_at": 1796331403.9251106,
+      "updated_at": 1796332138.688863,
+      "result": "对账：交易行售位仍 2/15 且挂单里没有该物品（04:56 那次提交被重启打断，未真正上架）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796332783363",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 170880,
+      "created_at": 1796332783.3639824,
+      "updated_at": 1796333047.792146,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796334670153",
+      "action": "sell",
+      "key": "sell:5dda0fdcdc",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 166948,
+      "created_at": 1796334670.1535282,
+      "updated_at": 1796363693.8398473,
+      "result": "05:52 进程被杀时停在提交中途；交易行售位仍 2/15、挂单里没有该物品 → 未上架",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796366369450",
+      "action": "craft",
+      "key": "craft:d8a662cbce",
+      "state": "failed",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 171812,
+      "created_at": 1796366369.4501426,
+      "updated_at": 1796376726.7828112,
+      "result": "人工确认：制药台无在制、账本无 12-04 pharmacy 记录、排程无制药台领取条目 → 14:39 那次没提交成功",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796369488917",
+      "action": "craft",
+      "key": "craft:e069931c27",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 168980,
+      "created_at": 1796369488.9179416,
+      "updated_at": 1796370129.1238701,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796370830023",
+      "action": "craft",
+      "key": "craft:a77a0d861c",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "DICH-9重型头盔（全新）"
+      },
+      "pid": 172420,
+      "created_at": 1796370830.0234058,
+      "updated_at": 1796371387.9784672,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 0.0
+    },
+    {
+      "op_id": "op1796382173013",
+      "action": "craft",
+      "key": "craft:d8a662cbce",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 172316,
+      "created_at": 1796382173.0135221,
+      "updated_at": 1796382482.1094773,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796382353.0135221
+    },
+    {
+      "op_id": "op1796403183717",
+      "action": "craft",
+      "key": "craft:c3823f5a53",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 180716,
+      "created_at": 1796403183.7171385,
+      "updated_at": 1796403482.207183,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796403363.7171385
+    },
+    {
+      "op_id": "op1796407083348",
+      "action": "sell",
+      "key": "sell:a9d17b3284",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796407083.3480713,
+      "updated_at": 1796407384.5227318,
+      "result": "listed:",
+      "expires_at": 1796407263.3480713
+    },
+    {
+      "op_id": "op1796411912722",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796411912.7226837,
+      "updated_at": 1796412122.9624164,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796412092.7226837
+    },
+    {
+      "op_id": "op1796412230938",
+      "action": "craft",
+      "key": "craft:7b577e08f5",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 180716,
+      "created_at": 1796412230.9386897,
+      "updated_at": 1796412663.5040226,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796412410.9386897
+    },
+    {
+      "op_id": "op1796412767755",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796412767.7551763,
+      "updated_at": 1796412928.188559,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796412947.7551763
+    },
+    {
+      "op_id": "op1796414576134",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796414576.1347008,
+      "updated_at": 1796414799.9811316,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796414756.1347008
+    },
+    {
+      "op_id": "op1796415559881",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796415559.8814447,
+      "updated_at": 1796415766.482923,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796415739.8814447
+    },
+    {
+      "op_id": "op1796415845543",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796415845.5438666,
+      "updated_at": 1796416172.459461,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796416025.5438666
+    },
+    {
+      "op_id": "op1796416555964",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796416555.9646196,
+      "updated_at": 1796416770.6191082,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796416735.9646196
+    },
+    {
+      "op_id": "op1796416810954",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796416810.9549015,
+      "updated_at": 1796417017.938877,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796416990.9549015
+    },
+    {
+      "op_id": "op1796417091688",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796417091.6884031,
+      "updated_at": 1796417364.7924306,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796417271.6884031
+    },
+    {
+      "op_id": "op1796420715767",
+      "action": "sell",
+      "key": "sell:c4f8e328b9",
+      "state": "failed",
+      "detail": {
+        "name": "精英防弹背心（全新）",
+        "qty": 0
+      },
+      "pid": 180716,
+      "created_at": 1796420715.7678506,
+      "updated_at": 1796420933.0029469,
+      "result": "not_found:该格子没有物品或表单未打开",
+      "expires_at": 1796420895.7678506
+    },
+    {
+      "op_id": "op1796421018996",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796421018.996697,
+      "updated_at": 1796421286.879997,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796421198.996697
+    },
+    {
+      "op_id": "op1796424264020",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796424264.0205874,
+      "updated_at": 1796424628.705344,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796424444.0205874
+    },
+    {
+      "op_id": "op1796432917592",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796432917.592925,
+      "updated_at": 1796433126.2113504,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796433097.592925
+    },
+    {
+      "op_id": "op1796433172604",
+      "action": "craft",
+      "key": "craft:00292f9a76",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 180716,
+      "created_at": 1796433172.6046622,
+      "updated_at": 1796433475.9894512,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796433352.6046622
+    },
+    {
+      "op_id": "op1796436211248",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796436211.2483253,
+      "updated_at": 1796436346.71987,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796436391.2483253
+    },
+    {
+      "op_id": "op1796440047201",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796440047.201494,
+      "updated_at": 1796440158.3712714,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796440227.201494
+    },
+    {
+      "op_id": "op1796441704185",
+      "action": "craft",
+      "key": "craft:91ad4236da",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 180716,
+      "created_at": 1796441704.1855915,
+      "updated_at": 1796441888.2917206,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796441884.1855915
+    },
+    {
+      "op_id": "op1796443283482",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796443283.4822166,
+      "updated_at": 1796443573.0308666,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796443463.4822166
+    },
+    {
+      "op_id": "op1796446531338",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796446531.3387585,
+      "updated_at": 1796446813.4774354,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796446711.3387585
+    },
+    {
+      "op_id": "op1796449938550",
+      "action": "craft",
+      "key": "craft:4935f432d0",
+      "state": "failed",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 180716,
+      "created_at": 1796449938.5507777,
+      "updated_at": 1796450216.7632673,
+      "result": "craft_not_done: blocked：材料不足（未开启自动补齐材料，需人工处理）",
+      "expires_at": 1796450118.5507777
+    },
+    {
+      "op_id": "op1796491704385",
+      "action": "craft",
+      "key": "craft:7b4fd9b10d",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 219004,
+      "created_at": 1796491704.3858955,
+      "updated_at": 1796492091.529821,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 1796491884.3858955
+    },
+    {
+      "op_id": "op1796492218464",
+      "action": "craft",
+      "key": "craft:371f1692cf",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 219004,
+      "created_at": 1796492218.464785,
+      "updated_at": 1796492708.3644621,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796492398.464785
+    },
+    {
+      "op_id": "op1796492833675",
+      "action": "craft",
+      "key": "craft:224bdf6e75",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 219004,
+      "created_at": 1796492833.675792,
+      "updated_at": 1796493108.5153399,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 1796493013.675792
+    },
+    {
+      "op_id": "op1796495937787",
+      "action": "sell",
+      "key": "sell:0c9876ea37",
+      "state": "done",
+      "detail": {
+        "name": "4.6x30mm AP SX",
+        "qty": 0
+      },
+      "pid": 219004,
+      "created_at": 1796495937.7871754,
+      "updated_at": 1796496196.512073,
+      "result": "listed:",
+      "expires_at": 1796496117.7871754
+    },
+    {
+      "op_id": "op1796521568235",
+      "action": "craft",
+      "key": "craft:b16044aea9",
+      "state": "done",
+      "detail": {
+        "facility": "armory",
+        "output": "精英防弹背心（全新）"
+      },
+      "pid": 219004,
+      "created_at": 1796521568.2355218,
+      "updated_at": 1796521766.9492428,
+      "result": "craft done（同批 2 个任务成功）",
+      "expires_at": 1796521748.2355218
+    },
+    {
+      "op_id": "op1796522246772",
+      "action": "craft",
+      "key": "craft:37020ff169",
+      "state": "done",
+      "detail": {
+        "facility": "pharmacy",
+        "output": "战地医疗箱"
+      },
+      "pid": 219004,
+      "created_at": 1796522246.7722409,
+      "updated_at": 1796522613.9742477,
+      "result": "craft done（同批 3 个任务成功）",
+      "expires_at": 1796522426.7722409
+    },
+    {
+      "op_id": "op1796522691633",
+      "action": "craft",
+      "key": "craft:9ae14ee955",
+      "state": "done",
+      "detail": {
+        "facility": "workbench",
+        "output": "4.6x30mm AP SX"
+      },
+      "pid": 219004,
+      "created_at": 1796522691.633487,
+      "updated_at": 1796522986.272485,
+      "result": "craft done（同批 4 个任务成功）",
+      "expires_at": 1796522871.633487
+    }
+  ]
+}

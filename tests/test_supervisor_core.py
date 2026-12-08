@@ -157,8 +157,8 @@ def test_converter() -> None:
           [t.dedupe_key for t in tasks] == [t.dedupe_key for t in tasks2])
     check("买料任务保留 max_unit_price",
           [t for t in tasks if t.kind is TaskKind.BUY][0].payload["max_unit_price"] == 120)
-    check("5A 拒绝 dry_run=False 转换",
-          _raises(lambda: plan_to_tasks(plan, "r", dry_run=False), Exception))
+    check("dry_run=False 也可转换（实战任务与权限解耦）",
+          len(plan_to_tasks(plan, "r", dry_run=False)) == len(tasks))
     check("转换后任务均 PENDING", all(t.state is TaskState.PENDING for t in tasks))
 
 

@@ -7,10 +7,18 @@
 """
 from __future__ import annotations
 
+import os
 import re
+import threading
 import unicodedata
 from dataclasses import dataclass
 from typing import Iterable, Sequence
+
+# onnxruntime + openblas 默认会各自开满线程；在长跑里高频调用时偶发原生崩溃
+# （2026-11-22 13:10 实跑段错误 exit 139）。进程还没起线程时限制为单线程，
+# 既降崩溃风险也更稳（OCR 本身是串行的，多线程收益很小）。
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
 
 import cv2
 import numpy as np
@@ -103,6 +111,9 @@ class Ocr:
     def __init__(self, use_gpu: bool = False) -> None:
         self._engine = None
         self._use_gpu = use_gpu
+        # 串行化推理：onnxruntime 的 session 不是线程安全的，多线程并发调用
+        # 会偶发原生崩溃；OCR 本来也没有并发的收益。
+        self._lock = threading.Lock()
 
     def _ensure(self):
         if self._engine is None:
@@ -145,7 +156,8 @@ class Ocr:
         if scale != 1.0:
             crop = cv2.resize(crop, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
         engine = self._ensure()
-        result, _ = engine(crop)
+        with self._lock:
+            result, _ = engine(crop)
         lines: list[TextLine] = []
         for item in result or []:
             box, text, score = item[0], item[1], float(item[2])

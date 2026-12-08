@@ -264,6 +264,67 @@ def test_exchange_gate_paths() -> None:
           .status is ServiceStatus.BLOCKED)
 
 
+class FakeBarterBackend(FakeExchangeBackend):
+    """带按钮状态读取的兑换 backend（模拟以物换物的部门界面）。"""
+
+    def __init__(self) -> None:
+        super().__init__()
+        # 默认：提交前按钮「兑换」（材料够）
+        self.action_states = [{"action": "exchange", "label": "兑换"}]
+        self.action_calls = 0
+
+    def read_action(self, focus: bool = True):
+        self.calls.append(("read_action", focus))
+        idx = min(self.action_calls, len(self.action_states) - 1)
+        self.action_calls += 1
+        return self.action_states[idx]
+
+
+def test_exchange_barter_button_gate() -> None:
+    # 1) 按钮「兑换」= 材料够 → 允许编排；dry-run 不提交
+    b = FakeBarterBackend()
+    r = exchange(b, item="钛合金")
+    check("barter 材料够可继续(dry-run)",
+          r.status is ServiceStatus.DRY_RUN and b.submit_count == 0, str(r))
+    check("barter 记录按钮状态",
+          any(c[0] == "read_action" for c in b.calls) and r.data.get("barter") is True, str(b.calls))
+
+    # 2) 按钮「一键补齐」= 材料不足 → BLOCKED，绝不点提交/补齐
+    b2 = FakeBarterBackend()
+    b2.action_states = [{"action": "one_click_fill", "label": "一键补齐"}]
+    r2 = exchange(b2, item="钛合金")
+    check("barter 材料不足 BLOCKED",
+          r2.status is ServiceStatus.BLOCKED and b2.submit_count == 0, str(r2))
+    check("barter 材料不足不触发补齐点击",
+          not any(c[0] == "prepare_exchange" for c in b2.calls), str(b2.calls))
+
+    # 3) 按钮读不到 → UNKNOWN，拒绝猜测
+    b3 = FakeBarterBackend()
+    b3.action_states = [{"action": None, "reason": "unreadable"}]
+    r3 = exchange(b3, item="钛合金")
+    check("barter 按钮不可读 UNKNOWN",
+          r3.status is ServiceStatus.UNKNOWN and b3.submit_count == 0, str(r3))
+
+    # 4) 提交后按钮由兑换翻成一键补齐 → 即便无成功弹窗也判成功
+    b4 = FakeBarterBackend()
+    b4.verify_result = "unknown"  # 弹窗没抓到
+    b4.action_states = [
+        {"action": "exchange", "label": "兑换"},     # 提交前
+        {"action": "one_click_fill", "label": "一键补齐"},  # 提交后复核(verify)
+        {"action": "one_click_fill", "label": "一键补齐"},  # 提交后记录(data)
+    ]
+    r4 = exchange(b4, ctx_real(), item="钛合金", confirm=True)
+    check("barter 按钮翻转判为兑换成功",
+          r4.status is ServiceStatus.OK and b4.submit_count == 1, str(r4))
+
+    # 5) 强制 barter=False 时即使 backend 有 read_action 也走旧币价路径
+    b5 = FakeBarterBackend()
+    r5 = exchange(b5, item="x", barter=False)
+    check("barter=False 回退旧币价路径",
+          r5.status is ServiceStatus.DRY_RUN and not any(c[0] == "read_action" for c in b5.calls),
+          str(b5.calls))
+
+
 def main() -> int:
     test_craft_dryrun_and_real()
     test_craft_states()
@@ -272,6 +333,7 @@ def main() -> int:
     test_exchange_dryrun_and_real()
     test_exchange_states()
     test_exchange_gate_paths()
+    test_exchange_barter_button_gate()
     print(f"[test_services_craft_exchange] pass={len(PASS)} fail={len(FAIL)}")
     for f in FAIL:
         print("  FAIL:", f)
