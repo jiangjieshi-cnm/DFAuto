@@ -53,3 +53,9 @@ Thumbs.db
 
 docs/testing/exe_after_debug/
 *.lnk
+
+# ---- 体积证据：本地保留，不入库 ----
+docs/audit/
+docs/testing/
+tests/fixtures/nav_frames/*.png
+
